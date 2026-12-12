@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarX, MousePointerClick, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -25,12 +25,18 @@ export function AvailabilityManager({ periods, bookings }: { periods: Period[]; 
   const [focused, setFocused] = useState<string | null>(null);
   const blocks = periods.map((p) => ({ id: p.id, start: toDay(p.startDate), end: toDay(p.endDate), note: p.note }));
 
+  const startRef = useRef<HTMLInputElement>(null);
+  const endRef = useRef<HTMLInputElement>(null);
+  const noteRef = useRef<HTMLInputElement>(null);
+
   function save() {
+    // Read the inputs themselves: values typed before hydration never reached React state.
+    const input = { start: startRef.current?.value || range.start, end: endRef.current?.value || range.end, note: noteRef.current?.value ?? range.note };
     start(async () => {
-      const res = await addUnavailablePeriod(range);
+      const res = await addUnavailablePeriod(input);
       if (res.ok) {
         toast.success(res.message);
-        setRange({ start: range.end, end: range.end, note: "" });
+        setRange({ start: input.end, end: input.end, note: "" });
       } else toast.error(res.error);
       router.refresh();
     });
@@ -65,14 +71,14 @@ export function AvailabilityManager({ periods, bookings }: { periods: Period[]; 
           <p className="font-bold">{t.availability.add}</p>
           <div className="grid grid-cols-2 gap-3">
             <Field label={t.availability.start} htmlFor="av-start">
-              <Input id="av-start" type="date" min={today} value={range.start} onChange={(e) => setRange({ ...range, start: e.target.value, end: e.target.value > range.end ? e.target.value : range.end })} />
+              <Input ref={startRef} id="av-start" type="date" min={today} value={range.start} onChange={(e) => setRange({ ...range, start: e.target.value, end: e.target.value > range.end ? e.target.value : range.end })} />
             </Field>
             <Field label={t.availability.end} htmlFor="av-end">
-              <Input id="av-end" type="date" min={range.start} value={range.end} onChange={(e) => setRange({ ...range, end: e.target.value })} />
+              <Input ref={endRef} id="av-end" type="date" min={range.start} value={range.end} onChange={(e) => setRange({ ...range, end: e.target.value })} />
             </Field>
           </div>
           <Field label={t.availability.note} htmlFor="av-note">
-            <Input id="av-note" value={range.note} onChange={(e) => setRange({ ...range, note: e.target.value })} maxLength={200} placeholder={t.calendar.notePlaceholder} />
+            <Input ref={noteRef} id="av-note" value={range.note} onChange={(e) => setRange({ ...range, note: e.target.value })} maxLength={200} placeholder={t.calendar.notePlaceholder} />
           </Field>
           <Button className="w-full" disabled={pending} onClick={save}>
             <CalendarX /> {t.calendar.savePeriod}

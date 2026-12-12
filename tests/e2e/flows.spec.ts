@@ -120,8 +120,9 @@ test("global assistant answers with real artists and safe links", async ({ brows
 test("availability: a booking on a blocked date cannot be confirmed", async ({ browser }) => {
   const day = new Date(Date.now() + (200 + Math.floor(Math.random() * 300)) * 86400000).toISOString().slice(0, 10);
   const talent = await loggedIn(browser, "talent@rise.demo");
-  await talent.goto("/app/talent/availability");
+  await talent.goto("/app/talent/availability", { waitUntil: "networkidle" });
   await talent.getByLabel("De la").fill(day);
+  await expect(talent.getByLabel("De la")).toHaveValue(day);
   await talent.getByLabel("Până la").fill(day);
   await talent.getByRole("button", { name: "Salvează" }).click();
   await expect(talent.getByText("Perioada a fost adăugată.").first()).toBeVisible();

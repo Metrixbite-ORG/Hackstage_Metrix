@@ -86,6 +86,8 @@ export type TalentFilters = {
   remote?: boolean;
   travel?: boolean;
   emerging?: boolean;
+  /** "YYYY-MM-DD": hide artists who blocked that day or already have a confirmed collaboration then. */
+  availableOn?: string;
   sort?: "recent" | "newest";
   page?: number;
 };
@@ -123,6 +125,14 @@ export function buildTalentWhere(f: TalentFilters): Prisma.TalentProfileWhereInp
   if (f.remote) and.push({ remoteAvailable: true });
   if (f.travel) and.push({ travelAvailable: true });
   if (f.emerging) and.push({ OR: [{ experienceYears: null }, { experienceYears: { lte: EMERGING_MAX_YEARS } }] });
+  if (f.availableOn && /^\d{4}-\d{2}-\d{2}$/.test(f.availableOn)) {
+    const dayStart = new Date(`${f.availableOn}T00:00:00Z`);
+    const dayEnd = new Date(`${f.availableOn}T23:59:59Z`);
+    if (!Number.isNaN(dayStart.getTime())) {
+      and.push({ availability: { none: { startDate: { lte: dayEnd }, endDate: { gte: dayStart } } } });
+      and.push({ bookings: { none: { status: { in: ["CONFIRMED", "AWAITING_PAYMENT", "IN_PROGRESS"] }, eventDate: { gte: dayStart, lte: dayEnd } } } });
+    }
+  }
   return { AND: and };
 }
 

@@ -22,6 +22,7 @@ export async function TalentDiscovery({ sp, basePath, className = "container-pag
     remote: sp.remote === "1",
     travel: sp.travel === "1",
     emerging: sp.emerging === "1",
+    availableOn: sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : undefined,
     sort: sp.sort === "newest" ? "newest" : "recent",
     page: Number(sp.page) || 1,
   };
@@ -86,6 +87,9 @@ export async function TalentDiscovery({ sp, basePath, className = "container-pag
                   </option>
                 ))}
               </Select>
+            </Field>
+            <Field label={t.talent.filters.availableOn} htmlFor="date" hint={t.talent.filters.availableOnHint}>
+              <Input id="date" name="date" type="date" defaultValue={filters.availableOn} />
             </Field>
             <Field label={t.talent.filters.maxBudget} htmlFor="maxBudget">
               <Input id="maxBudget" name="maxBudget" type="number" min={0} step="any" defaultValue={filters.maxBudget} />
