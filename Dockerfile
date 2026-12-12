@@ -21,7 +21,8 @@ RUN pnpm prisma generate && pnpm build
 # ---- tools image for migrations / optional demo seed ----
 FROM deps AS migrate
 COPY --from=builder /app/src/generated ./src/generated
-COPY public/demo/manifest.json ./public/demo/manifest.json
+# The seed keeps only manifest entries whose files exist, so the demo images must be present here too.
+COPY public/demo ./public/demo
 CMD ["pnpm", "prisma", "migrate", "deploy"]
 
 # ---- runtime ----
