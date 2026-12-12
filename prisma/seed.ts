@@ -22,6 +22,7 @@ import {
   ORG_POSTS,
 } from "./seed-data/content";
 import { createAvatarPicker, imageUrl, loadManifest, pickDistinct, pickImage, type ManifestImage } from "./seed-data/images";
+import { seedExtras } from "./seed-extras";
 
 // ───────────── Guard ─────────────
 if (process.env.APP_ENV === "production" && process.env.SEED_DEMO !== "true") {
@@ -556,6 +557,20 @@ async function main() {
       createdAt: ago(n.daysAgo, i % 6),
     })),
   });
+
+  // ───────────── Extra activity (payments, reviews, messages, comments, events, campaign) ─────────────
+  const extras = await seedExtras({
+    prisma,
+    user,
+    profile,
+    org,
+    service,
+    opp,
+    mainEventId: eventId,
+    mediaByArtist,
+    posts: postRows.map((p) => ({ id: p.id!, talentProfileId: p.talentProfileId, organizationId: p.organizationId, createdAt: p.createdAt as Date })),
+  });
+  console.log("➕ Extra demo activity:", extras);
 
   // ───────────── Summary ─────────────
   const demo = { isDemo: true };

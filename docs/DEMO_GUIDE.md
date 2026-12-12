@@ -12,8 +12,17 @@ Before a demo, re-seed: `pnpm db:seed`. This resets all demo accounts and their 
 
 Every AI feature works without an API key in clearly labelled fallback mode. With `AI_PROVIDER` and a key set, the same flows use Claude or OpenAI. The floating **Asistent RISE** button is available on every workspace page.
 
+## What each demo account contains
+| Account | Ready-made data to show |
+|---|---|
+| `client@rise.demo` | Completed + paid + reviewed bookings (Alexandra, Andrei), a confirmed paid booking (Corina), a pending offer, an unread conversation, favorites/follows, a personal gig with applicants, a festival photo with an incoming license request (Licențe) |
+| `talent@rise.demo` | 2 new collaboration requests (incl. Bistro Lumina), completed paid bookings with 5★/4★ reviews (earnings on the panel), applications in several statuses, unread messages, blocked dates, ~290 profile views, AI gig matches |
+| `org@rise.demo` | Festival: 8 applicants across 3 gigs, confirmed + awaiting-payment bookings, a saved AI line-up on the 2027 event, last year's event with fan content; Bistro: completed reviewed booking, a January event series |
+| `brand@rise.demo` | Aurora Drinks: active campaign with candidates and license requests (one awaiting the creator, one accepted and awaiting rights review), a completed reviewed video booking, a UGC conversation |
+| `admin@rise.demo` | Platform overview at `/admin` |
+
 ## 0. Navigation tour (≈1 min)
-- Log in with any account: everyone lands on the **home feed** (tabs *Pentru tine · Urmăriți · Recente*, discovery modules between posts, recommendations on the right).
+- Log in with any account: everyone starts on **Descoperă** (artist discovery with filters). **Postări** holds the content feed (tabs *Pentru tine · Urmăriți · Recente*, discovery modules between posts, recommendations on the right).
 - Type in the top search bar „Fotograf de nuntă în Cluj sub 5.000 lei” → **/search** shows *Potriviri inteligente* immediately, plus artists, services, gigs and posts. It works logged out too (automatic matching, no AI cost).
 - **+ Creează** opens Postare / Serviciu / Oportunitate / Eveniment. **Eu** opens the private hub, the artist panel and your organizations.
 - Open an organization from **Eu** to switch to its dashboard (sidebar, „Necesită atenție”, quick AI actions). **← Înapoi la RISE** returns to the feed.

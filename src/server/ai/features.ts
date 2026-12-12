@@ -194,6 +194,9 @@ ${taxonomyPrompt(index)}`,
     },
   });
   if (result.data.categorySlug && !index.bySlug.has(result.data.categorySlug)) result.data.categorySlug = null;
+  // Keep price and pricing type consistent (the form drops the price for CUSTOM_QUOTE).
+  if (result.data.basePriceRon != null && result.data.pricingType === "CUSTOM_QUOTE") result.data.pricingType = "FIXED";
+  if (result.data.basePriceRon == null && result.data.pricingType !== "CUSTOM_QUOTE") result.data.pricingType = "CUSTOM_QUOTE";
   return result;
 }
 
@@ -221,9 +224,10 @@ export async function generatePortfolioItemText(userId: string, facts: ProfileFa
 // ───────────────────────── Career assistant (deterministic first) ─────────────────────────
 
 export const careerSchema = z.object({
-  strengths: z.array(z.string().max(200)).max(4),
-  improvements: z.array(z.string().max(200)).max(5),
-  nextSteps: z.array(z.string().max(200)).max(4),
+  // Lenient maxima (models sometimes return one extra item); trimmed to the UI limits after validation.
+  strengths: z.array(z.string().max(200)).max(8).describe("Maximum 4"),
+  improvements: z.array(z.string().max(200)).max(8).describe("Maximum 5"),
+  nextSteps: z.array(z.string().max(200)).max(8).describe("Maximum 4"),
 });
 
 export async function generateCareerAdvice(
@@ -249,7 +253,7 @@ export async function generateCareerAdvice(
       nextSteps: ["Rulează căutarea de oportunități potrivite din panoul tău", "Aplică la 2-3 oportunități relevante săptămâna aceasta"],
     };
   };
-  return runAI({
+  const result = await runAI({
     feature: "career_assistant",
     userId,
     schema: careerSchema,
@@ -259,6 +263,9 @@ export async function generateCareerAdvice(
     maxTokens: 800,
     fallback,
   });
+  const d = result.data;
+  result.data = { strengths: d.strengths.slice(0, 4), improvements: d.improvements.slice(0, 5), nextSteps: d.nextSteps.slice(0, 4) };
+  return result;
 }
 
 // ───────────────────────── Gig creator ─────────────────────────
