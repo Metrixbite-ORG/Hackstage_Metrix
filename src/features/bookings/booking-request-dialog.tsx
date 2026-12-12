@@ -22,6 +22,7 @@ export function BookingRequestDialog({
   variant = "primary",
   applicationId,
   className,
+  unavailable = [],
 }: {
   talentProfileId: string;
   talentName: string;
@@ -34,9 +35,13 @@ export function BookingRequestDialog({
   variant?: ButtonProps["variant"];
   applicationId?: string;
   className?: string;
+  /** Public calendar data ("YYYY-MM-DD" ranges) used for an early, non-blocking warning. The server re-checks on confirmation. */
+  unavailable?: { start: string; end: string }[];
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [date, setDate] = useState("");
+  const clash = !!date && unavailable.some((r) => r.start <= date && date <= r.end);
   const [pending, start] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -108,12 +113,19 @@ export function BookingRequestDialog({
           )}
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t.bookings.eventDate} htmlFor="eventDate">
-              <Input id="eventDate" name="eventDate" type="date" min={new Date().toISOString().slice(0, 10)} />
+              <Input id="eventDate" name="eventDate" type="date" min={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} />
             </Field>
             <Field label={t.bookings.city} htmlFor="city">
               <Input id="city" name="city" maxLength={120} />
             </Field>
           </div>
+          {clash ? (
+            <p role="alert" className="-mt-2 rounded-lg bg-warning-50 px-3 py-2 text-xs font-semibold text-warning-600">
+              {t.calendar.dateClash}
+            </p>
+          ) : (
+            unavailable.length > 0 && <p className="-mt-2 text-xs text-ink-muted">{t.calendar.requestHint}</p>
+          )}
           <Field label={t.bookings.requirements} htmlFor="requirements" error={errors.requirements}>
             <Textarea id="requirements" name="requirements" required minLength={15} maxLength={3000} placeholder={t.bookings.requirementsPlaceholder} rows={4} />
           </Field>

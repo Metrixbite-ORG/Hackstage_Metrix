@@ -15,7 +15,7 @@ export const getCurrentUser = cache(async () => {
     where: { id: session.user.id },
     include: {
       settings: true,
-      talentProfile: { select: { id: true, slug: true, displayName: true, avatarUrl: true, isPublished: true } },
+      talentProfile: { select: { id: true, slug: true, displayName: true, avatarUrl: true, isPublished: true, headline: true } },
       memberships: {
         include: { organization: { select: { id: true, slug: true, name: true, logoUrl: true, type: true } } },
         orderBy: { createdAt: "asc" },

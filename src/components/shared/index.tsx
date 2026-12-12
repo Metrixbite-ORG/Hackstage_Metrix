@@ -35,16 +35,19 @@ export function SectionHeader({
   subtitle,
   href,
   linkLabel = t.common.seeAll,
+  size = "lg",
 }: {
   title: string;
   subtitle?: string;
   href?: string;
   linkLabel?: string;
+  /** "md" for headers inside cards and dashboards. */
+  size?: "lg" | "md";
 }) {
   return (
-    <div className="mb-5 flex items-end justify-between gap-4">
+    <div className={cn("flex items-end justify-between gap-4", size === "md" ? "mb-3" : "mb-5")}>
       <div>
-        <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{title}</h2>
+        <h2 className={cn("font-extrabold tracking-tight text-ink", size === "md" ? "text-base" : "text-xl sm:text-2xl")}>{title}</h2>
         {subtitle && <p className="mt-1 text-sm text-ink-muted">{subtitle}</p>}
       </div>
       {href && (
@@ -100,7 +103,7 @@ export function StatCard({
   href?: string;
 }) {
   const body = (
-    <Card className={cn("flex items-start gap-4 p-5", href && "transition-shadow hover:shadow-lift")}>
+    <Card className={cn("flex h-full items-start gap-4 p-5", href && "transition-shadow hover:shadow-lift")}>
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
         <Icon className="size-5" />
       </span>
@@ -111,7 +114,13 @@ export function StatCard({
       </div>
     </Card>
   );
-  return href ? <Link href={href}>{body}</Link> : body;
+  return href ? (
+    <Link href={href} className="block h-full">
+      {body}
+    </Link>
+  ) : (
+    body
+  );
 }
 
 /** Image with a consistent aspect ratio and a tasteful placeholder when missing. */
@@ -231,5 +240,37 @@ export function Pagination({
         </span>
       )}
     </nav>
+  );
+}
+
+/** Several key numbers in one card (instead of a row of disconnected stat boxes). */
+export function StatStrip({ items, className }: { items: { label: string; value: React.ReactNode; icon: LucideIcon; hint?: string; href?: string }[]; className?: string }) {
+  return (
+    <Card className={cn("grid grid-cols-2 divide-line overflow-hidden lg:grid-cols-4 lg:divide-x", className)}>
+      {items.map((s, i) => {
+        const inner = (
+          <>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <s.icon className="size-[18px]" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-semibold text-ink-muted">{s.label}</span>
+              <span className="block text-xl font-extrabold tracking-tight text-ink">{s.value}</span>
+              {s.hint && <span className="block truncate text-[11px] text-ink-faint">{s.hint}</span>}
+            </span>
+          </>
+        );
+        const cls = cn("flex items-start gap-3 p-4", i % 2 === 1 && "border-l border-line lg:border-l-0", i >= 2 && "border-t border-line lg:border-t-0");
+        return s.href ? (
+          <Link key={s.label} href={s.href} className={cn(cls, "transition-colors hover:bg-muted/60")}>
+            {inner}
+          </Link>
+        ) : (
+          <div key={s.label} className={cls}>
+            {inner}
+          </div>
+        );
+      })}
+    </Card>
   );
 }

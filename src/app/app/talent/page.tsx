@@ -9,6 +9,8 @@ import {
   Images,
   MessageSquare,
   PenSquare,
+  PlayCircle,
+  CalendarX,
   Send,
   Sparkles,
   Store,
@@ -21,12 +23,13 @@ import {
 import { requireTalent } from "@/lib/auth/talent";
 import { db } from "@/lib/db";
 import { plural, t } from "@/lib/i18n";
-import { formatMoney } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { profileCompleteness } from "@/server/services/profile-completeness";
 import { findGigsForTalent } from "@/server/matching/gig-finder";
 import { unreadConversationCount } from "@/server/services/messaging";
-import { PageHeader, StatCard } from "@/components/shared";
+import { PageHeader, StatStrip } from "@/components/shared";
+import { StatusBadge } from "@/components/shared/status-badge";
 import { Badge, Card } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
 
@@ -44,6 +47,16 @@ export default async function ArtistPanelPage() {
     findGigsForTalent(profile.id, 3),
     db.payment.aggregate({ where: { status: "SUCCEEDED", booking: { talentProfileId: profile.id } }, _sum: { payoutMinor: true } }),
     db.service.count({ where: { talentProfileId: profile.id, status: "PUBLISHED" } }),
+  ]);
+  const now = new Date();
+  const [upcomingBookings, upcomingBlocks] = await Promise.all([
+    db.booking.findMany({
+      where: { talentProfileId: profile.id, status: { in: ["CONFIRMED", "AWAITING_PAYMENT", "AWAITING_CONFIRMATION"] }, eventDate: { gte: now } },
+      orderBy: { eventDate: "asc" },
+      take: 3,
+      select: { id: true, eventDate: true, status: true, city: true, client: { select: { name: true } }, service: { select: { title: true } } },
+    }),
+    db.availabilityPeriod.findMany({ where: { talentProfileId: profile.id, endDate: { gte: now } }, orderBy: { startDate: "asc" }, take: 2 }),
   ]);
   const gigs = await db.opportunity.findMany({ where: { id: { in: matches.map((m) => m.opportunityId) } }, select: { id: true, title: true, city: true } });
 
@@ -69,6 +82,7 @@ export default async function ArtistPanelPage() {
     { href: "/app/talent/posts", ...t.artistPanel.tools.post, icon: PenSquare },
     { href: "/app/talent/services/new", ...t.artistPanel.tools.service, icon: Store },
     { href: "/app/talent/portfolio", ...t.artistPanel.tools.portfolio, icon: Images },
+    { href: "/app/talent/showcase", ...t.artistPanel.tools.showcase, icon: PlayCircle },
     { href: "/app/talent/opportunities", ...t.artistPanel.tools.gigs, icon: Target },
     { href: "/app/talent/ai-studio", ...t.artistPanel.tools.studio, icon: Sparkles },
   ];
@@ -78,7 +92,6 @@ export default async function ArtistPanelPage() {
       <PageHeader
         title={t.artistPanel.title}
         subtitle={t.artistPanel.subtitle}
-        eyebrow={profile.isPublished ? <Badge tone="success">{t.profileEditor.published}</Badge> : <Badge tone="warning">{t.profileEditor.unpublished}</Badge>}
         actions={
           <Button asChild variant="secondary">
             <Link href={`/talent/${profile.slug}`}>
@@ -88,60 +101,14 @@ export default async function ArtistPanelPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <Card className="p-5">
-          <p className="mb-3 font-extrabold">{t.artistPanel.todo}</p>
-          {todo.length ? (
-            <ul className="space-y-2">
-              {todo.map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="flex items-center gap-3 rounded-xl border border-line p-3 hover:border-brand-200 hover:bg-brand-50/40">
-                    <item.icon className={cn("size-5 shrink-0", item.tone)} />
-                    <span className="flex-1 text-sm font-semibold">{item.label}</span>
-                    <ArrowRight className="size-4 text-ink-faint" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="flex items-center gap-2 text-sm text-ink-muted">
-              <CheckCircle2 className="size-4 text-success-600" /> {t.artistPanel.allClear}
-            </p>
-          )}
-        </Card>
-
-        <Card className="p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <p className="flex items-center gap-1.5 font-extrabold">
-              <Sparkles className="size-4 text-brand-600" /> {t.artistPanel.aiMatches}
-            </p>
-            <Link href="/app/talent/opportunities" className="text-xs font-semibold text-brand-700 hover:underline">
-              {t.common.seeAll}
-            </Link>
-          </div>
-          {matches.length ? (
-            <ul className="space-y-2">
-              {matches.map((m) => {
-                const o = gigs.find((g) => g.id === m.opportunityId);
-                if (!o) return null;
-                return (
-                  <li key={m.opportunityId}>
-                    <Link href={`/opportunities/${o.id}`} className="flex items-center gap-3 rounded-xl border border-line p-3 hover:border-brand-200 hover:bg-brand-50/40">
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold">{o.title}</span>
-                        <span className="block truncate text-xs text-ink-muted">{m.reasons[0] ?? o.city}</span>
-                      </span>
-                      <Badge tone="brand">{m.score}%</Badge>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="text-sm text-ink-muted">{t.gigFinder.empty}</p>
-          )}
-        </Card>
-      </div>
+      <StatStrip
+        items={[
+          { label: t.dashboard.stats.followers, value: followers, icon: Users },
+          { label: t.artistPanel.views, value: profile.profileViews, icon: Eye },
+          { label: t.dashboard.stats.activeApplications, value: activeApps, icon: Send, href: "/app/talent/applications" },
+          { label: t.payments.earnings, value: formatMoney(earnings._sum.payoutMinor ?? 0), icon: Wallet, hint: t.artistPanel.simulated },
+        ]}
+      />
 
       {!setupDone && (
         <Card className="p-5">
@@ -167,35 +134,122 @@ export default async function ArtistPanelPage() {
         </Card>
       )}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label={t.dashboard.stats.followers} value={followers} icon={Users} />
-        <StatCard label={t.artistPanel.views} value={profile.profileViews} icon={Eye} />
-        <StatCard label={t.dashboard.stats.activeApplications} value={activeApps} icon={Send} href="/app/talent/applications" />
-        <StatCard label={t.payments.earnings} value={formatMoney(earnings._sum.payoutMinor ?? 0)} icon={Wallet} hint={t.payments.earningsHint} />
-      </div>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <div className="min-w-0 space-y-6">
+          <Card className="p-5">
+            <p className="mb-3 font-extrabold">{t.artistPanel.todo}</p>
+            {todo.length ? (
+              <ul className="space-y-2">
+                {todo.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className="flex items-center gap-3 rounded-xl border border-line p-3 hover:border-brand-200 hover:bg-brand-50/40">
+                      <item.icon className={cn("size-5 shrink-0", item.tone)} />
+                      <span className="min-w-0 flex-1 text-sm font-semibold">{item.label}</span>
+                      <ArrowRight className="size-4 shrink-0 text-ink-faint" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="flex items-center gap-2 text-sm text-ink-muted">
+                <CheckCircle2 className="size-4 text-success-600" /> {t.artistPanel.allClear}
+              </p>
+            )}
+          </Card>
 
-      <section>
-        <p className="mb-3 flex items-center gap-1.5 font-extrabold">
-          <Sparkles className="size-4 text-brand-600" /> {t.artistPanel.aiTools}
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <Link
-              key={tool.href + tool.title}
-              href={tool.href}
-              className="group flex items-start gap-3 rounded-card border border-brand-100 bg-gradient-to-br from-brand-50/70 to-surface p-4 transition-shadow hover:shadow-lift"
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-coral-500 text-white">
-                <tool.icon className="size-5" />
-              </span>
-              <span>
-                <span className="block font-bold text-ink group-hover:text-brand-700">{tool.title}</span>
-                <span className="block text-sm text-ink-muted">{tool.body}</span>
-              </span>
-            </Link>
-          ))}
+          <Card className="p-5">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="font-extrabold">{t.artistPanel.agenda}</p>
+              <Link href="/app/talent/availability" className="text-xs font-semibold text-brand-700 hover:underline">
+                {t.artistPanel.openCalendar}
+              </Link>
+            </div>
+            {upcomingBookings.length || upcomingBlocks.length ? (
+              <ul className="divide-y divide-line">
+                {upcomingBookings.map((b) => (
+                  <li key={b.id}>
+                    <Link href={`/app/bookings/${b.id}`} className="flex items-center gap-3 py-2.5 hover:opacity-80">
+                      <CalendarCheck className="size-4 shrink-0 text-success-600" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{b.service?.title ?? b.client.name}</span>
+                        <span className="text-xs text-ink-muted">{b.eventDate ? formatDate(b.eventDate) : ""}{b.city ? ` · ${b.city}` : ""}</span>
+                      </span>
+                      <StatusBadge kind="booking" status={b.status} />
+                    </Link>
+                  </li>
+                ))}
+                {upcomingBlocks.map((p) => (
+                  <li key={p.id} className="flex items-center gap-3 py-2.5">
+                    <CalendarX className="size-4 shrink-0 text-coral-500" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold">{t.artistPanel.blocked}</span>
+                      <span className="text-xs text-ink-muted">
+                        {formatDate(new Date(`${p.startDate.toISOString().slice(0, 10)}T12:00:00Z`))} - {formatDate(new Date(`${p.endDate.toISOString().slice(0, 10)}T12:00:00Z`))}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-ink-muted">{t.artistPanel.agendaEmpty}</p>
+            )}
+          </Card>
         </div>
-      </section>
+
+        <Card className="min-w-0 overflow-hidden border-brand-200 p-0">
+          <div className="bg-gradient-to-br from-brand-600 via-brand-500 to-coral-500 p-5 text-white">
+            <p className="flex items-center gap-1.5 text-lg font-extrabold">
+              <Sparkles className="size-5" /> {t.artistPanel.aiHub}
+            </p>
+            <p className="text-sm text-white/85">{t.artistPanel.aiHubBody}</p>
+          </div>
+          <div className="p-5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-sm font-extrabold">{t.artistPanel.aiMatches}</p>
+              <Link href="/app/talent/opportunities" className="text-xs font-semibold text-brand-700 hover:underline">
+                {t.common.seeAll}
+              </Link>
+            </div>
+            {matches.length ? (
+              <ul className="space-y-2">
+                {matches.map((m) => {
+                  const o = gigs.find((g) => g.id === m.opportunityId);
+                  if (!o) return null;
+                  return (
+                    <li key={m.opportunityId}>
+                      <Link href={`/opportunities/${o.id}`} className="flex items-center gap-3 rounded-xl border border-line p-3 hover:border-brand-200 hover:bg-brand-50/40">
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold">{o.title}</span>
+                          <span className="block truncate text-xs text-ink-muted">{m.reasons[0] ?? o.city}</span>
+                        </span>
+                        <Badge tone="brand">{m.score}%</Badge>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="text-sm text-ink-muted">{t.gigFinder.empty}</p>
+            )}
+            <p className="mt-5 mb-2 text-sm font-extrabold">{t.artistPanel.aiTools}</p>
+            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+              {tools.map((tool) => (
+                <li key={tool.href + tool.title}>
+                  <Link href={tool.href} className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-brand-50">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white">
+                      <tool.icon className="size-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold text-ink">{tool.title}</span>
+                      <span className="block text-xs text-ink-muted">{tool.body}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

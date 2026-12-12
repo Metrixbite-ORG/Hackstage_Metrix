@@ -40,9 +40,10 @@ export function AppShell({
   if (orgId) {
     const groups = orgNavs[orgId]!;
     const switcher = <OrgSwitcher options={orgOptions} activeId={orgId} />;
+    const darkSwitcher = <OrgSwitcher options={orgOptions} activeId={orgId} dark />;
     return (
       <div className="flex min-h-dvh">
-        <OrgSidebar groups={groups} switcher={switcher} />
+        <OrgSidebar groups={groups} switcher={darkSwitcher} />
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-md sm:px-6">
             <OrgMobileNav groups={groups} switcher={switcher} />

@@ -8,7 +8,15 @@ export default async function TalentAreaLayout({ children }: { children: React.R
   if (!user.talentProfile) return <>{children}</>;
   return (
     <div className="lg:flex lg:gap-8">
-      <TalentSubnav />
+      <TalentSubnav
+        identity={{
+          displayName: user.talentProfile.displayName,
+          avatarUrl: user.talentProfile.avatarUrl,
+          slug: user.talentProfile.slug,
+          isPublished: user.talentProfile.isPublished,
+          headline: user.talentProfile.headline,
+        }}
+      />
       <div className="min-w-0 flex-1">{children}</div>
     </div>
   );

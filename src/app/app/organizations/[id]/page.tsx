@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  Building2,
   ArrowRight,
   Briefcase,
   CalendarCheck,
@@ -20,7 +21,7 @@ import { db } from "@/lib/db";
 import { labels, plural, t } from "@/lib/i18n";
 import { formatDate, formatRelative } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { PageHeader, SectionHeader, StatCard } from "@/components/shared";
+import { PageHeader, SectionHeader, StatStrip } from "@/components/shared";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Avatar, Badge, Card } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
@@ -90,12 +91,28 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
           </div>
         }
         actions={
-          <Button asChild variant="ghost">
-            <Link href={`/organizations/${organization.slug}`}>
-              <ExternalLink /> {t.organizations.publicPage}
-            </Link>
-          </Button>
+          <>
+            <Button asChild variant="ghost">
+              <Link href={`/organizations/${organization.slug}`}>
+                <ExternalLink /> {t.organizations.publicPage}
+              </Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link href={`${base}/profile`}>
+                <Building2 /> {t.orgProfile.edit}
+              </Link>
+            </Button>
+          </>
         }
+      />
+
+      <StatStrip
+        items={[
+          { label: t.dashboard.stats.openOpportunities, value: openOpps, icon: Briefcase, href: `${base}/opportunities` },
+          { label: t.dashboard.stats.totalApplicants, value: totalApplicants, icon: Users, hint: `${newApplicants} ${t.dashboard.stats.newApplicants.toLowerCase()}` },
+          { label: t.dashboard.stats.events, value: eventsCount, icon: CalendarDays, href: `${base}/events` },
+          { label: t.dashboard.stats.bookings, value: activeBookings, icon: CalendarCheck, href: `${base}/bookings` },
+        ]}
       />
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
@@ -160,16 +177,10 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
         </Card>
       )}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label={t.dashboard.stats.openOpportunities} value={openOpps} icon={Briefcase} href={`${base}/opportunities`} />
-        <StatCard label={t.dashboard.stats.totalApplicants} value={totalApplicants} icon={Users} hint={`${newApplicants} ${t.dashboard.stats.newApplicants.toLowerCase()}`} />
-        <StatCard label={t.dashboard.stats.events} value={eventsCount} icon={CalendarDays} href={`${base}/events`} />
-        <StatCard label={t.dashboard.stats.bookings} value={activeBookings} icon={CalendarCheck} href={`${base}/bookings`} />
-      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
-          <SectionHeader title={t.dashboard.recentApplications} href={`${base}/opportunities`} />
+          <SectionHeader size="md" title={t.dashboard.recentApplications} href={`${base}/opportunities`} />
           {recentApps.length ? (
             <ul className="divide-y divide-line">
               {recentApps.map((a) => (
@@ -193,7 +204,7 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
         </Card>
         <div className="space-y-6">
           <Card className="p-5">
-            <SectionHeader title={t.orgPanel.upcomingEvents} href={`${base}/events`} />
+            <SectionHeader size="md" title={t.orgPanel.upcomingEvents} href={`${base}/events`} />
             {upcomingEvents.length ? (
               <ul className="space-y-2">
                 {upcomingEvents.map((e) => (
@@ -213,7 +224,7 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
             )}
           </Card>
           <Card className="p-5">
-            <SectionHeader title={t.orgPanel.activeGigs} href={`${base}/opportunities`} />
+            <SectionHeader size="md" title={t.orgPanel.activeGigs} href={`${base}/opportunities`} />
             {activeGigs.length ? (
               <ul className="space-y-2">
                 {activeGigs.map((o) => (

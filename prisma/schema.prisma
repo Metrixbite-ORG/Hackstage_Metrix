@@ -384,6 +384,12 @@ model TalentProfile {
   showCity         Boolean  @default(true)
   showSocialLinks  Boolean  @default(true)
   showExperience   Boolean  @default(true)
+  // Profile customization: accent preset (see src/config/profile-themes.ts) and the featured showcase slideshow.
+  accentTheme      String   @default("violet")
+  showcaseEnabled  Boolean  @default(false)
+  showcaseTitle    String?
+  // Ordered slides: [{ itemId, caption }] referencing the artist's own published portfolio items.
+  showcaseSlides   Json?
   isPublished      Boolean  @default(false)
   isDemo           Boolean  @default(false)
   profileViews     Int      @default(0)

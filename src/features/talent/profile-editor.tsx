@@ -78,16 +78,18 @@ export function ProfileEditor({ profile, categories, skills, images }: { profile
   // Contextual AI: profile builder (fills several fields) and bio generator (fills the bio). Never saves.
   const [builderOpen, setBuilderOpen] = useState(false);
   const [builderText, setBuilderText] = useState("");
+  const [useMaterials, setUseMaterials] = useState(images.length > 0);
   const [builderResult, setBuilderResult] = useState<{ source: "ai" | "fallback"; reason?: string; missing: string[] } | null>(null);
   const [bioOpen, setBioOpen] = useState(false);
   const [bioTone, setBioTone] = useState<keyof typeof t.studio.tones>("professional");
   const [bioExtra, setBioExtra] = useState("");
   const [bioSource, setBioSource] = useState<{ source: "ai" | "fallback"; reason?: string } | null>(null);
   const [aiPending, startAI] = useTransition();
+  const [dirty, setDirty] = useState(false);
 
   function runBuilder() {
     startAI(async () => {
-      const res = await aiProfileBuilder(builderText);
+      const res = await aiProfileBuilder(builderText, useMaterials);
       if (!res.ok) {
         toast.error(res.fieldErrors ? Object.values(res.fieldErrors)[0] : res.error);
         return;
@@ -166,18 +168,20 @@ export function ProfileEditor({ profile, categories, skills, images }: { profile
         return;
       }
       setErrors({});
+      setDirty(false);
       toast.success(res.message);
       router.refresh();
     });
   }
 
   return (
-    <form action={onSubmit} className="space-y-6">
+    <form id="profile-form" action={onSubmit} onChange={() => setDirty(true)} onClickCapture={(e) => (e.target as HTMLElement).closest("button[type=button]") && setDirty(true)} className="space-y-6">
       {builderOpen ? (
         <AIBox title={t.profileEditor.aiBuilderTitle} onClose={() => setBuilderOpen(false)}>
           <p className="text-sm text-ink-soft">{t.studio.profileBuilderHint}</p>
           <Textarea value={builderText} onChange={(e) => setBuilderText(e.target.value)} rows={4} placeholder={t.studio.profileBuilderPlaceholder} aria-label={t.profileEditor.aiBuilderTitle} maxLength={3000} className="bg-surface" />
-          <AIButton pending={aiPending} disabled={builderText.trim().length < 15} onClick={runBuilder}>
+          <Checkbox checked={useMaterials} onChange={(e) => setUseMaterials(e.target.checked)} label={t.profileEditor.aiUseMaterials} />
+          <AIButton pending={aiPending} disabled={builderText.trim().length < 15 && !useMaterials} onClick={runBuilder}>
             {t.profileEditor.aiFill}
           </AIButton>
           {builderResult && (
@@ -370,9 +374,13 @@ export function ProfileEditor({ profile, categories, skills, images }: { profile
         <Checkbox name="showExperience" defaultChecked={profile.showExperience} label={t.profileEditor.showExperience} />
       </Card>
 
-      <div className="sticky bottom-20 z-10 flex justify-end">
-        <Button type="submit" size="lg" disabled={pending} className="shadow-lift">
-          {pending ? t.common.saving : t.common.save}
+      <div className="sticky bottom-20 z-20 flex items-center justify-between gap-3 rounded-card border border-line bg-surface/95 px-4 py-3 shadow-lift backdrop-blur lg:bottom-4">
+        <p className={cn("flex items-center gap-2 text-sm font-semibold", dirty ? "text-warning-600" : "text-ink-muted")}>
+          <span className={cn("size-2 shrink-0 rounded-full", dirty ? "bg-warning-600" : "bg-success-600")} aria-hidden />
+          {dirty ? t.profileEditor.unsaved : t.profileEditor.saveHint}
+        </p>
+        <Button type="submit" disabled={pending}>
+          {pending ? t.common.saving : t.profileEditor.saveChanges}
         </Button>
       </div>
     </form>

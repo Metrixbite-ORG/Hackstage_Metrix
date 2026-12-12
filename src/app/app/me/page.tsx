@@ -45,72 +45,92 @@ export default async function MeHubPage() {
     }),
   ]);
 
-  const shortcuts: { href: string; label: string; hint: string; icon: LucideIcon; badge?: string }[] = [
-    { href: "/app/favorites", label: t.nav.favorites, hint: t.me.favoritesHint, icon: Heart, badge: favCount ? fmt(t.me.savedCount, { count: favCount }) : undefined },
-    { href: "/app/bookings", label: t.nav.bookings, hint: t.me.bookingsHint, icon: CalendarCheck, badge: activeBookings ? fmt(t.me.activeCount, { count: activeBookings }) : undefined },
-    { href: "/app/opportunities", label: t.nav.requests, hint: t.me.requestsHint, icon: Briefcase, badge: myOpps ? fmt(t.me.activeCount, { count: myOpps }) : undefined },
-    { href: "/app/messages", label: t.nav.messages, hint: t.me.messagesHint, icon: MessageSquare, badge: unread ? String(unread) : undefined },
-    { href: "/app/notifications", label: t.nav.notifications, hint: t.me.notificationsHint, icon: Bell, badge: unreadNotifications ? String(unreadNotifications) : undefined },
-    { href: "/app/content", label: t.nav.myContent, hint: t.me.contentHint, icon: Camera, badge: contentCount ? String(contentCount) : undefined },
-    { href: "/app/licenses", label: t.nav.licenses, hint: t.me.licensesHint, icon: Scale, badge: licenseCount ? String(licenseCount) : undefined },
-    { href: "/app/settings", label: t.nav.settings, hint: t.me.settingsHint, icon: Settings },
+  type Shortcut = { href: string; label: string; hint: string; icon: LucideIcon; badge?: string };
+  const groups: { title: string; items: Shortcut[] }[] = [
+    {
+      title: t.me.groups.activity,
+      items: [
+        { href: "/app/bookings", label: t.nav.bookings, hint: t.me.bookingsHint, icon: CalendarCheck, badge: activeBookings ? fmt(t.me.activeCount, { count: activeBookings }) : undefined },
+        { href: "/app/opportunities", label: t.nav.requests, hint: t.me.requestsHint, icon: Briefcase, badge: myOpps ? fmt(t.me.activeCount, { count: myOpps }) : undefined },
+        { href: "/app/messages", label: t.nav.messages, hint: t.me.messagesHint, icon: MessageSquare, badge: unread ? String(unread) : undefined },
+        { href: "/app/notifications", label: t.nav.notifications, hint: t.me.notificationsHint, icon: Bell, badge: unreadNotifications ? String(unreadNotifications) : undefined },
+      ],
+    },
+    {
+      title: t.me.groups.collections,
+      items: [
+        { href: "/app/favorites", label: t.nav.favorites, hint: t.me.favoritesHint, icon: Heart, badge: favCount ? fmt(t.me.savedCount, { count: favCount }) : undefined },
+        { href: "/app/content", label: t.nav.myContent, hint: t.me.contentHint, icon: Camera, badge: contentCount ? String(contentCount) : undefined },
+        { href: "/app/licenses", label: t.nav.licenses, hint: t.me.licensesHint, icon: Scale, badge: licenseCount ? String(licenseCount) : undefined },
+        { href: "/app/settings", label: t.nav.settings, hint: t.me.settingsHint, icon: Settings },
+      ],
+    },
   ];
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <Card className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-        <Avatar src={user.talentProfile?.avatarUrl ?? user.image} name={user.name} size="lg" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-extrabold tracking-tight">{user.name}</h1>
-          <p className="text-sm text-ink-muted">{t.me.subtitle}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {user.talentProfile ? (
-            <>
-              <Button asChild variant="secondary">
-                <Link href={`/talent/${user.talentProfile.slug}`}>
-                  <ExternalLink /> {t.nav.publicProfile}
-                </Link>
-              </Button>
+      <Card className="overflow-hidden p-0">
+        <div className="h-2 bg-gradient-to-r from-coral-500/80 via-brand-500 to-brand-700" />
+        <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+          <Avatar src={user.talentProfile?.avatarUrl ?? user.image} name={user.name} size="lg" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold tracking-wider text-coral-500 uppercase">{user.talentProfile ? t.me.roleArtist : t.me.roleClient}</p>
+            <h1 className="text-2xl font-extrabold tracking-tight">{user.name}</h1>
+            <p className="text-sm text-ink-muted">{t.me.subtitle}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {user.talentProfile ? (
+              <>
+                <Button asChild variant="secondary">
+                  <Link href={`/talent/${user.talentProfile.slug}`}>
+                    <ExternalLink /> {t.nav.publicProfile}
+                  </Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/app/talent">
+                    <LayoutDashboard /> {t.artistPanel.title}
+                  </Link>
+                </Button>
+              </>
+            ) : (
               <Button asChild>
-                <Link href="/app/talent">
-                  <LayoutDashboard /> {t.artistPanel.title}
+                <Link href="/app/talent/activate">
+                  <Sparkles /> {t.nav.activateTalent}
                 </Link>
               </Button>
-            </>
-          ) : (
-            <Button asChild>
-              <Link href="/app/talent/activate">
-                <Sparkles /> {t.nav.activateTalent}
-              </Link>
-            </Button>
-          )}
+            )}
+          </div>
         </div>
       </Card>
 
-      <section>
-        <p className="mb-3 font-extrabold">{t.me.shortcuts}</p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {shortcuts.map((s) => (
-            <Link key={s.href} href={s.href} className="group flex items-start gap-3 rounded-card border border-line bg-surface p-4 transition-shadow hover:shadow-lift">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-ink-soft group-hover:bg-brand-50 group-hover:text-brand-700">
-                <s.icon className="size-5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-ink">{s.label}</span>
-                  {s.badge && <Badge tone="brand">{s.badge}</Badge>}
-                </span>
-                <span className="block text-xs text-ink-muted">{s.hint}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {groups.map((g) => (
+          <Card key={g.title} className="p-2">
+            <p className="px-3 pt-3 pb-1 text-[11px] font-bold tracking-wider text-ink-faint uppercase">{g.title}</p>
+            <ul>
+              {g.items.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-muted/70">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-ink-soft group-hover:bg-brand-50 group-hover:text-brand-700">
+                      <s.icon className="size-[18px]" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold text-ink">{s.label}</span>
+                      <span className="block truncate text-xs text-ink-muted">{s.hint}</span>
+                    </span>
+                    {s.badge && <Badge tone="brand">{s.badge}</Badge>}
+                    <ArrowRight className="size-4 shrink-0 text-ink-faint" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card className="p-5">
-          <SectionHeader title={t.dashboard.recentRequests} href="/app/bookings" />
+          <SectionHeader size="md" title={t.dashboard.recentRequests} href="/app/bookings" />
           {recentBookings.length ? (
             <ul className="divide-y divide-line">
               {recentBookings.map((b) => (

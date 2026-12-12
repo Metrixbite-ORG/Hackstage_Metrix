@@ -19,7 +19,11 @@ import { formatServicePrice } from "@/features/services/service-card";
 import { ShareButton } from "@/features/talent/share-button";
 import { ContactButton } from "@/features/messages/contact-button";
 import { Stars } from "@/features/reviews/review-form";
-import { formatDate, formatRelative } from "@/lib/format";
+import { formatRelative } from "@/lib/format";
+import { themeStyle } from "@/config/profile-themes";
+import { loadPublicShowcase } from "@/server/services/showcase";
+import { ShowcasePlayer } from "@/features/talent/showcase-player";
+import { AvailabilityCalendar } from "@/features/talent/availability-calendar";
 
 export const dynamic = "force-dynamic";
 
@@ -63,12 +67,22 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
     user ? db.follow.findUnique({ where: { followerId_talentProfileId: { followerId: user.id, talentProfileId: profile.id } } }) : null,
     db.review.findMany({ where: { talentProfileId: profile.id }, orderBy: { createdAt: "desc" }, take: 20, include: { author: { select: { name: true } } } }),
   ]);
-  const blocked = await db.availabilityPeriod.findMany({
-    where: { talentProfileId: profile.id, endDate: { gte: new Date() } },
-    orderBy: { startDate: "asc" },
-    take: 5,
-    select: { id: true, startDate: true, endDate: true },
-  });
+  const now = new Date();
+  const [blocked, bookedDates, showcase] = await Promise.all([
+    db.availabilityPeriod.findMany({
+      where: { talentProfileId: profile.id, endDate: { gte: new Date(now.getTime() - 31 * 86400000) } },
+      orderBy: { startDate: "asc" },
+      take: 60,
+      select: { id: true, startDate: true, endDate: true },
+    }),
+    // Only the dates are public - never the client, notes or amounts.
+    db.booking.findMany({
+      where: { talentProfileId: profile.id, status: { in: ["CONFIRMED", "AWAITING_PAYMENT", "IN_PROGRESS"] }, eventDate: { gte: new Date(now.getTime() - 31 * 86400000) } },
+      select: { eventDate: true },
+      take: 60,
+    }),
+    loadPublicShowcase(profile),
+  ]);
   const avgRating = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : null;
   const liked = await getLikedPostIds(user?.id, posts.map((p) => p.id));
 
@@ -83,6 +97,10 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
     organizations: orgs,
     signedIn: !!user,
     loginNext: `/talent/${profile.slug}`,
+    unavailable: [
+      ...blocked.map((b) => ({ start: b.startDate.toISOString().slice(0, 10), end: b.endDate.toISOString().slice(0, 10) })),
+      ...bookedDates.filter((b) => b.eventDate).map((b) => ({ start: b.eventDate!.toISOString().slice(0, 10), end: b.eventDate!.toISOString().slice(0, 10) })),
+    ],
   };
   const socials = profile.showSocialLinks
     ? [
@@ -93,13 +111,14 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
     : [];
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" style={themeStyle(profile.accentTheme)}>
       {!profile.isPublished && (
         <div className="bg-warning-50 py-2 text-center text-sm font-semibold text-warning-600">{t.talent.previewBanner}</div>
       )}
       <div className="relative h-56 bg-night sm:h-80">
         <MediaImage src={profile.coverUrl ?? (profile.portfolioItems[0] ? mediaUrl(profile.portfolioItems[0].mediaAsset) : null)} alt="" aspect="h-full" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[var(--pa)] to-[var(--pa-to)]" />
       </div>
 
       <div className="container-page">
@@ -165,6 +184,12 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
             </Badge>
           ))}
         </div>
+
+        {showcase.length > 0 && (
+          <div className="mt-8">
+            <ShowcasePlayer slides={showcase} title={profile.showcaseTitle} name={profile.displayName} />
+          </div>
+        )}
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
           <Tabs defaultValue="portfolio">
@@ -318,21 +343,17 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
               )}
               <div className="border-t border-line pt-4">
                 <p className="mb-1 flex items-center gap-2 font-bold">
-                  <CalendarClock className="size-4 text-brand-600" /> {t.talent.availability}
+                  <CalendarClock className="size-4 text-[var(--pa)]" /> {t.calendar.publicTitle}
                 </p>
                 <p className="text-ink-muted">{profile.availabilityNote || t.talent.availabilityUnknown}</p>
-                {blocked.length > 0 && (
-                  <div className="mt-2">
-                    <p className="text-xs font-semibold text-ink-soft">{t.availability.unavailableOn}:</p>
-                    <ul className="mt-1 space-y-0.5 text-xs text-ink-muted">
-                      {blocked.map((b) => (
-                        <li key={b.id}>
-                          {formatDate(b.startDate, { day: "numeric", month: "short" })} - {formatDate(b.endDate, { day: "numeric", month: "short", year: "numeric" })}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <div className="mt-3">
+                  <AvailabilityCalendar
+                    months={1}
+                    blocks={blocked.map((b) => ({ start: b.startDate.toISOString().slice(0, 10), end: b.endDate.toISOString().slice(0, 10) }))}
+                    bookings={bookedDates.filter((b) => b.eventDate).map((b) => ({ date: b.eventDate!.toISOString().slice(0, 10) }))}
+                  />
+                  <p className="mt-2 text-xs text-ink-faint">{t.calendar.publicNote}</p>
+                </div>
               </div>
               {socials.length > 0 && (
                 <div className="flex flex-wrap gap-2 border-t border-line pt-4">

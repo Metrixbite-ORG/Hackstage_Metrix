@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Save } from "lucide-react";
 import { requireTalent } from "@/lib/auth/talent";
 import { db } from "@/lib/db";
 import { t } from "@/lib/i18n";
@@ -38,6 +38,9 @@ export default async function ProfileEditorPage({ searchParams }: { searchParams
               </Link>
             </Button>
             <PublishToggle published={profile.isPublished} />
+            <Button type="submit" form="profile-form">
+              <Save /> {t.common.save}
+            </Button>
           </>
         }
       />

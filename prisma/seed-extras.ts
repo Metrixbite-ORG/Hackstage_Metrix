@@ -285,6 +285,9 @@ const EXTRA_APPLICATIONS: { opp: string; artist: string; status: Prisma.Applicat
   { opp: "client-duo", artist: "maria", status: "UNDER_REVIEW", priceRon: 2400, daysAgo: 4, message: "Formăm un duo voce + pian, repertoriu adaptat pentru aniversări în familie." },
 ];
 
+const startOfDay = (d: Date) => new Date(`${d.toISOString().slice(0, 10)}T00:00:00Z`);
+const endOfDay = (d: Date) => new Date(`${d.toISOString().slice(0, 10)}T23:59:59Z`);
+
 export async function seedExtras(ctx: ExtrasContext) {
   const { prisma, user, profile, org, service, opp } = ctx;
   let extraMedia = 0;
@@ -427,14 +430,18 @@ export async function seedExtras(ctx: ExtrasContext) {
   await prisma.comment.createMany({ data: commentRows });
 
   // ───────────── Availability (blocked periods) ─────────────
+  // ago(-n) = n days in the future, so the start is the smaller offset.
   await prisma.availabilityPeriod.createMany({
     data: [
       { talentProfileId: profile("andrei"), startDate: ago(-10), endDate: ago(-10), note: "Nuntă privată (rezervat în afara platformei)" },
-      { talentProfileId: profile("andrei"), startDate: ago(-60), endDate: ago(-53), note: "Concediu la mare" },
-      { talentProfileId: profile("maria"), startDate: ago(-14), endDate: ago(-12), note: "Turneu cu trupa" },
-      { talentProfileId: profile("nordvest"), startDate: ago(-90), endDate: ago(-80), note: "Înregistrări album" },
-      { talentProfileId: profile("alexandra"), startDate: ago(-30), endDate: ago(-28), note: null },
-    ],
+      { talentProfileId: profile("andrei"), startDate: ago(-26), endDate: ago(-23), note: "Mini-turneu acustic Sibiu - Brașov" },
+      { talentProfileId: profile("andrei"), startDate: ago(-53), endDate: ago(-60), note: "Concediu la mare" },
+      { talentProfileId: profile("maria"), startDate: ago(-12), endDate: ago(-14), note: "Turneu cu trupa" },
+      { talentProfileId: profile("maria"), startDate: ago(-31), endDate: ago(-31), note: null },
+      { talentProfileId: profile("nordvest"), startDate: ago(-80), endDate: ago(-90), note: "Înregistrări album" },
+      { talentProfileId: profile("alexandra"), startDate: ago(-28), endDate: ago(-30), note: null },
+      { talentProfileId: profile("alexandra"), startDate: ago(-5), endDate: ago(-6), note: "Ședință foto în afara platformei" },
+    ].map((p) => ({ ...p, startDate: startOfDay(p.startDate < p.endDate ? p.startDate : p.endDate), endDate: endOfDay(p.startDate < p.endDate ? p.endDate : p.startDate) })),
   });
 
   // ───────────── More applicants (festival, bistro, Aurora, client gig) ─────────────
@@ -669,6 +676,45 @@ export async function seedExtras(ctx: ExtrasContext) {
       n("brand", "license.accepted", "Licență acceptată de autor", "Roxana Tănase a acceptat termenii - urmează verificarea drepturilor", `/app/organizations/${org("aurora")}/licenses`, 6),
     ],
   });
+
+  // ───────────── Showcases + accent themes (profile customization) ─────────────
+  const SHOWCASES: { key: string; theme: string; title: string; captions: string[] }[] = [
+    {
+      key: "andrei",
+      theme: "coral",
+      title: "Serile acustice - 2026",
+      captions: [
+        "O seară caldă de vineri, doar chitara și vocea",
+        "Repetiții în grădină înainte de concert",
+        "Aniversări private, cu piese alese de sărbătoriți",
+        "Sesiuni live înregistrate acasă",
+        "Open mic-uri în Cluj-Napoca, unde am început",
+      ],
+    },
+    { key: "maria", theme: "night", title: "Soul & jazz, live", captions: ["Voce soul pentru seri de club", "Recepții și gale cu repertoriu jazz", "Momente intime cu publicul", "Colaborări cu muzicieni live"] },
+    { key: "alexandra", theme: "gold", title: "Povești de nuntă în lumină naturală", captions: ["Emoția primului dans", "Detalii care spun povestea zilei", "Portrete în lumină naturală", "Momente surprinse fără regie"] },
+    { key: "vlad", theme: "ocean", title: "House & electronic - festival sets", captions: ["Seturi de festival până la răsărit", "Energie de club, public pe ringul de dans", "Evenimente corporate cu muzică pe măsură", "Echipament propriu, sunet curat"] },
+    { key: "corina", theme: "emerald", title: "Pictură live la evenimente", captions: ["Tabloul prinde viață în timpul evenimentului", "Nunți și botezuri, pictate pe loc", "Culori alese după atmosfera serii", "Un cadou care rămâne"] },
+    { key: "tudor", theme: "violet", title: "Saxofon jazz - primii pași pe scenă", captions: ["Seri de jazz în cluburi mici", "Improvizație și blues", "Repetiții cu trio-ul", "Concerte în aer liber"] },
+  ];
+  for (const sc of SHOWCASES) {
+    const items = await prisma.portfolioItem.findMany({
+      where: { talentProfileId: profile(sc.key), isPublished: true, mediaAsset: { visibility: "PUBLIC", type: { in: ["IMAGE", "VIDEO"] } } },
+      orderBy: [{ isFeatured: "desc" }, { sortOrder: "asc" }],
+      take: sc.captions.length,
+      select: { id: true, title: true },
+    });
+    if (!items.length) continue;
+    await prisma.talentProfile.update({
+      where: { id: profile(sc.key) },
+      data: {
+        accentTheme: sc.theme,
+        showcaseEnabled: true,
+        showcaseTitle: sc.title,
+        showcaseSlides: items.map((it, i) => ({ itemId: it.id, caption: sc.captions[i] ?? it.title ?? "" })),
+      },
+    });
+  }
 
   return {
     bookings: EXTRA_BOOKINGS.length,

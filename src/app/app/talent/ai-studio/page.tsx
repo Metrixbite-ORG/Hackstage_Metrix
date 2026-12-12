@@ -7,6 +7,7 @@ import { isAIConfigured } from "@/server/ai/provider";
 import { Notice, PageHeader } from "@/components/shared";
 import { Badge } from "@/components/ui/primitives";
 import { AIStudio } from "@/features/ai/studio";
+import { AIBanner } from "@/components/ai/ai-banner";
 
 export default async function AIStudioPage() {
   const { profile, user } = await requireTalent("/app/talent/ai-studio");
@@ -36,6 +37,7 @@ export default async function AIStudioPage() {
           {t.ai.fallbackNotice}
         </Notice>
       )}
+      <AIBanner title={t.aiEntry.showcaseTitle} body={t.aiEntry.showcaseBody} href="/app/talent/showcase" cta={t.aiEntry.showcaseCta} className="mb-6" />
       <AIStudio
         images={images.map((m) => ({ id: m.id, url: mediaUrl(m) }))}
         items={items.map((i) => ({ id: i.id, title: i.title ?? i.mediaAsset.title, url: mediaUrl(i.mediaAsset) }))}

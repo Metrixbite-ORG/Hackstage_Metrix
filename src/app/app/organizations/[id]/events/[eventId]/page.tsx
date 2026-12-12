@@ -84,7 +84,7 @@ export default async function EventDashboardPage({ params }: { params: Promise<{
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
-          <SectionHeader title={t.events.openOpportunities} />
+          <SectionHeader size="md" title={t.events.openOpportunities} />
           {event.opportunities.length ? (
             <ul className="divide-y divide-line">
               {event.opportunities.map((o) => (
@@ -104,7 +104,7 @@ export default async function EventDashboardPage({ params }: { params: Promise<{
           )}
         </Card>
         <Card className="p-6">
-          <SectionHeader title={t.events.lineups} />
+          <SectionHeader size="md" title={t.events.lineups} />
           {event.lineups.length ? (
             <div className="space-y-4">
               {event.lineups.map((l) => {

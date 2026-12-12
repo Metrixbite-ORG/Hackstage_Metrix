@@ -6,6 +6,7 @@ import { getFavoriteSets, getTaxonomy } from "@/server/services/talent-queries";
 import { searchServices } from "@/server/services/content-queries";
 import { ServiceCard } from "@/features/services/service-card";
 import { EmptyState, PageHeader, Pagination } from "@/components/shared";
+import { AIBanner } from "@/components/ai/ai-banner";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Input, Select } from "@/components/ui/input";
 
@@ -23,6 +24,12 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   return (
     <div className="container-page py-10">
       <PageHeader title={t.services.marketplaceTitle} subtitle={t.services.marketplaceSubtitle} />
+      <AIBanner title={t.aiEntry.servicesTitle} body={t.aiEntry.servicesBody} className="mb-6">
+        <form action="/search" className="flex flex-col gap-2 sm:flex-row">
+          <Input name="q" required minLength={3} placeholder={t.aiEntry.servicesPlaceholder} aria-label={t.aiEntry.servicesTitle} className="flex-1 bg-surface" />
+          <Button type="submit">{t.aiEntry.servicesCta}</Button>
+        </form>
+      </AIBanner>
       <form className="mb-6 grid gap-3 rounded-card border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[1fr_220px_180px_auto_auto]" action="/marketplace">
         <Input name="q" defaultValue={sp.q} placeholder={t.common.search} aria-label={t.common.search} />
         <Select name="category" defaultValue={sp.category ?? ""} aria-label={t.services.category}>

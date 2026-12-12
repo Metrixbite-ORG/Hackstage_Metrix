@@ -25,7 +25,7 @@ export default async function FavoritesPage() {
       {empty && <EmptyState icon={Heart} title={t.favorites.empty} />}
       {talents.length > 0 && (
         <section>
-          <SectionHeader title={t.favorites.artists} />
+          <SectionHeader size="md" title={t.favorites.artists} />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {talents.map((p) => (
               <TalentCard key={p.id} talent={toTalentCard(p)} favorited />
@@ -35,7 +35,7 @@ export default async function FavoritesPage() {
       )}
       {services.length > 0 && (
         <section>
-          <SectionHeader title={t.favorites.services} />
+          <SectionHeader size="md" title={t.favorites.services} />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <ServiceCard key={s.id} service={s} favorited />
@@ -45,7 +45,7 @@ export default async function FavoritesPage() {
       )}
       {followed.length > 0 && (
         <section>
-          <SectionHeader title={t.favorites.following} />
+          <SectionHeader size="md" title={t.favorites.following} />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {followed.map((p) => (
               <TalentCard key={p.id} talent={toTalentCard(p)} favorited={talents.some((x) => x.id === p.id)} />

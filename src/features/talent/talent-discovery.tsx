@@ -40,7 +40,10 @@ export async function TalentDiscovery({ sp, basePath, className = "container-pag
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
         <aside>
-          <form className="sticky top-24 flex flex-col gap-4 rounded-card border border-line bg-surface p-5" action={basePath}>
+          <form
+            className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pb-0"
+            action={basePath}
+          >
             <p className="flex items-center gap-2 font-bold">
               <SlidersHorizontal className="size-4" /> {t.talent.filters.title}
             </p>
@@ -98,7 +101,7 @@ export async function TalentDiscovery({ sp, basePath, className = "container-pag
                 <option value="newest">{t.talent.filters.sortNewest}</option>
               </Select>
             </Field>
-            <div className="flex gap-2">
+            <div className="flex gap-2 bg-surface lg:sticky lg:bottom-0 lg:-mx-5 lg:border-t lg:border-line lg:px-5 lg:py-4">
               <Button type="submit" className="flex-1">
                 {t.talent.filters.apply}
               </Button>

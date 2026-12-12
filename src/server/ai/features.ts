@@ -52,7 +52,7 @@ export const profileSuggestionSchema = z.object({
 });
 export type ProfileSuggestion = z.infer<typeof profileSuggestionSchema>;
 
-export async function generateProfileSuggestion(userId: string, description: string, displayName: string) {
+export async function generateProfileSuggestion(userId: string, description: string, displayName: string, materials = "") {
   const index = await getTaxonomyIndex();
   const result = await runAI({
     feature: "profile_builder",
@@ -64,10 +64,11 @@ export async function generateProfileSuggestion(userId: string, description: str
 - categorySlugs/genreSlugs: doar slug-uri din listă.
 - services: servicii posibile deduse din ce face artistul (fără prețuri).
 - missingInfo: ce informații importante lipsesc (ex. oraș, ani de experiență, exemple de lucrări).
+- Dacă primești și lucrările existente ale artistului, folosește-le ca dovezi pentru stil, categorii și abilități.
 ${taxonomyPrompt(index)}`,
-    prompt: `Numele artistului: ${displayName}\n${userData("descriere", description, 3000)}`,
+    prompt: `Numele artistului: ${displayName}\n${userData("descriere", description || "-", 3000)}${materials ? `\n${userData("lucrari_existente", materials, 3000)}` : ""}`,
     maxTokens: 1500,
-    fallback: () => fallbackProfile(description, displayName),
+    fallback: () => fallbackProfile(`${description} ${materials}`.trim(), displayName),
   });
   const data = result.data;
   return {

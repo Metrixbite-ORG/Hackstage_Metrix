@@ -15,7 +15,7 @@ export default async function AvailabilityPage() {
   const [periods, bookings] = await Promise.all([
     db.availabilityPeriod.findMany({ where: { talentProfileId: profile.id, endDate: { gte: now } }, orderBy: { startDate: "asc" } }),
     db.booking.findMany({
-      where: { talentProfileId: profile.id, status: { in: ["CONFIRMED", "AWAITING_PAYMENT", "IN_PROGRESS"] }, eventDate: { gte: now } },
+      where: { talentProfileId: profile.id, status: { in: ["CONFIRMED", "AWAITING_PAYMENT", "AWAITING_CONFIRMATION", "IN_PROGRESS"] }, eventDate: { gte: now } },
       orderBy: { eventDate: "asc" },
       include: { client: { select: { name: true } }, organization: { select: { name: true } } },
     }),
@@ -23,7 +23,7 @@ export default async function AvailabilityPage() {
   return (
     <div className="space-y-8">
       <PageHeader title={t.availability.title} subtitle={t.availability.subtitle} />
-      <AvailabilityManager periods={periods} />
+      <AvailabilityManager periods={periods} bookings={bookings.filter((b) => b.eventDate).map((b) => ({ date: b.eventDate!.toISOString().slice(0, 10) }))} />
       <section>
         <h2 className="mb-3 text-lg font-extrabold">{t.availability.upcomingBookings}</h2>
         {bookings.length ? (

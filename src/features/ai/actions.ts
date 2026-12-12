@@ -21,6 +21,7 @@ import {
   type ServiceDraft,
 } from "@/server/ai/features";
 import type { AIResult } from "@/server/ai/run";
+import { generateOrgProfile, generatePromoKit, generateShowcase, type OrgProfileDraft, type PromoKit, type ShowcaseCandidate, type ShowcaseSlide } from "@/server/ai/showcase";
 
 async function talentContext() {
   const user = await requireUser();
@@ -53,10 +54,17 @@ const toneLabel = (v: z.infer<typeof tone>) => t.studio.tones[v];
 
 type AIAction<T> = Promise<ActionResult<AIResult<T>>>;
 
-export async function aiProfileBuilder(description: string) {
+export async function aiProfileBuilder(description: string, useMaterials = false) {
   return runAction(async () => {
     const { user, profile } = await talentContext();
-    const res = await generateProfileSuggestion(user.id, text(15, 3000).parse(description), profile.displayName);
+    let materials = "";
+    if (useMaterials) {
+      // The artist's own existing work (titles, descriptions, tags) as extra context - never invented.
+      const items = await showcaseCandidates(profile.id);
+      materials = items.map((i) => [i.title, i.description, i.tags.join(", ")].filter(Boolean).join(" - ")).filter(Boolean).slice(0, 20).join("\n");
+    }
+    const desc = useMaterials && materials ? z.string().trim().max(3000).parse(description) : text(15, 3000).parse(description);
+    const res = await generateProfileSuggestion(user.id, desc, profile.displayName, materials);
     const index = await db.category.findMany({ where: { slug: { in: [...res.data.categorySlugs, ...res.data.genreSlugs] } }, select: { slug: true, name: true } });
     return ok({ ...res, categoryNames: index });
   });
@@ -159,5 +167,43 @@ export async function aiApplicationMessage(opportunityId: string): AIAction<{ me
     const opp = await db.opportunity.findFirst({ where: { id: z.string().min(1).parse(opportunityId), status: "PUBLISHED" } });
     if (!opp) throw new NotFoundError();
     return ok(await generateApplicationMessage(user.id, facts, { title: opp.title, description: opp.description }));
+  });
+}
+
+async function showcaseCandidates(talentProfileId: string): Promise<ShowcaseCandidate[]> {
+  const items = await db.portfolioItem.findMany({
+    where: { talentProfileId, isPublished: true, mediaAsset: { visibility: "PUBLIC", type: { in: ["IMAGE", "VIDEO"] } } },
+    orderBy: [{ isFeatured: "desc" }, { sortOrder: "asc" }],
+    take: 30,
+    include: { mediaAsset: { select: { type: true, title: true, tags: true } } },
+  });
+  return items.map((i) => ({ id: i.id, type: i.mediaAsset.type, title: i.title ?? i.mediaAsset.title, description: i.description, tags: i.mediaAsset.tags, isFeatured: i.isFeatured }));
+}
+
+/** Builds a slideshow proposal from the artist's own published works. Fills the editor; saving is a separate explicit action. */
+export async function aiShowcase(focus: string): AIAction<{ title: string; slides: ShowcaseSlide[] }> {
+  return runAction(async () => {
+    const { user, profile, facts } = await talentContext();
+    const candidates = await showcaseCandidates(profile.id);
+    if (!candidates.length) return { ok: false, error: t.showcase.needItems };
+    return ok(await generateShowcase(user.id, facts, candidates, z.string().max(500).parse(focus)));
+  });
+}
+
+export async function aiPromoKit(focus: string): AIAction<PromoKit> {
+  return runAction(async () => {
+    const { user, facts } = await talentContext();
+    return ok(await generatePromoKit(user.id, facts, z.string().max(600).parse(focus)));
+  });
+}
+
+/** Organization description draft (create and edit forms). Any signed-in user may draft; saving re-checks org permissions. */
+export async function aiOrgProfile(input: { name: string; typeLabel: string; city: string; notes: string }): AIAction<OrgProfileDraft> {
+  return runAction(async () => {
+    const user = await requireUser();
+    const data = z
+      .object({ name: z.string().trim().min(2, t.ai.tooShort).max(120), typeLabel: z.string().max(80), city: z.string().max(80), notes: z.string().max(2000) })
+      .parse(input);
+    return ok(await generateOrgProfile(user.id, data));
   });
 }

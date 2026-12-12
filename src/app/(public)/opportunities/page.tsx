@@ -10,6 +10,10 @@ import { OpportunityCard } from "@/features/opportunities/opportunity-card";
 import { EmptyState, PageHeader, Pagination } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Input, Select } from "@/components/ui/input";
+import { Badge } from "@/components/ui/primitives";
+import { AIBanner } from "@/components/ai/ai-banner";
+import { findGigsForTalent } from "@/server/matching/gig-finder";
+import { db } from "@/lib/db";
 
 export const metadata: Metadata = { title: t.opportunities.title };
 export const dynamic = "force-dynamic";
@@ -22,6 +26,8 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
     getTaxonomy(),
     getCurrentUser(),
   ]);
+  const matches = user?.talentProfile ? await findGigsForTalent(user.talentProfile.id, 3) : [];
+  const matchGigs = matches.length ? await db.opportunity.findMany({ where: { id: { in: matches.map((m) => m.opportunityId) } }, select: { id: true, title: true } }) : [];
   return (
     <div className="container-page py-10">
       <PageHeader
@@ -42,6 +48,37 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
           </>
         }
       />
+      {user?.talentProfile ? (
+        <AIBanner title={t.aiEntry.gigsTitle} body={t.aiEntry.gigsBody} href="/app/talent/opportunities" cta={t.aiEntry.gigsCta} className="mb-6">
+          {matchGigs.length > 0 && (
+            <ul className="grid gap-2 md:grid-cols-3">
+              {matches.map((m) => {
+                const g = matchGigs.find((x) => x.id === m.opportunityId);
+                if (!g) return null;
+                return (
+                  <li key={g.id}>
+                    <Link href={`/opportunities/${g.id}`} className="flex items-center gap-2 rounded-xl border border-line bg-surface p-3 hover:border-brand-200">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{g.title}</span>
+                        <span className="block truncate text-xs text-ink-muted">{m.reasons[0]}</span>
+                      </span>
+                      <Badge tone="brand">{m.score}%</Badge>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </AIBanner>
+      ) : (
+        <AIBanner
+          title={t.aiEntry.postGigTitle}
+          body={user ? t.aiEntry.postGigBody : t.aiEntry.postGigGuestBody}
+          href={user ? "/app/opportunities/new" : "/login?next=/app/opportunities/new"}
+          cta={t.aiEntry.postGigCta}
+          className="mb-6"
+        />
+      )}
       <form className="mb-6 grid gap-3 rounded-card border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[1fr_200px_200px_160px_auto_auto]" action="/opportunities">
         <Input name="q" defaultValue={sp.q} placeholder={t.common.search} aria-label={t.common.search} />
         <Select name="type" defaultValue={type ?? ""} aria-label={t.opportunities.filters.type}>
