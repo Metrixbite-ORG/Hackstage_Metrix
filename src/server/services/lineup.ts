@@ -1,4 +1,6 @@
 import "server-only";
+import { unavailableTalentIds } from "./availability";
+import { t } from "@/lib/i18n";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { runAI, userData } from "@/server/ai/run";
@@ -25,12 +27,17 @@ const lineupPlanSchema = z.object({
   atmosphere: z.array(z.string()).max(5),
 });
 
+const UNAVAILABLE_REASON = t.calendar.lineupBusy;
+const AVAILABLE_REASON = t.calendar.lineupFree;
+
 export type LineupCandidate = {
   talent: TalentCardData;
   score: number;
   reasons: string[];
   costKind: CostKind;
   costMinor: number | null;
+  /** The artist's calendar shows them busy on the event dates (ranked last, never auto-selected). */
+  unavailable?: boolean;
 };
 
 export type LineupPosition = {
@@ -66,7 +73,7 @@ function costFor(services: { basePriceMinor: number | null; category: { slug: st
   return { costKind: "STARTING_PRICE", costMinor: Math.min(...pool.map((s) => s.basePriceMinor!)) };
 }
 
-export async function buildLineup(opts: { userId: string; brief: string; budgetMinor: number | null; city: string | null }) {
+export async function buildLineup(opts: { userId: string; brief: string; budgetMinor: number | null; city: string | null; dates?: { start: Date; end: Date } | null }) {
   const index = await getTaxonomyIndex();
   const plan = await runAI({
     feature: "lineup_builder",
@@ -101,18 +108,23 @@ ${taxonomyPrompt(index)}`,
       select: { talentProfileId: true, basePriceMinor: true, category: { select: { slug: true, parent: { select: { slug: true } } } } },
     });
     const cards = await getTalentCardsByIds(fresh.map((m) => m.talentProfileId));
+    const busy = opts.dates ? await unavailableTalentIds(fresh.map((m) => m.talentProfileId), opts.dates.start, opts.dates.end) : new Set<string>();
     const byId = new Map(cards.map((c) => [c.id, c]));
     const candidates: LineupCandidate[] = fresh
       .filter((m) => byId.has(m.talentProfileId))
       .map((m) => ({
         talent: byId.get(m.talentProfileId)!,
         score: m.score,
-        reasons: m.reasons.slice(0, 3),
+        reasons: busy.has(m.talentProfileId) ? [UNAVAILABLE_REASON, ...m.reasons.slice(0, 2)] : opts.dates ? [...m.reasons.slice(0, 2), AVAILABLE_REASON] : m.reasons.slice(0, 3),
+        unavailable: busy.has(m.talentProfileId),
         ...costFor(services.filter((s) => s.talentProfileId === m.talentProfileId), cats[0] ?? null),
-      }));
-    if (candidates[0]) used.add(candidates[0].talent.id);
+      }))
+      // Available artists first; busy ones stay visible as alternatives.
+      .sort((a, b) => Number(a.unavailable) - Number(b.unavailable));
+    const pick = candidates.find((c) => !c.unavailable) ?? null;
+    if (pick) used.add(pick.talent.id);
     const label = index.bySlug.get(pos.label)?.name ?? pos.label;
-    raw.push({ label, categorySlug: cats[0] ?? null, reason: pos.reason, selected: candidates[0] ?? null, candidates });
+    raw.push({ label, categorySlug: cats[0] ?? null, reason: pos.reason, selected: pick, candidates });
   }
 
   const fitted = fitToBudget(raw.map((p) => ({ selected: p.selected, candidates: p.candidates })), budgetMinor);

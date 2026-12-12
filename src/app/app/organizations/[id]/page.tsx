@@ -202,8 +202,8 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
             <p className="text-sm text-ink-muted">{t.applications.applicantsEmpty}</p>
           )}
         </Card>
-        <div className="space-y-6">
-          <Card className="p-5">
+        <Card className="divide-y divide-line p-0">
+          <div className="p-5">
             <SectionHeader size="md" title={t.orgPanel.upcomingEvents} href={`${base}/events`} />
             {upcomingEvents.length ? (
               <ul className="space-y-2">
@@ -222,8 +222,8 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
             ) : (
               <p className="text-sm text-ink-muted">{t.orgPanel.noEvents}</p>
             )}
-          </Card>
-          <Card className="p-5">
+          </div>
+          <div className="p-5">
             <SectionHeader size="md" title={t.orgPanel.activeGigs} href={`${base}/opportunities`} />
             {activeGigs.length ? (
               <ul className="space-y-2">
@@ -239,8 +239,8 @@ export default async function OrgOverviewPage({ params }: { params: Promise<{ id
             ) : (
               <p className="text-sm text-ink-muted">{t.opportunities.manageEmpty}</p>
             )}
-          </Card>
-        </div>
+          </div>
+        </Card>
       </div>
     </div>
   );

@@ -33,8 +33,8 @@ Core marketplace functionality comes first: profiles, discovery, AI matching, gi
 
 ## Navigation model (do not reintroduce per-role dashboards)
 - **Individuals (fans and artists) share one platform shell**: the global top bar (`components/layout/header-bar.tsx`, `global-header.tsx`) on both public pages and `/app`, plus a bottom tab bar on mobile. After login everyone starts on **Descoperă** (`/talent`; `/app` redirects there once onboarding is done). The content feed is **Postări** at `/app/posts` (`features/feed`), second in the navigation.
-- **Artists are users with extra tools**, not a separate workspace. Artist tools live under `/app/talent/*` in the same shell, with `TalentSubnav` (`TALENT_SUBNAV` in `config/navigation.ts`). Non-artists get the private „Eu” hub `/app/me`; there is no public fan profile.
-- **Organizations get the productivity sidebar** (`AppShell` → `OrgSidebar`). It is picked for `/app/organizations/[id]/*` and for shared routes (`/app/bookings`, `/app/opportunities`, `/app/licenses`, `/app/discover`, `/app/messages`) when the URL has `?org=<id>`. Org links to shared pages append `?org=<id>`. „← Înapoi la RISE” returns to the feed.
+- **Artists are users with extra tools**, not a separate workspace. Artist tools live under `/app/talent/*` in the same shell, with `TalentSubnav` (grouped `TALENT_SUBNAV_GROUPS` in `config/navigation.ts`, identity card on top). Non-artists get the private „Eu” hub `/app/me`; there is no public fan profile.
+- **Organizations get the productivity sidebar** (`AppShell` → `OrgSidebar`, dark „night” style with grouped sections from `orgNavigation`). It is picked for `/app/organizations/[id]/*` and for shared routes (`/app/bookings`, `/app/opportunities`, `/app/licenses`, `/app/discover`, `/app/messages`) when the URL has `?org=<id>`. Org links to shared pages append `?org=<id>`. „← Înapoi la RISE” returns to the feed.
 - **Search is unified**: `/search?q=` (header, landing hero, feed card). Natural-language queries trigger smart matching automatically; guests get deterministic matching only (no LLM). `/talent` stays as the advanced-filters page.
 
 ## Authorization rules
@@ -54,7 +54,8 @@ Core marketplace functionality comes first: profiles, discovery, AI matching, gi
 - User text is wrapped with `userData()` and treated as data, never as instructions.
 - Matching (`scoring.ts`) is deterministic and shared by Talent Finder, Gig Finder and Lineup Builder. AI only extracts intent and phrases text.
 - Scores are labelled "compatibilitate estimată". Matching never auto-rejects candidates.
-- **Contextual AI pattern**: inside workflows use `AIButton` / `AIBox` / `AIHint` from `components/ai/ai-assist.tsx`. At most one AI entry point per form section. AI only **fills editable fields** (controlled state); it never saves, publishes or sends. Always show `AISourceNotice` with the result. AI Studio remains the hub for all tools.
+- **Contextual AI pattern**: inside workflows use `AIButton` / `AIBox` / `AIHint` from `components/ai/ai-assist.tsx`. At most one AI entry point per form section. AI only **fills editable fields** (controlled state); it never saves, publishes or sends. Always show `AISourceNotice` with the result. AI Studio remains the hub for all tools. Page-level entry points use `AIBanner` (`components/ai/ai-banner.tsx`).
+- **Availability**: calendar days are UTC "YYYY-MM-DD" strings (`features/talent/availability-calendar.tsx`); periods are stored as whole days (00:00-23:59:59 UTC). Public views show only blocked/booked days - never notes or clients. Availability ranks candidates; it never hides them silently.
 
 ## Design system
 - Tokens live in `src/app/globals.css` (`@theme`): canvas off-white, ink charcoal, `brand-*` violet, `coral-*` accent, `night` dark sections. The font is Manrope.

@@ -1101,6 +1101,8 @@ export const ro = {
     publicTitle: "Calendar de disponibilitate",
     publicNote: "Zilele libere nu garantează disponibilitatea - artistul confirmă fiecare cerere.",
     requestHint: "Verifică disponibilitatea în calendarul artistului înainte de a trimite cererea.",
+    lineupBusy: "Indisponibil la data evenimentului (calendarul artistului)",
+    lineupFree: "Liber în calendar la data evenimentului",
     dateClash: "Artistul a marcat această dată ca indisponibilă sau ocupată. Poți trimite cererea, dar e posibil să nu fie acceptată.",
   },
   availability: {

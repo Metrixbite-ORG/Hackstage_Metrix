@@ -31,3 +31,18 @@ export async function availabilityConflict(talentProfileId: string, date: Date |
   if (booked) return "booked" as const;
   return null;
 }
+/**
+ * Artists (by talent profile id) who are not available in [start, end]: a blocked calendar period
+ * overlaps, or a confirmed collaboration falls inside the range. Used to rank, never to hide people silently.
+ */
+export async function unavailableTalentIds(ids: string[], start: Date, end: Date): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const [blocks, bookings] = await Promise.all([
+    db.availabilityPeriod.findMany({ where: { talentProfileId: { in: ids }, startDate: { lte: end }, endDate: { gte: start } }, select: { talentProfileId: true } }),
+    db.booking.findMany({
+      where: { talentProfileId: { in: ids }, status: { in: ["CONFIRMED", "AWAITING_PAYMENT", "IN_PROGRESS"] }, eventDate: { gte: start, lte: end } },
+      select: { talentProfileId: true },
+    }),
+  ]);
+  return new Set([...blocks, ...bookings].map((r) => r.talentProfileId));
+}

@@ -53,7 +53,7 @@ export default async function EventDashboardPage({ params }: { params: Promise<{
           </Button>
         }
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
         <Card className="flex items-center gap-3 p-4">
           <CalendarDays className="size-5 text-brand-600" />
           <span className="text-sm">
@@ -82,7 +82,7 @@ export default async function EventDashboardPage({ params }: { params: Promise<{
 
       <ContentCollectionCard eventId={event.id} submissionCode={event.submissionCode} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <Card className="p-6">
           <SectionHeader size="md" title={t.events.openOpportunities} />
           {event.opportunities.length ? (

@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-12 (v1.1, UX restructuring: content-first platform)_
+_Last updated: 2026-12-13 (v1.2: polish, AI visibility, calendar, showcase, organization profile)_
 
 Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstration mode · 🔑 blocked by external credentials · ⏸ deferred · 🧪 covered by automated tests
 
@@ -8,12 +8,13 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Area | Status | Notes |
 |---|---|---|
 | Next.js 16 + TS strict + Tailwind 4 design system | ✅ | Tokens in `globals.css`; UI kit in `src/components` |
-| PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 6 migrations in `prisma/migrations` |
+| PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 8 migrations in `prisma/migrations` |
 | Universal auth (Better Auth, email+password, DB sessions) | ✅ 🧪 | Register/login/logout; sign-in rate limit configurable (`AUTH_SIGNIN_LIMIT_PER_MIN`) |
 | Onboarding (intents + interests, follow suggestions) | ✅ 🧪 | Two skippable steps; first visit after onboarding shows a welcome card on Postări, later logins start on Descoperă; intents never restrict access |
 | Talent activation on the same account | ✅ 🧪 | |
 | Organizations, memberships, roles, team management | ✅ 🧪 | Owners/admins add existing accounts with a role and remove members; last owner protected |
-| Navigation model | ✅ 🧪 | One top-bar shell for individuals (public + app) with mobile tab bar; artist tools via sub-navigation; organizations keep a sidebar workspace (`?org=` context on shared pages); server re-checks every action |
+| Navigation model | ✅ 🧪 | One top-bar shell for individuals (public + app) with mobile tab bar; artist tools via a grouped sub-navigation with an identity card; organizations get a dark, grouped sidebar workspace (`?org=` context on shared pages); server re-checks every action |
+| Organizations: public profile editor | ✅ 🧪 | `/app/organizations/[id]/profile` (owners/admins): name, type, city, website, description, logo/cover from uploads; AI description draft |
 | Postări feed (`/app/posts`) | ✅ 🧪 | Pentru tine / Urmăriți / Recente, cursor pagination, interleaved discovery modules, identity card, recommendations, gig matches |
 | Unified search `/search` | ✅ 🧪 | Automatic smart matching for natural-language queries (guests: deterministic only), artists/services/gigs/posts tabs |
 | „Eu” hub, post page | ✅ | Private `/app/me`; shareable `/posts/[id]` with full comments |
@@ -31,14 +32,19 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Portfolio (images/video/audio) | ✅ | Magic-byte validation, sharp re-encode, thumbnails, feature, reorder, visibility, delete |
 | Posts, likes, comments, follows, favorites | ✅ 🧪 | Report/moderation tools ⏸ |
 | Services marketplace | ✅ 🧪 | |
-| Availability calendar | ✅ 🧪 | Blocked periods; re-checked before confirmation; public view hides notes |
+| Availability calendar | ✅ 🧪 | Month grid: artists select day ranges to block (private notes), confirmed collaborations shown; read-only public calendar (no notes/clients); booking dialog warns on blocked dates; re-checked before confirmation; „Disponibil la data” discovery filter; line-up builder ranks free artists first |
+| Profile customization + showcase | ✅ 🧪 | Accent themes (6 presets) and an auto-playing slideshow of the artist's own works on the public profile; manual ordering/captions or AI proposal |
 
 ## AI (all labelled when running in fallback mode)
 | Area | Status | Notes |
 |---|---|---|
 | Provider abstraction (Anthropic + OpenAI) | ✅ | `AI_PROVIDER` + key; Zod-validated structured output |
-| Live AI calls | 🔑 | No API key configured yet. Every feature runs with deterministic/template fallbacks 🎭 |
+| Live AI calls | ✅ | OpenAI `gpt-6-luna` verified locally; without a key every feature runs with labelled deterministic/template fallbacks 🎭 |
 | AI Studio: profile builder, bio, post, service, portfolio, career | ✅ | Editable suggestions; nothing auto-published |
+| AI showcase builder + promo kit | ✅ 🧪 | Picks/orders the artist's own published items (ids validated) and writes captions; promo texts are copy-only |
+| AI profile from existing materials | ✅ | Profile builder can use the artist's portfolio titles/descriptions/tags as evidence |
+| AI organization profile | ✅ 🧪 | Description + tagline from short notes (create and edit forms); fills fields only |
+| Page-level AI entry points | ✅ | `AIBanner` on Oportunități (artist matches / AI gig creation), Servicii (smart search), AI Studio; AI hub on the artist panel |
 | Contextual AI in workflows | ✅ 🧪 | One pattern (`AIButton`/`AIBox`): profile editor (profile + bio), feed composer, service form, portfolio items, gig creator, apply dialog, campaigns; fills fields only |
 | AI Gig Creator (multi-role split) | ✅ 🧪 | Never invents budgets/dates |
 | AI Gig Finder | ✅ 🧪 | Real published opportunities with reasons/cautions; opted-in artists are notified about strong matches when a gig is published |
@@ -61,7 +67,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Event content collection + QR | ✅ 🧪 | Random submission code; visibility per submission; private never shown to organizers |
 | Campaigns + content finder + license requests + rights review | 🟡 🧪 | Working end to end (lower priority per product owner). Rights review is manual and demonstrative, not a legal certification |
 | Stripe / real payouts | ⏸ | Payment provider abstraction ready (`PAYMENTS_MODE`) |
-| Showreel generator (FFmpeg) | ⏸ | FFmpeg is already in the runtime image |
+| Showreel generator (FFmpeg) | 🟡 | In-browser showcase slideshow covers the demo; server-side video rendering deferred (FFmpeg is already in the runtime image) |
 | Admin moderation | 🟡 | Read-only admin overview (`/admin`) |
 
 ## Quality gates (last run)
@@ -70,7 +76,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | `pnpm typecheck` | ✅ |
 | `pnpm lint` | ✅ |
 | `pnpm test` (Vitest) | ✅ 40 tests: matching, commissions, booking/application rules, lineup math, permissions, redirects, AI validation and fallback, licensing activation |
-| `pnpm test:e2e` (Playwright) | ✅ 24 flows (incl. feed landing, header/guest smart search, AI fill in profile editor and composer, org back-to-feed, gig-match notifications and team management): registration/onboarding, talent service, AI search, booking + offer + demo payment + review, messaging, AI gig creator, gig finder apply, lineup builder, assistant, availability, content QR + privacy, comments, campaign licensing, unauthorized access |
+| `pnpm test:e2e` (Playwright) | ✅ 29 flows (v1.2 adds calendar grid + public calendar, AI showcase, promo kit, org profile with AI, date filter) - previously 24 (incl. feed landing, header/guest smart search, AI fill in profile editor and composer, org back-to-feed, gig-match notifications and team management): registration/onboarding, talent service, AI search, booking + offer + demo payment + review, messaging, AI gig creator, gig finder apply, lineup builder, assistant, availability, content QR + privacy, comments, campaign licensing, unauthorized access |
 | `pnpm build` | ✅ |
 | Docker: `docker compose --profile app build` + `up` | ✅ verified locally: migrate → app (healthy) → Caddy on :80; login and pages through the proxy; data survives app restart |
 | Deployment to a public VPS | ⏸ No VPS provisioned yet (see `docs/DEPLOYMENT.md`) |

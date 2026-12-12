@@ -75,6 +75,7 @@ export async function generateLineup(input: { eventId: string; brief: string; bu
       brief: d.brief,
       budgetMinor: d.budgetRon != null ? toMinor(d.budgetRon) : event.budgetMinor,
       city: event.city,
+      dates: event.startDate ? { start: event.startDate, end: event.endDate ?? event.startDate } : null,
     });
     return ok(result);
   });

@@ -26,6 +26,15 @@ Full plan: [`docs/plans/UX_RESTRUCTURING_PLAN.md`](docs/plans/UX_RESTRUCTURING_P
 - [x] Onboarding interests step, private „Eu” hub, shareable post page
 - [x] 40 unit + 24 e2e tests, lint, typecheck, production build, Docker re-verified
 
+## v1.2 - polish, AI visibility, calendar, showcase
+Full plan: [`docs/plans/V1_2_POLISH_PLAN.md`](docs/plans/V1_2_POLISH_PLAN.md). No features removed.
+- [x] Visual fixes: Descoperă filter panel scroll, profile save bar, equal-height stats, mobile overflow, consistent section headers
+- [x] Grouped artist sub-navigation with identity card; dark grouped organization sidebar; restructured artist panel, Eu hub and org overview
+- [x] Month-grid availability calendar (artist + public), booking warning, date filter, line-up ranking by availability
+- [x] Showcase slideshow + accent themes; AI showcase builder and promo kit
+- [x] Organization profile editor with AI; AI in create-organization form; AI profile from portfolio materials
+- [x] Page-level AI banners (Oportunități, Servicii, AI Studio)
+
 ## Next phases (priority order agreed with the product owner: core app first)
 1. Plug in an AI key and tune Romanian prompts per feature.
 2. Payments: Stripe test mode behind `PAYMENTS_MODE`, then Connect payouts.

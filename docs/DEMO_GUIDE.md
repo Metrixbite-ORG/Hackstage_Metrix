@@ -16,7 +16,8 @@ Every AI feature works without an API key in clearly labelled fallback mode. Wit
 | Account | Ready-made data to show |
 |---|---|
 | `client@rise.demo` | Completed + paid + reviewed bookings (Alexandra, Andrei), a confirmed paid booking (Corina), a pending offer, an unread conversation, favorites/follows, a personal gig with applicants, a festival photo with an incoming license request (Licențe) |
-| `talent@rise.demo` | 2 new collaboration requests (incl. Bistro Lumina), completed paid bookings with 5★/4★ reviews (earnings on the panel), applications in several statuses, unread messages, blocked dates, ~290 profile views, AI gig matches |
+| `talent@rise.demo` | 2 new collaboration requests (incl. Bistro Lumina), completed paid bookings with 5★/4★ reviews (earnings on the panel), applications in several statuses, unread messages, a calendar with blocked periods (wedding, mini-tour, holiday), ~290 profile views, AI gig matches, a published showcase slideshow with the coral accent |
+| Other artists with showcases | Maria Stan (night), Alexandra Moldovan Foto (gold), DJ Vlad Matei (ocean), Corina Marin (emerald), Tudor Ene (violet) - each with an accent theme and slideshow on the public profile |
 | `org@rise.demo` | Festival: 8 applicants across 3 gigs, confirmed + awaiting-payment bookings, a saved AI line-up on the 2027 event, last year's event with fan content; Bistro: completed reviewed booking, a January event series |
 | `brand@rise.demo` | Aurora Drinks: active campaign with candidates and license requests (one awaiting the creator, one accepted and awaiting rights review), a completed reviewed video booking, a UGC conversation |
 | `admin@rise.demo` | Platform overview at `/admin` |
@@ -27,13 +28,22 @@ Every AI feature works without an API key in clearly labelled fallback mode. Wit
 - **+ Creează** opens Postare / Serviciu / Oportunitate / Eveniment. **Eu** opens the private hub, the artist panel and your organizations.
 - Open an organization from **Eu** to switch to its dashboard (sidebar, „Necesită atenție”, quick AI actions). **← Înapoi la RISE** returns to the feed.
 
+## New in v1.2 (≈3 min)
+- **Artist area** (`talent@rise.demo` → Eu → Panoul artistului): identity card + grouped navigation (*Profil și prezentare · Activitate · Vânzări · Asistență AI*). The panel shows key numbers in one strip, „De făcut”, the **agenda** (next bookings + blocked periods) and the **Asistentul tău AI** hub.
+- **Calendar** (Calendar in the artist navigation): click a start day and an end day on the month grid → note → **Salvează perioada**. Open `/talent/andrei-pop` as a guest: the sidebar shows the read-only calendar (indisponibil / colaborare confirmată, no notes). In **Trimite o cerere**, picking a blocked date shows a warning. **Descoperă** has a *Disponibil la data* filter, and the AI line-up builder ranks artists who are free on the event dates first.
+- **Prezentare** (artist navigation): **Generează prezentarea** - AI picks and orders the artist's own works and writes captions; reorder/edit manually, pick an accent colour → **Salvează prezentarea**. The public profile opens with the slideshow. The same page has the **Kit promoțional cu AI** (Instagram post, pitch for organizers, press blurb - copy only).
+- **Profile from materials**: Profil profesional → Completează profilul cu AI → keep „Folosește și lucrările mele din portofoliu” checked; AI uses the existing portfolio as evidence.
+- **Organization profile** (`org@rise.demo` → dashboard → **Editează profilul** or *Organizație → Profil organizație*): **Generează descrierea** from short notes, choose logo/cover from uploads → **Salvează profilul**. The create-organization form has the same AI help.
+- **AI entry points**: AI banners on Oportunități (artists see their top matches; others can publish a gig with AI), Servicii (smart search) and AI Studio (showcase + promo kit).
+- **Organization workspace** has a dark, grouped sidebar (*Recrutare · Evenimente și conținut · Organizație · General*) so it is clearly a professional tool; the client „Eu” hub groups activity and collections.
+
 ## 1. Emerging artist (≈3 min)
 1. Register → onboarding „Îmi promovez munca artistică” → **Ce îți place?** (pick categories, follow suggested artists) → feed with a welcome card → **Configurează-ți profilul de artist** → **Activează gratuit**.
 2. **Profil profesional → Completează profilul cu AI**: free-text self-description fills headline, bio, categories and skills. ✨ next to *Biografie* rewrites the bio. Review → **Salvează**.
 3. **Portofoliu**: drag & drop images, feature one, reorder; ✨ on an item writes its title, description and tags. Avatar/cover → **Publică**.
 4. **Servicii → Serviciu nou → Completează din descriere** → save → publish.
 5. **Panoul artistului**: „De făcut”, AI matches and the setup steps. **Oportunități potrivite** → **Aplică** (use „Ajută-mă cu mesajul”).
-6. On the feed: **Scrie cu AI** in the composer → publish a post. **Disponibilitate**: block a date (shown on the public profile).
+6. On the feed: **Scrie cu AI** in the composer → publish a post. **Calendar**: block days on the grid (shown on the public profile). **Prezentare**: generate the slideshow with AI.
 
 ## 2. Client booking (≈3 min)
 1. **Artiști** → AI search „Fotograf de nuntă în Cluj-Napoca, până la 5.000 lei”, or use the filters.
@@ -58,4 +68,4 @@ Every AI feature works without an API key in clearly labelled fallback mode. Wit
 **Campanii → Campanie nouă** (AI brief) → content search → **Trimite cerere de licență** → creator accepts in **Licențe** → organizer completes the manual rights review → **Activează licența**.
 
 ## Not in this version
-Real payments (Stripe), showreel rendering, team invitations, moderation tools. See `PROJECT_STATUS.md`.
+Real payments (Stripe), server-side video showreel rendering (the in-browser showcase slideshow replaces it for now), team invitations by email, moderation tools. See `PROJECT_STATUS.md`.

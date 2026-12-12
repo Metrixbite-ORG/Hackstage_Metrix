@@ -34,18 +34,11 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
         title={t.opportunities.title}
         subtitle={t.opportunities.subtitle}
         actions={
-          <>
-            {user?.talentProfile && (
-              <Button asChild variant="secondary">
-                <Link href="/app/talent/opportunities">{t.dashboard.gigFinderCta}</Link>
-              </Button>
-            )}
-            <Button asChild>
-              <Link href={user ? "/app/opportunities/new" : "/login?next=/app/opportunities/new"}>
-                <Plus /> {t.dashboard.postGig}
-              </Link>
-            </Button>
-          </>
+          <Button asChild>
+            <Link href={user ? "/app/opportunities/new" : "/login?next=/app/opportunities/new"}>
+              <Plus /> {t.dashboard.postGig}
+            </Link>
+          </Button>
         }
       />
       {user?.talentProfile ? (
