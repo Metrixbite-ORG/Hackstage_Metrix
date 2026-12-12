@@ -7,12 +7,16 @@ async function login(page: Page, email: string) {
   await page.getByLabel("Adresă de e-mail").fill(email);
   await page.getByLabel("Parolă").fill(PASSWORD);
   await page.getByRole("button", { name: "Autentifică-te" }).click();
-  await page.waitForURL(/\/app/);
+  await page.waitForURL(/\/talent$/);
 }
 
-test("after login everyone lands on the content feed with smart search", async ({ page }) => {
+test("after login everyone starts on Descoperă; Postări holds the feed", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await login(page, "client@rise.demo");
-  await expect(page).toHaveURL(/\/app$/);
+  await expect(page).toHaveURL(/\/talent$/);
+  await expect(page.getByRole("heading", { name: "Descoperă artiști" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Navigare principală" }).getByRole("link", { name: "Postări" }).click();
+  await page.waitForURL(/\/app\/posts$/);
   await expect(page.getByText("Ce cauți astăzi?")).toBeVisible();
   await expect(page.getByRole("tab", { name: "Pentru tine" })).toBeVisible();
   await expect(page.locator("article").first()).toBeVisible();
@@ -49,13 +53,14 @@ test("profile editor: AI fills the bio field without saving", async ({ page }) =
 
 test("feed composer: Scrie cu AI drafts the post body", async ({ page }) => {
   await login(page, "talent@rise.demo");
+  await page.goto("/app/posts");
   await page.getByRole("button", { name: "Scrie cu AI" }).first().click();
   await page.getByLabel("Despre ce vrei să postezi?").fill("Concert acustic vineri seara la Cluj, cu piese noi");
   await page.getByRole("button", { name: "Generează", exact: true }).click();
   await expect(page.getByLabel("Text", { exact: true })).not.toHaveValue("");
 });
 
-test("organization workspace links back to the feed", async ({ page }) => {
+test("organization workspace links back to the platform", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await login(page, "org@rise.demo");
   await page.getByRole("button", { name: "Eu" }).click();
@@ -63,6 +68,6 @@ test("organization workspace links back to the feed", async ({ page }) => {
   await page.waitForURL(/\/app\/organizations\/[^/]+$/);
   await expect(page.getByText("Acțiuni rapide")).toBeVisible();
   await page.getByRole("link", { name: "Înapoi la RISE" }).click();
-  await page.waitForURL(/\/app$/);
-  await expect(page.getByText("Ce cauți astăzi?")).toBeVisible();
+  await page.waitForURL(/\/talent$/);
+  await expect(page.getByRole("heading", { name: "Descoperă artiști" })).toBeVisible();
 });

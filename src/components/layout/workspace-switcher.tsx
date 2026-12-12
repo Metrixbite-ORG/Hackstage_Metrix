@@ -4,6 +4,7 @@ import { ArrowLeft, Check, ChevronsUpDown, Plus } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { Avatar } from "@/components/ui/primitives";
 import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownSeparator, DropdownTrigger } from "@/components/ui/overlays";
+import { START_PATH } from "@/config/navigation";
 
 export type OrgOption = { id: string; name: string; roleLabel: string; logoUrl: string | null };
 
@@ -13,7 +14,7 @@ export function OrgSwitcher({ options, activeId }: { options: OrgOption[]; activ
   if (!current) return null;
   return (
     <div className="flex flex-col gap-2">
-      <Link href="/app" className="flex items-center gap-1.5 px-1 text-xs font-semibold text-ink-muted hover:text-brand-700">
+      <Link href={START_PATH} className="flex items-center gap-1.5 px-1 text-xs font-semibold text-ink-muted hover:text-brand-700">
         <ArrowLeft className="size-3.5" /> {t.shell.backToRise}
       </Link>
       <Dropdown>

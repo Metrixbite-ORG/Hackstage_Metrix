@@ -27,13 +27,16 @@ export type NavIcon =
   | "megaphone";
 
 export type NavItem = { href: string; label: string; icon: NavIcon; exact?: boolean };
+/** Where signed-in users start (login, logo, „Înapoi la RISE”): Descoperă. The feed lives at /app/posts. */
+export const START_PATH = "/talent";
+
 export type NavGroup = { title?: string; items: NavItem[] };
 
 /** Organization workspace sidebar (the productivity view). */
 export function orgNavigation(organizationId: string, isAdmin: boolean): NavGroup[] {
   const base = `/app/organizations/${organizationId}`;
   const bottom: NavItem[] = [
-    { href: "/app", label: t.shell.feed, icon: "home", exact: true },
+    { href: "/app/posts", label: t.shell.posts, icon: "pen-square" },
     { href: "/app/messages", label: t.nav.messages, icon: "message" },
     { href: "/app/settings", label: t.nav.settings, icon: "settings" },
   ];

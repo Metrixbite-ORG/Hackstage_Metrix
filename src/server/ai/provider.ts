@@ -23,7 +23,7 @@ export type GenerateObjectOptions<T> = {
 
 const DEFAULT_MODELS = {
   anthropic: "claude-sonnet-5-5",
-  openai: "gpt-5-mini",
+  openai: "gpt-6-luna",
 } as const;
 
 function jsonSchemaFor(schema: z.ZodType) {

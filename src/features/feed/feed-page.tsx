@@ -245,7 +245,7 @@ export async function FeedPage({ user, tab, showWelcome }: { user: CurrentUser |
             {tabs.map((tb) => (
               <Link
                 key={tb}
-                href={tb === "for-you" ? "/app" : `/app?tab=${tb}`}
+                href={tb === "for-you" ? "/app/posts" : `/app/posts?tab=${tb}`}
                 role="tab"
                 aria-selected={effectiveTab === tb}
                 className={cn(

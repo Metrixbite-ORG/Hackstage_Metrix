@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Home, MessageSquare, Plus, UserCircle2, type LucideIcon } from "lucide-react";
+import { Compass, MessageSquare, Newspaper, Plus, UserCircle2, type LucideIcon } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { CreateMenu, type HeaderUser } from "./header-bar";
@@ -25,8 +25,8 @@ export function MobileTabBar({ user }: { user: HeaderUser }) {
       aria-label={t.nav.mobileNav}
       className="fixed inset-x-0 bottom-0 z-40 flex items-stretch border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
     >
-      <Tab href="/app" label={t.shell.home} icon={Home} exact />
       <Tab href="/talent" label={t.shell.discover} icon={Compass} />
+      <Tab href="/app/posts" label={t.shell.posts} icon={Newspaper} />
       <div className="flex flex-1 items-center justify-center">
         <CreateMenu
           user={user}

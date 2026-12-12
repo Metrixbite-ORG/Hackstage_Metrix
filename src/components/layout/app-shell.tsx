@@ -1,6 +1,6 @@
 "use client";
 import { usePathname, useSearchParams } from "next/navigation";
-import type { NavGroup } from "@/config/navigation";
+import { START_PATH, type NavGroup } from "@/config/navigation";
 import { OrgMobileNav, OrgSidebar } from "./app-sidebar";
 import { OrgSwitcher, type OrgOption } from "./workspace-switcher";
 import { Logo } from "./logo";
@@ -47,7 +47,7 @@ export function AppShell({
           <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-md sm:px-6">
             <OrgMobileNav groups={groups} switcher={switcher} />
             <div className="lg:hidden">
-              <Logo href="/app" />
+              <Logo href={START_PATH} />
             </div>
             <div className="ml-auto flex items-center gap-2">{orgTopRight}</div>
           </header>

@@ -12,6 +12,7 @@ import { safeNextPath } from "@/lib/safe-redirect";
 import { t } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/input";
+import { START_PATH } from "@/config/navigation";
 
 const loginSchema = z.object({
   email: z.email(t.validation.email),
@@ -38,7 +39,7 @@ export function LoginForm() {
       setError(authErrorMessage(error.status, error.code));
       return;
     }
-    router.push(safeNextPath(params.get("next")));
+    router.push(safeNextPath(params.get("next"), START_PATH));
     router.refresh();
   }
 

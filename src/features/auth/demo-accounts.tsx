@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Building2, Megaphone, Sparkles, User } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import { t } from "@/lib/i18n";
+import { START_PATH } from "@/config/navigation";
 
 const DEMO_PASSWORD = "RiseDemo2026!";
 const ACCOUNTS = [
@@ -22,7 +23,7 @@ export function DemoAccounts() {
     const { error } = await authClient.signIn.email({ email, password: DEMO_PASSWORD });
     setBusy(null);
     if (!error) {
-      router.push("/app");
+      router.push(START_PATH);
       router.refresh();
     }
   }

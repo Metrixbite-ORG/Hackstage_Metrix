@@ -27,7 +27,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { NavGroup, NavIcon } from "@/config/navigation";
+import { START_PATH, type NavGroup, type NavIcon } from "@/config/navigation";
 import { t } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/overlays";
@@ -86,7 +86,7 @@ export function OrgSidebar({ groups, switcher }: { groups: NavGroup[]; switcher:
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-surface lg:flex">
       <div className="flex h-16 items-center px-5">
-        <Logo href="/app" />
+        <Logo href={START_PATH} />
       </div>
       <div className="px-3 pb-3">{switcher}</div>
       <nav className="flex-1 overflow-y-auto px-3 pb-6" aria-label={t.nav.workspaceNav}>

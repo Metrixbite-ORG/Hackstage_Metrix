@@ -9,7 +9,7 @@ import {
   CalendarPlus,
   ChevronDown,
   Compass,
-  Home,
+  Newspaper,
   LayoutDashboard,
   LogOut,
   MessageSquare,
@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownSeparator, DropdownTrigger } from "@/components/ui/overlays";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
+import { START_PATH } from "@/config/navigation";
 
 export type HeaderUser = {
   name: string;
@@ -271,15 +272,15 @@ export function HeaderBar({ user }: { user: HeaderUser | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-surface/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center gap-3 px-4 sm:px-6">
-        <Logo href={user ? "/app" : "/"} />
+        <Logo href={user ? START_PATH : "/"} />
         <SearchBox className="hidden max-w-md flex-1 md:block" />
         {user ? (
           <>
             <nav className="ml-auto hidden items-end gap-0.5 lg:flex" aria-label={t.nav.mainNav}>
-              <NavIconLink href="/app" label={t.shell.home} icon={Home} exact />
               <NavIconLink href="/talent" label={t.shell.discover} icon={Compass} />
               <NavIconLink href="/marketplace" label={t.shell.services} icon={Store} />
               <NavIconLink href="/opportunities" label={t.shell.opportunities} icon={Briefcase} />
+              <NavIconLink href="/app/posts" label={t.shell.posts} icon={Newspaper} />
               <NavIconLink href="/app/messages" label={t.shell.messages} icon={MessageSquare} badge={user.unreadMessages} />
               <NavIconLink href="/app/notifications" label={t.shell.notifications} icon={Bell} badge={user.unreadNotifications} />
               <CreateMenu user={user} />

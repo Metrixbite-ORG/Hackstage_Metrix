@@ -7,7 +7,7 @@ async function login(page: Page, email: string) {
   await page.getByLabel("Adresă de e-mail").fill(email);
   await page.getByLabel("Parolă").fill(PASSWORD);
   await page.getByRole("button", { name: "Autentifică-te" }).click();
-  await page.waitForURL(/\/app/);
+  await page.waitForURL(/\/talent$/);
 }
 
 test("guest can browse public pages in Romanian", async ({ page }) => {
@@ -36,7 +36,7 @@ test("registration → onboarding → talent activation", async ({ page }) => {
   await expect(page.getByText("Artiști pe care i-ai putea urmări")).toBeVisible();
   await page.getByRole("button", { name: "Gata, mergi la feed" }).click();
   // Everyone lands on the content feed; the welcome card offers the artist setup path.
-  await page.waitForURL(/\/app\?welcome=1/);
+  await page.waitForURL(/\/app\/posts\?welcome=1/);
   await expect(page.getByText("Bine ai venit pe RISE")).toBeVisible();
   await page.getByRole("link", { name: /Configurează-ți profilul de artist/ }).click();
   await page.waitForURL(/\/app\/talent\/activate/);

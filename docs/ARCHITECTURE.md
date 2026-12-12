@@ -24,7 +24,7 @@ Browser ──► Caddy (TLS) ──► Next.js standalone server ──► Post
 
 ## Identity and workspaces
 - **One account per person** (Better Auth `user`). Talent is a `TalentProfile` (1:1, optional). Organizations are separate entities with `OrganizationMember` rows (roles OWNER, ADMIN, RECRUITER, CAMPAIGN_MANAGER, FINANCE_MANAGER).
-- Navigation is URL-driven: fans and artists share one top-bar shell (home feed at `/app`, artist tools under `/app/talent` with a sub-navigation), while organization routes (`/app/organizations/[id]`, or shared routes with `?org=<id>`) render the org sidebar (`src/components/layout/app-shell.tsx`, `src/config/navigation.ts`). The legacy `rise_ws` cookie is still accepted but never grants anything. Every mutation re-checks authorization.
+- Navigation is URL-driven: fans and artists share one top-bar shell (start page Descoperă at `/talent`, feed „Postări” at `/app/posts`, artist tools under `/app/talent` with a sub-navigation), while organization routes (`/app/organizations/[id]`, or shared routes with `?org=<id>`) render the org sidebar (`src/components/layout/app-shell.tsx`, `src/config/navigation.ts`). The legacy `rise_ws` cookie is still accepted but never grants anything. Every mutation re-checks authorization.
 
 ## AI pipeline (no fabrication by design)
 1. A user action triggers a feature function (e.g. `aiTalentSearch`, `generateOpportunityDrafts`, `buildLineup`).

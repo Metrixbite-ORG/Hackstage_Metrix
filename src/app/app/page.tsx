@@ -1,13 +1,10 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
-import { FeedPage } from "@/features/feed/feed-page";
-import type { FeedTab } from "@/server/services/content-queries";
+import { START_PATH } from "@/config/navigation";
 
-/** Home: the content-first feed for every individual (fans and artists alike). */
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ tab?: string; welcome?: string }> }) {
+/** `/app` is the signed-in entry point: new users finish onboarding, everyone else starts on Descoperă. */
+export default async function AppEntryPage() {
   const user = await requireUser("/app");
   if (!user.settings?.onboardingCompleted) redirect("/app/onboarding");
-  const sp = await searchParams;
-  const tab: FeedTab = sp.tab === "following" || sp.tab === "recent" ? sp.tab : "for-you";
-  return <FeedPage user={user} tab={tab} showWelcome={sp.welcome === "1"} />;
+  redirect(START_PATH);
 }

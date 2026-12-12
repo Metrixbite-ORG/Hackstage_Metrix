@@ -19,7 +19,7 @@ async function loggedIn(browser: Browser, email: string): Promise<Page> {
   await page.getByLabel("Adresă de e-mail").fill(email);
   await page.getByLabel("Parolă").fill(PASSWORD);
   await page.getByRole("button", { name: "Autentifică-te" }).click();
-  await page.waitForURL(/\/app/);
+  await page.waitForURL(/\/talent$/);
   return page;
 }
 

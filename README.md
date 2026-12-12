@@ -35,7 +35,7 @@ The app works fully without an AI key: deterministic matching and template draft
 ```env
 AI_PROVIDER=anthropic        # or: openai
 ANTHROPIC_API_KEY=...        # or OPENAI_API_KEY=...
-AI_MODEL=                    # optional override (defaults: claude-sonnet-5-5 / gpt-5-mini)
+AI_MODEL=                    # optional override (defaults: claude-sonnet-5-5 / gpt-6-luna)
 ```
 
 AI prompts, output schemas and fallbacks live in `src/server/ai/features.ts` (per feature) and `src/server/ai/assistant.ts` (global assistant). The provider abstraction is in `src/server/ai/provider.ts`, and `src/server/ai/run.ts` adds validation, usage records, rate limiting and the labelled fallback.
@@ -55,7 +55,7 @@ AI prompts, output schemas and fallbacks live in `src/server/ai/features.ts` (pe
 ```
 src/app/(public)      public pages (landing, explore, talent, marketplace, opportunities, pricing, legal)
 src/app/(auth)        login / register
-src/app/app           authenticated app: home feed, „Eu” hub, artist tools (/app/talent), organization workspaces
+src/app/app           authenticated app: Postări feed (/app/posts), „Eu” hub, artist tools (/app/talent), organization workspaces
 src/features/*        feature UI + server actions
 src/server/*          services, matching, AI, storage, permissions
 src/lib/*             db, auth, env, i18n (Romanian dictionary), formatting

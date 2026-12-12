@@ -132,7 +132,7 @@ export async function completeOnboarding(input: z.input<typeof onboardingSchema>
     create: { userId: user.id, intents, interests, onboardingCompleted: true, adultConfirmed: true },
   });
   // Everyone lands on the feed; intents only tailor the welcome card - never permissions.
-  redirect("/app?welcome=1");
+  redirect("/app/posts?welcome=1");
 }
 
 const settingsSchema = z.object({

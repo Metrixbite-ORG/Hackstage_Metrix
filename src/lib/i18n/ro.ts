@@ -169,7 +169,7 @@ export const ro = {
   shell: {
     searchPlaceholder: "Caută artiști, servicii sau descrie ce ai nevoie…",
     searchShort: "Caută",
-    home: "Acasă",
+    posts: "Postări",
     discover: "Descoperă",
     services: "Servicii",
     opportunities: "Oportunități",
@@ -603,7 +603,7 @@ export const ro = {
     new: "Postare nouă",
     pageTitle: "Postare de {name}",
     notFound: "Postarea nu a fost găsită",
-    backToFeed: "Înapoi la feed",
+    backToFeed: "Înapoi la postări",
     body: "Text",
     bodyPlaceholder: "Ce vrei să împărtășești?",
     kind: "Tip postare",

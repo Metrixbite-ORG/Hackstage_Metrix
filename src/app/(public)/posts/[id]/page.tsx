@@ -22,7 +22,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="container-page py-8">
       <div className="mx-auto max-w-2xl">
-        <Link href={user ? "/app" : "/explore"} className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-ink">
+        <Link href={user ? "/app/posts" : "/explore"} className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-ink">
           <ArrowLeft className="size-4" /> {t.posts.backToFeed}
         </Link>
         <PostCard post={post} liked={liked.has(post.id)} expanded />

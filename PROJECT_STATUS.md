@@ -10,11 +10,11 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Next.js 16 + TS strict + Tailwind 4 design system | ✅ | Tokens in `globals.css`; UI kit in `src/components` |
 | PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 6 migrations in `prisma/migrations` |
 | Universal auth (Better Auth, email+password, DB sessions) | ✅ 🧪 | Register/login/logout; sign-in rate limit configurable (`AUTH_SIGNIN_LIMIT_PER_MIN`) |
-| Onboarding (intents + interests, follow suggestions) | ✅ 🧪 | Two skippable steps; everyone lands on the feed; intents never restrict access |
+| Onboarding (intents + interests, follow suggestions) | ✅ 🧪 | Two skippable steps; first visit after onboarding shows a welcome card on Postări, later logins start on Descoperă; intents never restrict access |
 | Talent activation on the same account | ✅ 🧪 | |
 | Organizations, memberships, roles, team management | ✅ 🧪 | Owners/admins add existing accounts with a role and remove members; last owner protected |
 | Navigation model | ✅ 🧪 | One top-bar shell for individuals (public + app) with mobile tab bar; artist tools via sub-navigation; organizations keep a sidebar workspace (`?org=` context on shared pages); server re-checks every action |
-| Home feed | ✅ 🧪 | Pentru tine / Urmăriți / Recente, cursor pagination, interleaved discovery modules, identity card, recommendations, gig matches |
+| Postări feed (`/app/posts`) | ✅ 🧪 | Pentru tine / Urmăriți / Recente, cursor pagination, interleaved discovery modules, identity card, recommendations, gig matches |
 | Unified search `/search` | ✅ 🧪 | Automatic smart matching for natural-language queries (guests: deterministic only), artists/services/gigs/posts tabs |
 | „Eu” hub, post page | ✅ | Private `/app/me`; shareable `/posts/[id]` with full comments |
 | Romanian localization (central dictionary + plural rules) | ✅ | `src/lib/i18n/ro.ts`, `plural()`; English-ready structure |
