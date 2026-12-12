@@ -24,6 +24,7 @@ import { themeStyle } from "@/config/profile-themes";
 import { loadPublicShowcase } from "@/server/services/showcase";
 import { ShowcasePlayer } from "@/features/talent/showcase-player";
 import { AvailabilityCalendar } from "@/features/talent/availability-calendar";
+import { FitCheck } from "@/features/talent/fit-check";
 
 export const dynamic = "force-dynamic";
 
@@ -320,6 +321,7 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
           </Tabs>
 
           <aside className="space-y-4">
+            {!isOwner && profile.isPublished && <FitCheck talentProfileId={profile.id} name={profile.displayName} />}
             <Card className="space-y-4 p-5 text-sm">
               {profile.showExperience && profile.experienceYears != null && (
                 <p className="flex items-center gap-2 text-ink-soft">

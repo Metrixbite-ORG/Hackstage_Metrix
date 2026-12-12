@@ -85,21 +85,26 @@ export async function matchTalents(req: TalentRequirements, opts: { limit?: numb
  * Natural-language talent search. Signed-in users get LLM intent extraction (when configured);
  * guests (userId = null) get the deterministic extractor only - no LLM cost, clearly labelled.
  */
-export async function aiTalentSearch(text: string, userId: string | null) {
-  const index = await getTaxonomyIndex();
-  const extraction = !userId
+/** Intent extraction shared by search and the profile fit check. Guests never trigger an LLM call. */
+export async function extractTalentQuery(text: string, userId: string | null, index: TaxonomyIndex) {
+  return !userId
     ? { data: fallbackTalentQuery(text), source: "fallback" as const, reason: "guest" as const }
     : await runAI({
-    feature: "talent_search",
-    userId,
-    schema: talentQuerySchema,
-    system: `Extragi cerințele structurate dintr-o cerere de căutare a unui artist sau profesionist creativ.
+        feature: "talent_search",
+        userId,
+        schema: talentQuerySchema,
+        system: `Extragi cerințele structurate dintr-o cerere de căutare a unui artist sau profesionist creativ.
 Folosește DOAR slug-uri din lista de mai jos. Dacă nu ești sigur, lasă câmpul gol.
 ${taxonomyPrompt(index)}`,
-    prompt: userData("cerere", text, 1500),
-    maxTokens: 700,
-    fallback: () => fallbackTalentQuery(text),
-  });
+        prompt: userData("cerere", text, 1500),
+        maxTokens: 700,
+        fallback: () => fallbackTalentQuery(text),
+      });
+}
+
+export async function aiTalentSearch(text: string, userId: string | null) {
+  const index = await getTaxonomyIndex();
+  const extraction = await extractTalentQuery(text, userId, index);
   const requirements = toRequirements(extraction.data, index);
   const matches = await matchTalents(requirements, { index, excludeUserId: userId ?? undefined });
   const name = (slug: string) => index.bySlug.get(slug)?.name ?? slug;

@@ -81,3 +81,20 @@ test("discovery filters out artists who are unavailable on a date", async ({ pag
   await page.waitForURL(/date=2030-01-15/);
   await expect(page.getByText(/artiști găsiți|artist găsit/)).toBeVisible();
 });
+
+test("client checks whether an artist fits their event (score, calendar, questions)", async ({ page, browser }) => {
+  await login(page, "client@rise.demo");
+  await page.goto("/talent/andrei-pop", { waitUntil: "networkidle" });
+  await page.getByRole("textbox", { name: "Se potrivește pentru evenimentul tău?" }).fill("Nuntă în Cluj-Napoca, muzică acustică la cocktail, buget 2.000 lei");
+  await page.getByLabel("Data evenimentului (opțional)").fill("2030-06-14");
+  await page.getByRole("button", { name: "Verifică potrivirea" }).click();
+  await expect(page.getByText("compatibilitate estimată")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText(/Data pare liberă în calendar/)).toBeVisible();
+
+  const guest = await browser.newPage();
+  await guest.goto("/talent/andrei-pop", { waitUntil: "networkidle" });
+  await guest.getByRole("textbox", { name: "Se potrivește pentru evenimentul tău?" }).fill("Concert acustic într-o cafenea din Cluj-Napoca");
+  await guest.getByRole("button", { name: "Verifică potrivirea" }).click();
+  await expect(guest.getByText(/Potrivire automată după categorie/)).toBeVisible({ timeout: 20_000 });
+  await guest.close();
+});
