@@ -1,0 +1,7 @@
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
+  - "@prisma/engines"
+  - prisma
+  - esbuild
+  - "@tailwindcss/oxide"

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* RISE design tokens - light-first editorial palette with a violet brand accent. */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-muted: #f3f1ec;
+  --color-subtle: #ebe8e1;
+  --color-line: #e5e2db;
+  --color-ink: #17151c;
+  --color-ink-soft: #3b3843;
+  --color-ink-muted: #6b6875;
+  --color-ink-faint: #9b98a3;
+
+  --color-brand-50: #f5f1ff;
+  --color-brand-100: #ebe3fe;
+  --color-brand-200: #d7c8fd;
+  --color-brand-300: #b9a0fb;
+  --color-brand-400: #9a72f6;
+  --color-brand-500: #7f4cef;
+  --color-brand-600: #6d33e0;
+  --color-brand-700: #5b27bf;
+  --color-brand-800: #4a229a;
+  --color-brand-900: #2f1663;
+
+  --color-coral-500: #f2674f;
+  --color-coral-100: #fde6e1;
+
+  --color-night: #121017;
+  --color-night-soft: #1d1a24;
+
+  --color-success-600: #15803d;
+  --color-success-50: #ecfdf3;
+  --color-warning-600: #b45309;
+  --color-warning-50: #fffbeb;
+  --color-danger-600: #c0262d;
+  --color-danger-50: #fef2f2;
+  --color-info-600: #1d5fd1;
+  --color-info-50: #eff5ff;
+
+  --radius-card: 1rem;
+  --radius-field: 0.625rem;
+
+  --shadow-card: 0 1px 2px rgb(23 21 28 / 0.04), 0 4px 16px -6px rgb(23 21 28 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(23 21 28 / 0.04), 0 12px 32px -10px rgb(23 21 28 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  ::selection {
+    background: var(--color-brand-200);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}

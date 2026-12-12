@@ -1,0 +1,1171 @@
+// RISE database schema.
+// Conventions: cuid ids, createdAt/updatedAt on every mutable entity, money in integer
+// minor units (bani / cents) + explicit currency, user-facing strings stored in Romanian.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Enums ─────────────────────────
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum OrganizationType {
+  EVENT_ORGANIZER
+  FESTIVAL_ORGANIZER
+  RECORD_LABEL
+  MUSIC_PRODUCER
+  MARKETING_AGENCY
+  BRAND
+  RESTAURANT
+  HOTEL
+  VENUE
+  FILM_PRODUCTION
+  CREATIVE_STUDIO
+  GAME_STUDIO
+  CULTURAL_INSTITUTION
+  THEATER
+  OTHER
+}
+
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  RECRUITER
+  CAMPAIGN_MANAGER
+  FINANCE_MANAGER
+}
+
+enum CategoryKind {
+  CATEGORY
+  SUBCATEGORY
+  GENRE
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+}
+
+enum MediaStatus {
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum PostKind {
+  ARTWORK
+  PHOTO
+  VIDEO
+  PROJECT
+  PERFORMANCE
+  ANNOUNCEMENT
+  ACHIEVEMENT
+  AVAILABILITY
+}
+
+enum PricingType {
+  FIXED
+  HOURLY
+  STARTING_AT
+  PER_EVENT
+  CUSTOM_QUOTE
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum OpportunityType {
+  ONE_TIME_GIG
+  RECURRING_GIG
+  FREELANCE_PROJECT
+  COLLABORATION
+  AUDITION
+  LONG_TERM
+  EMPLOYMENT
+  PRODUCTION
+}
+
+enum BudgetType {
+  FIXED
+  HOURLY
+  PER_PERFORMANCE
+  RANGE
+  NEGOTIABLE
+  UNDISCLOSED
+  UNPAID
+}
+
+enum OpportunityStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  CLOSED
+  CANCELLED
+  COMPLETED
+}
+
+enum WorkMode {
+  ON_SITE
+  REMOTE
+  HYBRID
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SHORTLISTED
+  NEGOTIATION
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum BookingStatus {
+  REQUESTED
+  NEGOTIATING
+  AWAITING_CONFIRMATION
+  AWAITING_PAYMENT
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  DECLINED
+  DISPUTED
+}
+
+enum OfferStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  SUPERSEDED
+  WITHDRAWN
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  DEMO
+  STRIPE
+}
+
+// Who may see an event content submission. Never implies commercial rights.
+enum ContentVisibility {
+  PRIVATE
+  EVENT_ORGANIZERS
+  CAMPAIGNS
+  PUBLIC
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+}
+
+// Creator permission (negotiation) status - separate from rights review and license status.
+enum LicenseRequestStatus {
+  AWAITING_CREATOR
+  COUNTER_PROPOSED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum LicenseStatus {
+  AWAITING_CREATOR_PERMISSION
+  AWAITING_VERIFICATION
+  READY_FOR_ACTIVATION
+  ACTIVE
+  EXPIRED
+  REVOKED
+  REJECTED
+}
+
+enum CompensationStatus {
+  NOT_REQUIRED
+  PENDING
+  PAID_SIMULATED
+}
+
+enum TermsVersionStatus {
+  PROPOSED
+  ACCEPTED
+  SUPERSEDED
+  REJECTED
+}
+
+enum RightsCategory {
+  COPYRIGHT
+  MUSIC
+  PERFORMER
+  IMAGE_PRIVACY
+  EVENT_RESTRICTIONS
+  THIRD_PARTY
+}
+
+enum RightsCheckStatus {
+  NOT_ASSESSED
+  REVIEW_REQUIRED
+  EVIDENCE_REQUESTED
+  UNDER_REVIEW
+  VERIFIED
+  NOT_APPLICABLE
+  REJECTED
+}
+
+enum AISource {
+  AI
+  FALLBACK
+}
+
+// ───────────────────────── Identity (Better Auth core tables) ─────────────────────────
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // RISE-specific fields. `role` is never writable from registration/profile forms.
+  role        UserRole @default(USER)
+  isSuspended Boolean  @default(false)
+  isDemo      Boolean  @default(false)
+
+  sessions      Session[]
+  accounts      Account[]
+  settings      UserSettings?
+  talentProfile TalentProfile?
+  memberships   OrganizationMember[]
+  createdOrgs   Organization[]       @relation("OrganizationCreator")
+  mediaAssets   MediaAsset[]
+  posts         Post[]
+  likes         Like[]
+  follows       Follow[]
+  favorites     Favorite[]
+  opportunities Opportunity[]
+  bookingsAsClient Booking[]         @relation("BookingClient")
+  offersCreated    Offer[]
+  notifications    Notification[]
+  aiUsage          AIUsageRecord[]
+  createdEvents    Event[]
+  lineups          EventLineup[]
+  payments         Payment[]
+  conversations    ConversationParticipant[]
+  messages         Message[]
+  reviewsWritten   Review[]
+  comments         Comment[]
+  contentSubmissions ContentSubmission[]
+  licenseRequestsReceived LicenseRequest[] @relation("LicenseRecipient")
+  termsProposed    LicenseTermsVersion[]
+  rightsReviews    RightsCheck[]
+  campaignsCreated Campaign[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model UserSettings {
+  id                     String   @id @default(cuid())
+  userId                 String   @unique
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Onboarding intents (see src/config/onboarding.ts). Guide navigation only - never permissions.
+  intents                String[]
+  // Category/genre slugs chosen during onboarding; used to personalize the feed.
+  interests              String[]
+  onboardingCompleted    Boolean  @default(false)
+  adultConfirmed         Boolean  @default(false)
+  city                   String?
+  notifyNewOpportunities Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+// ───────────────────────── Talent ─────────────────────────
+
+model TalentProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug             String   @unique
+  displayName      String
+  headline         String?
+  bio              String?
+  city             String?
+  country          String   @default("România")
+  avatarUrl        String?
+  coverUrl         String?
+  experienceYears  Int?
+  achievements     String?
+  collaborations   String?
+  languages        String[]
+  website          String?
+  instagram        String?
+  youtube          String?
+  spotify          String?
+  tiktok           String?
+  remoteAvailable  Boolean  @default(false)
+  travelAvailable  Boolean  @default(false)
+  travelRadiusKm   Int?
+  availabilityNote String?
+  preferredOpportunityTypes OpportunityType[]
+  // Privacy toggles for public profile sections.
+  showCity         Boolean  @default(true)
+  showSocialLinks  Boolean  @default(true)
+  showExperience   Boolean  @default(true)
+  isPublished      Boolean  @default(false)
+  isDemo           Boolean  @default(false)
+  profileViews     Int      @default(0)
+  lastActiveAt     DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  categories     TalentCategory[]
+  skills         TalentSkill[]
+  portfolioItems PortfolioItem[]
+  collections    PortfolioCollection[]
+  services       Service[]
+  posts          Post[]
+  followers      Follow[]
+  favorites      Favorite[]
+  applications   Application[]
+  bookings       Booking[]
+  lineupItems    EventLineupItem[]
+  reviews        Review[]
+  availability   AvailabilityPeriod[]
+
+  @@index([isPublished, lastActiveAt])
+  @@index([city])
+}
+
+// Periods the artist marked as unavailable. An empty calendar never means guaranteed availability.
+model AvailabilityPeriod {
+  id              String        @id @default(cuid())
+  talentProfileId String
+  talentProfile   TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  startDate       DateTime
+  endDate         DateTime
+  note            String? // private to the artist
+  createdAt       DateTime      @default(now())
+
+  @@index([talentProfileId, startDate])
+}
+
+// ───────────────────────── Organizations ─────────────────────────
+
+model Organization {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  name        String
+  type        OrganizationType
+  description String?
+  city        String?
+  logoUrl     String?
+  coverUrl    String?
+  website     String?
+  isVerified  Boolean          @default(false)
+  isDemo      Boolean          @default(false)
+  createdById String
+  createdBy   User             @relation("OrganizationCreator", fields: [createdById], references: [id])
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  members       OrganizationMember[]
+  opportunities Opportunity[]
+  posts         Post[]
+  bookings      Booking[]
+  events        Event[]
+  campaigns     Campaign[]
+  licenseRequests LicenseRequest[]
+}
+
+model OrganizationMember {
+  id             String           @id @default(cuid())
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           OrganizationRole @default(OWNER)
+  createdAt      DateTime         @default(now())
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+// ───────────────────────── Taxonomy ─────────────────────────
+
+model Category {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  name      String // Romanian display name
+  nameEn    String?
+  kind      CategoryKind @default(CATEGORY)
+  parentId  String?
+  parent    Category?    @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Category[]   @relation("CategoryTree")
+  icon      String?
+  sortOrder Int          @default(0)
+  createdAt DateTime     @default(now())
+
+  talents       TalentCategory[]
+  skills        Skill[]
+  services      Service[]
+  opportunities OpportunityCategory[]
+
+  @@index([kind, parentId])
+}
+
+model Skill {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  name       String // Romanian display name
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt  DateTime  @default(now())
+
+  talents       TalentSkill[]
+  opportunities OpportunitySkill[]
+}
+
+model TalentCategory {
+  talentProfileId String
+  talentProfile   TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  categoryId      String
+  category        Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  isPrimary       Boolean       @default(false)
+
+  @@id([talentProfileId, categoryId])
+  @@index([categoryId])
+}
+
+model TalentSkill {
+  talentProfileId String
+  talentProfile   TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  skillId         String
+  skill           Skill         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([talentProfileId, skillId])
+  @@index([skillId])
+}
+
+// ───────────────────────── Media & portfolio ─────────────────────────
+
+model MediaAsset {
+  id               String      @id @default(cuid())
+  ownerId          String
+  owner            User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  type             MediaType
+  mimeType         String
+  sizeBytes        Int
+  // "demo:/demo/x.webp" for bundled demo assets, otherwise a key inside UPLOAD_DIRECTORY.
+  storageKey       String      @unique
+  thumbnailKey     String?
+  originalFilename String?
+  width            Int?
+  height           Int?
+  title            String?
+  description      String?
+  tags             String[]
+  visibility       Visibility  @default(PUBLIC)
+  status           MediaStatus @default(READY)
+  isDemo           Boolean     @default(false)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  portfolioItems   PortfolioItem[]
+  postMedia        PostMedia[]
+  applicationItems ApplicationPortfolioItem[]
+  submissions      ContentSubmission[]
+
+  @@index([ownerId, createdAt])
+}
+
+model PortfolioCollection {
+  id              String          @id @default(cuid())
+  talentProfileId String
+  talentProfile   TalentProfile   @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  title           String
+  description     String?
+  sortOrder       Int             @default(0)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  items           PortfolioItem[]
+
+  @@index([talentProfileId])
+}
+
+model PortfolioItem {
+  id              String               @id @default(cuid())
+  talentProfileId String
+  talentProfile   TalentProfile        @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  mediaAssetId    String
+  mediaAsset      MediaAsset           @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+  collectionId    String?
+  collection      PortfolioCollection? @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  title           String?
+  description     String?
+  isFeatured      Boolean              @default(false)
+  isPublished     Boolean              @default(true)
+  sortOrder       Int                  @default(0)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([talentProfileId, sortOrder])
+}
+
+// ───────────────────────── Social ─────────────────────────
+
+model Post {
+  id              String         @id @default(cuid())
+  authorId        String
+  author          User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  talentProfileId String?
+  talentProfile   TalentProfile? @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  organizationId  String?
+  organization    Organization?  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  kind            PostKind       @default(ARTWORK)
+  body            String
+  visibility      Visibility     @default(PUBLIC)
+  isDemo          Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  media    PostMedia[]
+  likes    Like[]
+  comments Comment[]
+
+  @@index([visibility, createdAt])
+  @@index([talentProfileId, createdAt])
+}
+
+model PostMedia {
+  postId       String
+  post         Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  mediaAssetId String
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+  sortOrder    Int        @default(0)
+
+  @@id([postId, mediaAssetId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([postId, createdAt])
+}
+
+model Like {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, postId])
+  @@index([postId])
+}
+
+model Follow {
+  followerId      String
+  follower        User          @relation(fields: [followerId], references: [id], onDelete: Cascade)
+  talentProfileId String
+  talentProfile   TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  createdAt       DateTime      @default(now())
+
+  @@id([followerId, talentProfileId])
+  @@index([talentProfileId])
+}
+
+// A favorite targets exactly one of talent profile or service (enforced in the service layer).
+model Favorite {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  talentProfileId String?
+  talentProfile   TalentProfile? @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  serviceId       String?
+  service         Service?       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  createdAt       DateTime       @default(now())
+
+  @@unique([userId, talentProfileId])
+  @@unique([userId, serviceId])
+}
+
+// ───────────────────────── Services marketplace ─────────────────────────
+
+model Service {
+  id                String        @id @default(cuid())
+  talentProfileId   String
+  talentProfile     TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  categoryId        String?
+  category          Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  title             String
+  description       String
+  pricingType       PricingType
+  basePriceMinor    Int? // null for CUSTOM_QUOTE
+  currency          String        @default("RON")
+  durationText      String?
+  deliverables      String[]
+  locationNote      String?
+  remoteAvailable   Boolean       @default(false)
+  cancellationTerms String?
+  coverUrl          String?
+  status            PublishStatus @default(DRAFT)
+  isDemo            Boolean       @default(false)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  favorites Favorite[]
+  bookings  Booking[]
+
+  @@index([status, createdAt])
+  @@index([talentProfileId])
+}
+
+// ───────────────────────── Opportunities ─────────────────────────
+
+model Opportunity {
+  id                 String            @id @default(cuid())
+  createdById        String
+  createdBy          User              @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  organizationId     String?
+  organization       Organization?     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  eventId            String?
+  event              Event?            @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  title              String
+  description        String
+  type               OpportunityType
+  workMode           WorkMode          @default(ON_SITE)
+  city               String?
+  startDate          DateTime?
+  endDate            DateTime?
+  durationText       String?
+  recurrence         String?
+  artistsNeeded      Int               @default(1)
+  applicationDeadline DateTime?
+  budgetType         BudgetType
+  budgetMinMinor     Int?
+  budgetMaxMinor     Int?
+  currency           String            @default("RON")
+  requirements       String?
+  applicationInstructions String?
+  coverUrl           String?
+  status             OpportunityStatus @default(DRAFT)
+  isDemo             Boolean           @default(false)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  categories   OpportunityCategory[]
+  skills       OpportunitySkill[]
+  applications Application[]
+  lineupItems  EventLineupItem[]
+
+  @@index([status, createdAt])
+  @@index([organizationId])
+  @@index([createdById])
+}
+
+model OpportunityCategory {
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([opportunityId, categoryId])
+  @@index([categoryId])
+}
+
+model OpportunitySkill {
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  skillId       String
+  skill         Skill       @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([opportunityId, skillId])
+}
+
+// One application row per (opportunity, talent). Re-applying after withdrawal revives the row,
+// which keeps "no duplicate active applications" enforced by the database.
+model Application {
+  id                 String            @id @default(cuid())
+  opportunityId      String
+  opportunity        Opportunity       @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  talentProfileId    String
+  talentProfile      TalentProfile     @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  message            String
+  proposedPriceMinor Int?
+  currency           String            @default("RON")
+  notes              String?
+  status             ApplicationStatus @default(SUBMITTED)
+  isSaved            Boolean           @default(false) // publisher-side bookmark
+  isDemo             Boolean           @default(false)
+  submittedAt        DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  portfolioItems ApplicationPortfolioItem[]
+  bookings       Booking[]
+
+  @@unique([opportunityId, talentProfileId])
+  @@index([talentProfileId, status])
+}
+
+model ApplicationPortfolioItem {
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  mediaAssetId  String
+  mediaAsset    MediaAsset  @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@id([applicationId, mediaAssetId])
+}
+
+// ───────────────────────── Collaboration requests (bookings & offers) ─────────────────────────
+
+model Booking {
+  id              String        @id @default(cuid())
+  clientId        String
+  client          User          @relation("BookingClient", fields: [clientId], references: [id], onDelete: Cascade)
+  organizationId  String?
+  organization    Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  talentProfileId String
+  talentProfile   TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  serviceId       String?
+  service         Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  applicationId   String?
+  application     Application?  @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  eventDate       DateTime?
+  city            String?
+  requirements    String
+  budgetMinor     Int?
+  currency        String        @default("RON")
+  status          BookingStatus @default(REQUESTED)
+  isDemo          Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  offers        Offer[]
+  payments      Payment[]
+  conversations Conversation[]
+  review        Review?
+
+  @@index([clientId, status])
+  @@index([talentProfileId, status])
+}
+
+model Offer {
+  id          String      @id @default(cuid())
+  bookingId   String
+  booking     Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  createdById String
+  createdBy   User        @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  priceMinor  Int
+  currency    String      @default("RON")
+  message     String?
+  status      OfferStatus @default(PENDING)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([bookingId])
+}
+
+// Payment records. In DEMO mode no money moves; rows are clearly flagged as simulated.
+// The commission rate actually applied is persisted so later plan changes never alter history.
+model Payment {
+  id               String          @id @default(cuid())
+  bookingId        String
+  booking          Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  payerId          String
+  payer            User            @relation(fields: [payerId], references: [id], onDelete: Cascade)
+  provider         PaymentProvider @default(DEMO)
+  status           PaymentStatus   @default(PENDING)
+  amountMinor      Int
+  currency         String          @default("RON")
+  commissionRate   Float
+  commissionMinor  Int
+  payoutMinor      Int
+  idempotencyKey   String          @unique
+  externalId       String?
+  isSimulated      Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([bookingId])
+  @@index([payerId])
+}
+
+// ───────────────────────── Messaging ─────────────────────────
+
+model Conversation {
+  id            String                    @id @default(cuid())
+  bookingId     String?
+  booking       Booking?                  @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  subject       String?
+  lastMessageAt DateTime                  @default(now())
+  createdAt     DateTime                  @default(now())
+  participants  ConversationParticipant[]
+  messages      Message[]
+
+  @@index([lastMessageAt])
+}
+
+model ConversationParticipant {
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastReadAt     DateTime?
+  joinedAt       DateTime     @default(now())
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body           String
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+// ───────────────────────── Reviews ─────────────────────────
+
+// Verified reviews: only possible for a COMPLETED booking, one per booking, by the client side.
+model Review {
+  id              String        @id @default(cuid())
+  bookingId       String        @unique
+  booking         Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  authorId        String
+  author          User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  talentProfileId String
+  talentProfile   TalentProfile @relation(fields: [talentProfileId], references: [id], onDelete: Cascade)
+  rating          Int
+  body            String
+  isDemo          Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+
+  @@index([talentProfileId, createdAt])
+}
+
+// ───────────────────────── Events & AI lineup ─────────────────────────
+
+model Event {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  name           String
+  description    String?
+  createdById    String
+  createdBy      User          @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  eventType      String?
+  startDate      DateTime?
+  endDate        DateTime?
+  city           String?
+  venue          String?
+  audienceSize   Int?
+  budgetMinor    Int?
+  currency       String        @default("RON")
+  visibility     Visibility    @default(PRIVATE)
+  coverUrl       String?
+  // Random code behind the shareable submission link / QR (private events stay private).
+  submissionCode String?       @unique
+  isDemo         Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  opportunities Opportunity[]
+  lineups       EventLineup[]
+  submissions   ContentSubmission[]
+  campaigns     Campaign[]
+
+  @@index([organizationId])
+}
+
+model EventLineup {
+  id          String   @id @default(cuid())
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  title       String
+  brief       String?
+  budgetMinor Int?
+  currency    String   @default("RON")
+  source      AISource @default(FALLBACK)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items EventLineupItem[]
+
+  @@index([eventId])
+}
+
+model EventLineupItem {
+  id               String         @id @default(cuid())
+  lineupId         String
+  lineup           EventLineup    @relation(fields: [lineupId], references: [id], onDelete: Cascade)
+  positionLabel    String
+  categorySlug     String?
+  talentProfileId  String?
+  talentProfile    TalentProfile? @relation(fields: [talentProfileId], references: [id], onDelete: SetNull)
+  opportunityId    String?
+  opportunity      Opportunity?   @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  // Cost classification is explicit: CONFIRMED | STARTING_PRICE | ESTIMATED | UNKNOWN
+  costKind         String         @default("UNKNOWN")
+  estimatedCostMinor Int?
+  reason           String?
+  sortOrder        Int            @default(0)
+
+  @@index([lineupId])
+}
+
+// ───────────────────────── Event content collection ─────────────────────────
+
+// Media submitted by attendees for an event. Submission grants NO commercial rights;
+// `openToLicensing` only signals willingness to receive license requests.
+model ContentSubmission {
+  id                   String            @id @default(cuid())
+  eventId              String
+  event                Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  contributorId        String
+  contributor          User              @relation(fields: [contributorId], references: [id], onDelete: Cascade)
+  mediaAssetId         String
+  mediaAsset           MediaAsset        @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+  description          String?
+  visibility           ContentVisibility @default(EVENT_ORGANIZERS)
+  openToLicensing      Boolean           @default(false)
+  declarationsAccepted Boolean           @default(false)
+  isDemo               Boolean           @default(false)
+  createdAt            DateTime          @default(now())
+
+  candidates      CampaignCandidate[]
+  licenseRequests LicenseRequest[]
+
+  @@index([eventId, createdAt])
+  @@index([contributorId])
+}
+
+// ───────────────────────── Campaigns & licensing ─────────────────────────
+
+model Campaign {
+  id                  String         @id @default(cuid())
+  organizationId      String
+  organization        Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  eventId             String?
+  event               Event?         @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  createdById         String
+  createdBy           User           @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  name                String
+  description         String?
+  objective           String?
+  brief               String?
+  requiredScenes      String[]
+  mediaTypes          String[]
+  platforms           String[]
+  paidAdvertising     Boolean        @default(false)
+  usageDurationMonths Int?
+  territory           String?
+  compensationModel   String?
+  budgetMinor         Int?
+  currency            String         @default("RON")
+  deadline            DateTime?
+  status              CampaignStatus @default(DRAFT)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  candidates      CampaignCandidate[]
+  licenseRequests LicenseRequest[]
+
+  @@index([organizationId, createdAt])
+}
+
+model CampaignCandidate {
+  campaignId   String
+  campaign     Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  submissionId String
+  submission   ContentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  createdAt    DateTime          @default(now())
+
+  @@id([campaignId, submissionId])
+}
+
+// One request per (campaign, submission). Permission, rights review, license and compensation
+// each keep their own status so acceptance alone can never activate a license.
+model LicenseRequest {
+  id                 String               @id @default(cuid())
+  campaignId         String
+  campaign           Campaign             @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  organizationId     String
+  organization       Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  submissionId       String
+  submission         ContentSubmission    @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  recipientId        String
+  recipient          User                 @relation("LicenseRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  status             LicenseRequestStatus @default(AWAITING_CREATOR)
+  licenseStatus      LicenseStatus        @default(AWAITING_CREATOR_PERMISSION)
+  compensationStatus CompensationStatus   @default(NOT_REQUIRED)
+  activatedAt        DateTime?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  terms        LicenseTermsVersion[]
+  rightsChecks RightsCheck[]
+
+  @@unique([campaignId, submissionId])
+  @@index([recipientId, status])
+}
+
+// Immutable versions of negotiated terms. Accepted versions are never edited.
+model LicenseTermsVersion {
+  id                String             @id @default(cuid())
+  requestId         String
+  request           LicenseRequest     @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  version           Int
+  proposedById      String
+  proposedBy        User               @relation(fields: [proposedById], references: [id], onDelete: Cascade)
+  proposedBySide    String // ORGANIZATION | CREATOR
+  intendedUsage     String
+  platforms         String[]
+  paidAdvertising   Boolean            @default(false)
+  territory         String
+  startDate         DateTime
+  endDate           DateTime
+  editingAllowed    Boolean            @default(false)
+  attribution       String?
+  compensationMinor Int                @default(0)
+  currency          String             @default("RON")
+  additionalTerms   String?
+  status            TermsVersionStatus @default(PROPOSED)
+  createdAt         DateTime           @default(now())
+
+  @@unique([requestId, version])
+}
+
+model RightsCheck {
+  id           String            @id @default(cuid())
+  requestId    String
+  request      LicenseRequest    @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  category     RightsCategory
+  status       RightsCheckStatus @default(NOT_ASSESSED)
+  note         String?
+  evidenceRef  String?
+  reviewedById String?
+  reviewedBy   User?             @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt   DateTime?
+  updatedAt    DateTime          @updatedAt
+
+  @@unique([requestId, category])
+}
+
+// ───────────────────────── Notifications & AI usage ─────────────────────────
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  body      String?
+  link      String?
+  dedupeKey String?   @unique
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+model AIUsageRecord {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  feature    String
+  provider   String
+  model      String?
+  source     AISource
+  success    Boolean
+  latencyMs  Int?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

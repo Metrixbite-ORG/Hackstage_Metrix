@@ -1,0 +1,1891 @@
+{
+  "singer": [
+    {
+      "file": "/demo/singer/singer-01.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Desi Mendoza",
+      "authorUrl": "https://stocksnap.io/author/310",
+      "source": "https://stocksnap.io/photo/band-singer-2BE6B9D920",
+      "alt": "Band Singer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/singer/singer-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Austin Neill",
+      "authorUrl": "https://stocksnap.io/author/16",
+      "source": "https://stocksnap.io/photo/concert-singer-F66MXRQS1K",
+      "alt": "Concert Singer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/singer/singer-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Austin Neill",
+      "authorUrl": "https://stocksnap.io/author/16",
+      "source": "https://stocksnap.io/photo/concert-singer-7OC4YX7S20",
+      "alt": "Concert Singer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/singer/singer-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Tim Savage",
+      "authorUrl": "http://www.16agency.com",
+      "source": "https://stocksnap.io/photo/musician-singer-GUXYNBTQ4Y",
+      "alt": "Musician Singer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/singer/singer-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Richie Lugo",
+      "authorUrl": "https://stocksnap.io/author/40723",
+      "source": "https://stocksnap.io/photo/dark-night-8QN14S4TNT",
+      "alt": "Dark Night",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/singer/singer-06.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Maelle Ramsay",
+      "authorUrl": "https://stocksnap.io/author/46195",
+      "source": "https://stocksnap.io/photo/people-man-SYFRQ71FS5",
+      "alt": "People Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "band": [
+    {
+      "file": "/demo/band/band-01.webp",
+      "width": 960,
+      "height": 638,
+      "author": "John Price",
+      "authorUrl": "https://stocksnap.io/author/591",
+      "source": "https://stocksnap.io/photo/concert-show-4LZRZTD1MC",
+      "alt": "Concert Show",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/band/band-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Nainoa Shizuru",
+      "authorUrl": "https://stocksnap.io/author/20302",
+      "source": "https://stocksnap.io/photo/concert-show-5FGWJW4Z5D",
+      "alt": "Concert Show",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/band/band-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jens Thekkeveettil",
+      "authorUrl": "https://stocksnap.io/author/734",
+      "source": "https://stocksnap.io/photo/band-music-RJWNF1GVHZ",
+      "alt": "Band Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/band/band-04.webp",
+      "width": 960,
+      "height": 636,
+      "author": "Michael Mongin",
+      "authorUrl": "https://stocksnap.io/author/1116",
+      "source": "https://stocksnap.io/photo/band-musicians-F5CE4RRRRY",
+      "alt": "Band Musicians",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/band/band-05.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Pawe%u0142%20Bukowski",
+      "authorUrl": "https://stocksnap.io/author/776",
+      "source": "https://stocksnap.io/photo/music-concert-L695JG265J",
+      "alt": "Music Concert",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/band/band-06.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Joseph Young",
+      "authorUrl": "https://stocksnap.io/author/14839",
+      "source": "https://stocksnap.io/photo/musician-singing-6OZSICG4WT",
+      "alt": "Musician Singing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "dj": [
+    {
+      "file": "/demo/dj/dj-01.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Marcin Milewski",
+      "authorUrl": "https://stocksnap.io/author/5767",
+      "source": "https://stocksnap.io/photo/dj-mixer-5WFFFULB4G",
+      "alt": "Dj Mixer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dj/dj-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Marcela Laskoski",
+      "authorUrl": "https://stocksnap.io/author/49019",
+      "source": "https://stocksnap.io/photo/dj-music-57FZTV75G4",
+      "alt": "Dj Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dj/dj-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "S%F8ren%20Astrup%20J%F8rgensen",
+      "authorUrl": "https://stocksnap.io/author/34747",
+      "source": "https://stocksnap.io/photo/dj-music-9N8X0HTA44",
+      "alt": "Dj Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dj/dj-04.webp",
+      "width": 960,
+      "height": 704,
+      "author": "Vinicius Amano",
+      "authorUrl": "https://stocksnap.io/author/34771",
+      "source": "https://stocksnap.io/photo/dj-music-XANOLYQFU4",
+      "alt": "Dj Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dj/dj-05.webp",
+      "width": 960,
+      "height": 540,
+      "author": "Lucas Gallone",
+      "authorUrl": "http://www.lucasgallone.fr",
+      "source": "https://stocksnap.io/photo/smoke-dj-SWS37OQWX1",
+      "alt": "Smoke Dj",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dj/dj-06.webp",
+      "width": 960,
+      "height": 643,
+      "author": "Krzysztof%20Puszczy%u0144ski",
+      "authorUrl": "https://stocksnap.io/author/5032",
+      "source": "https://stocksnap.io/photo/turntable-record-0RN44JI11G",
+      "alt": "Turntable Record",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "guitarist": [
+    {
+      "file": "/demo/guitarist/guitarist-01.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Eneida Nieves",
+      "authorUrl": "https://www.instagram.com/fari.photography",
+      "source": "https://stocksnap.io/photo/guitarist-music-XJEJGKFZBM",
+      "alt": "Guitarist Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/guitarist/guitarist-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Marcus Neto",
+      "authorUrl": "https://stocksnap.io/author/30564",
+      "source": "https://stocksnap.io/photo/guy-man-T9FBXCLG7C",
+      "alt": "Guy Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/guitarist/guitarist-03.webp",
+      "width": 960,
+      "height": 639,
+      "author": "Burst",
+      "authorUrl": "https://burst.shopify.com",
+      "source": "https://stocksnap.io/photo/playing-guitar-KDAPLBMD4J",
+      "alt": "Playing Guitar",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/guitarist/guitarist-04.webp",
+      "width": 960,
+      "height": 641,
+      "author": "Gabriel Gurrola",
+      "authorUrl": "https://stocksnap.io/author/34620",
+      "source": "https://stocksnap.io/photo/guy-man-EOG6UD4Z29",
+      "alt": "Guy Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/guitarist/guitarist-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Freestocks.org",
+      "authorUrl": "https://stocksnap.io/author/20064",
+      "source": "https://stocksnap.io/photo/crafts-hobby-TI0W5N55M6",
+      "alt": "Crafts Hobby",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "pianist": [
+    {
+      "file": "/demo/pianist/pianist-01.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Ian Prince",
+      "authorUrl": "https://stocksnap.io/author/5047",
+      "source": "https://stocksnap.io/photo/piano-music-ZKCAWAC91T",
+      "alt": "Piano Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/pianist/pianist-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "AJ Montpetit",
+      "authorUrl": "https://stocksnap.io/author/11909",
+      "source": "https://stocksnap.io/photo/piano-vintage-1EGDXUXXQO",
+      "alt": "Piano Vintage",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/pianist/pianist-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Freestocks.org",
+      "authorUrl": "https://stocksnap.io/author/20064",
+      "source": "https://stocksnap.io/photo/piano-keys-DPYMRMG50T",
+      "alt": "Piano Keys",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/pianist/pianist-04.webp",
+      "width": 960,
+      "height": 636,
+      "author": "Olu Eletu",
+      "authorUrl": "https://instagram.com/olueletu",
+      "source": "https://stocksnap.io/photo/electrickeyboard-piano-Q4PMYILN33",
+      "alt": "Electrickeyboard Piano",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/pianist/pianist-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jamille Queiroz",
+      "authorUrl": "https://stocksnap.io/author/633",
+      "source": "https://stocksnap.io/photo/piano-keys-970B97AC50",
+      "alt": "Piano Keys",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "classical": [
+    {
+      "file": "/demo/classical/classical-01.webp",
+      "width": 960,
+      "height": 639,
+      "author": "Ylanite Koppens",
+      "authorUrl": "https://www.flickr.com/photos/125826456@N04",
+      "source": "https://stocksnap.io/photo/violin-classical-ULXETLYBDM",
+      "alt": "Violin Classical",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/classical/classical-02.webp",
+      "width": 960,
+      "height": 641,
+      "author": "Chuttersnap",
+      "authorUrl": "https://stocksnap.io/author/34699",
+      "source": "https://stocksnap.io/photo/violin-music-1WAF03ZD60",
+      "alt": "Violin Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/classical/classical-03.webp",
+      "width": 960,
+      "height": 613,
+      "author": "Baher Khairy",
+      "authorUrl": "https://stocksnap.io/author/30842",
+      "source": "https://stocksnap.io/photo/violin-music-0NJ7O8YWBG",
+      "alt": "Violin Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/classical/classical-04.webp",
+      "width": 960,
+      "height": 540,
+      "author": "Dan Gold",
+      "authorUrl": "https://stocksnap.io/author/35902",
+      "source": "https://stocksnap.io/photo/violin-music-YZ00UZN69T",
+      "alt": "Violin Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/classical/classical-05.webp",
+      "width": 1024,
+      "height": 768,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6034161/photo-image-background-public-domain-person",
+      "source": "https://www.rawpixel.com/image/6034161/photo-image-background-public-domain-person",
+      "alt": "Violinist playing violin background",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "jazz": [
+    {
+      "file": "/demo/jazz/jazz-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Ryan McGuire",
+      "authorUrl": "https://www.gratisography.com",
+      "source": "https://stocksnap.io/photo/trumpet-trombone-FA746BB4CD",
+      "alt": "Trumpet Trombone",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/jazz/jazz-02.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/5969517/saxophone",
+      "source": "https://www.rawpixel.com/image/5969517/saxophone",
+      "alt": "Saxophone",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/jazz/jazz-03.webp",
+      "width": 1024,
+      "height": 819,
+      "author": "U.S. Naval Academy",
+      "authorUrl": "https://www.rawpixel.com/image/8732046/photo-image-public-domain-person",
+      "source": "https://www.rawpixel.com/image/8732046/photo-image-public-domain-person",
+      "alt": "Baritone saxophone, closeup shot, musician",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/jazz/jazz-04.webp",
+      "width": 1024,
+      "height": 576,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/5964820/close-trumpet-player-warm-tone",
+      "source": "https://www.rawpixel.com/image/5964820/close-trumpet-player-warm-tone",
+      "alt": "Close Trumpet Player Warm Tone",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/jazz/jazz-05.webp",
+      "width": 1024,
+      "height": 768,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/5911548/image-public-domain-free-music",
+      "source": "https://www.rawpixel.com/image/5911548/image-public-domain-free-music",
+      "alt": "Trumpeter playing trumpet",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "producer": [
+    {
+      "file": "/demo/producer/producer-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Abigail Keenan",
+      "authorUrl": "https://stocksnap.io/author/454",
+      "source": "https://stocksnap.io/photo/music-audio-T44YT37NFO",
+      "alt": "Music Audio",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/producer/producer-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jo%E3o%20Silas",
+      "authorUrl": "https://stocksnap.io/author/8813",
+      "source": "https://stocksnap.io/photo/mixer-equalizer-X1MLC0C690",
+      "alt": "Mixer Equalizer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/producer/producer-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "donterase",
+      "authorUrl": "https://georgeyanakiev.com/donterase",
+      "source": "https://stocksnap.io/photo/microphone-equipment-UOVOJOP3UK",
+      "alt": "Microphone Equipment",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/producer/producer-04.webp",
+      "width": 960,
+      "height": 539,
+      "author": "Erkan Utu",
+      "authorUrl": "https://stocksnap.io/author/37665",
+      "source": "https://stocksnap.io/photo/mixer-equalizer-O0U770H9EU",
+      "alt": "Mixer Equalizer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/producer/producer-05.webp",
+      "width": 1024,
+      "height": 576,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6041557/photo-image-desktop-wallpaper-public-domain-person",
+      "source": "https://www.rawpixel.com/image/6041557/photo-image-desktop-wallpaper-public-domain-person",
+      "alt": "Recording music studio",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "photographer": [
+    {
+      "file": "/demo/photographer/photographer-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Leeroy",
+      "authorUrl": "https://www.lifeofpix.com",
+      "source": "https://stocksnap.io/photo/photographer-camera-LWKE5NGA77",
+      "alt": "Photographer Camera",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/photographer/photographer-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Luke Pamer",
+      "authorUrl": "https://stocksnap.io/author/1232",
+      "source": "https://stocksnap.io/photo/photographer-photography-0GI8T5SLX7",
+      "alt": "Photographer Photography",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/photographer/photographer-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Michal Kulesza",
+      "authorUrl": "https://stocksnap.io/author/5384",
+      "source": "https://stocksnap.io/photo/camera-photographer-Z72ILM2PWE",
+      "alt": "Camera Photographer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/photographer/photographer-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/photographer-picture-ZZGCZRV208",
+      "alt": "Photographer Picture",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/photographer/photographer-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Redd Angelo",
+      "authorUrl": "https://stocksnap.io/author/1370",
+      "source": "https://stocksnap.io/photo/photographer-photography-ZK53GVOHWZ",
+      "alt": "Photographer Photography",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "wedding": [
+    {
+      "file": "/demo/wedding/wedding-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jeremy Wong",
+      "authorUrl": "https://www.jeremywongweddings.com",
+      "source": "https://stocksnap.io/photo/wedding-couple-YJHZWANTEG",
+      "alt": "Wedding Couple",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/wedding/wedding-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Drew Coffman",
+      "authorUrl": "https://stocksnap.io/author/693",
+      "source": "https://stocksnap.io/photo/wedding-couple-2BJEGE3LJ4",
+      "alt": "Wedding Couple",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/wedding/wedding-03.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Matt Bango",
+      "authorUrl": "https://mattbango.photo",
+      "source": "https://stocksnap.io/photo/wedding-couple-RRB1FQ98DO",
+      "alt": "Wedding Couple",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/wedding/wedding-04.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Scott Webb",
+      "authorUrl": "https://stocksnap.io/author/5007",
+      "source": "https://stocksnap.io/photo/bride-groom-MIXX8KP98P",
+      "alt": "Bride Groom",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/wedding/wedding-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Freestocks.org",
+      "authorUrl": "https://stocksnap.io/author/20064",
+      "source": "https://stocksnap.io/photo/wedding-bride-GI154PSYGF",
+      "alt": "Wedding Bride",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "videographer": [
+    {
+      "file": "/demo/videographer/videographer-01.webp",
+      "width": 960,
+      "height": 677,
+      "author": "Jakob Owens",
+      "authorUrl": "https://stocksnap.io/author/29351",
+      "source": "https://stocksnap.io/photo/video-camera-YVMN0G8X87",
+      "alt": "Video Camera",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/videographer/videographer-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jakob Owens",
+      "authorUrl": "https://stocksnap.io/author/29351",
+      "source": "https://stocksnap.io/photo/video-camera-RW5R1EB5RC",
+      "alt": "Video Camera",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/videographer/videographer-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Leeroy",
+      "authorUrl": "https://www.lifeofpix.com",
+      "source": "https://stocksnap.io/photo/videographer-cameraman-OQT16Q7SG7",
+      "alt": "Videographer Cameraman",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/videographer/videographer-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Donald Tong",
+      "authorUrl": "https://stocksnap.io/author/25134",
+      "source": "https://stocksnap.io/photo/technology-camera-H0O97B44CT",
+      "alt": "Technology Camera",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/videographer/videographer-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "William Bayreuther",
+      "authorUrl": "https://stocksnap.io/author/52228",
+      "source": "https://stocksnap.io/photo/people-man-6LRKEC4LS9",
+      "alt": "People Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "painter": [
+    {
+      "file": "/demo/painter/painter-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Bench Accounting",
+      "authorUrl": "https://stocksnap.io/author/17216",
+      "source": "https://stocksnap.io/photo/painting-painter-BEWOYG4VRW",
+      "alt": "Painting Painter",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/painter/painter-02.webp",
+      "width": 960,
+      "height": 679,
+      "author": "Steve Johnson",
+      "authorUrl": "https://instagram.com/artbystevej",
+      "source": "https://stocksnap.io/photo/painter-knife-8JNZJACZJE",
+      "alt": "Painter Knife",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/painter/painter-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Khara Woods",
+      "authorUrl": "https://stocksnap.io/author/27330",
+      "source": "https://stocksnap.io/photo/paint-brushes-AQ051P63XP",
+      "alt": "Paint Brushes",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/painter/painter-04.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Marcin Milewski",
+      "authorUrl": "https://stocksnap.io/author/7558",
+      "source": "https://stocksnap.io/photo/paint-brushes-KJ03A8R2NC",
+      "alt": "Paint Brushes",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/painter/painter-05.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6033753/photo-image-public-domain-tree-person",
+      "source": "https://www.rawpixel.com/image/6033753/photo-image-public-domain-tree-person",
+      "alt": "Artist painting landscape",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "illustrator": [
+    {
+      "file": "/demo/illustrator/illustrator-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Green Chameleon",
+      "authorUrl": "https://stocksnap.io/author/6745",
+      "source": "https://stocksnap.io/photo/writing-drawing-8Y0EDX4VP9",
+      "alt": "Writing Drawing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/illustrator/illustrator-02.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Wilfred Iven",
+      "authorUrl": "https://firmbee.com",
+      "source": "https://stocksnap.io/photo/sketch-drawing-UM62EOZSRC",
+      "alt": "Sketch Drawing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/illustrator/illustrator-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Startup Stock Photos",
+      "authorUrl": "https://startupstockphotos.com",
+      "source": "https://stocksnap.io/photo/writing-drawing-Y2P39NGLLO",
+      "alt": "Writing Drawing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/illustrator/illustrator-04.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Lukasz Kowalewski",
+      "authorUrl": "https://stocksnap.io/author/5257",
+      "source": "https://stocksnap.io/photo/sketch-drawing-XDMB0IC7TX",
+      "alt": "Sketch Drawing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/illustrator/illustrator-05.webp",
+      "width": 960,
+      "height": 726,
+      "author": "Lukasz Kowalewski",
+      "authorUrl": "https://stocksnap.io/author/5257",
+      "source": "https://stocksnap.io/photo/pencils-drawing-FI3UYVGNFD",
+      "alt": "Pencils Drawing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "dancer": [
+    {
+      "file": "/demo/dancer/dancer-01.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6041205/ballet-dancer-free-public-domain-cc0-photo",
+      "source": "https://www.rawpixel.com/image/6041205/ballet-dancer-free-public-domain-cc0-photo",
+      "alt": "Ballet dancer",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/dancer/dancer-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Dave Meier",
+      "authorUrl": "https://picography.co",
+      "source": "https://stocksnap.io/photo/breakdancers-breakdancing-F013CDAC2D",
+      "alt": "Breakdancers Breakdancing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dancer/dancer-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Revac Film's&Photography",
+      "authorUrl": "https://stocksnap.io/author/32525",
+      "source": "https://stocksnap.io/photo/people-body-DR5H11CU28",
+      "alt": "People Body",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dancer/dancer-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jakob Owens",
+      "authorUrl": "https://stocksnap.io/author/29351",
+      "source": "https://stocksnap.io/photo/people-man-356BERTH29",
+      "alt": "People Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dancer/dancer-05.webp",
+      "width": 960,
+      "height": 677,
+      "author": "Saksham Gangwar",
+      "authorUrl": "https://stocksnap.io/author/34953",
+      "source": "https://stocksnap.io/photo/building-hallway-PP5NPV5RGA",
+      "alt": "Building Hallway",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/dancer/dancer-06.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/3283116/free-photo-image-music-dance-performance-church",
+      "source": "https://www.rawpixel.com/image/3283116/free-photo-image-music-dance-performance-church",
+      "alt": "Silhouettes band members performing jumping",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "theater": [
+    {
+      "file": "/demo/theater/theater-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Cyrille Duverne",
+      "authorUrl": "https://www.facebook.com/cydsworld",
+      "source": "https://stocksnap.io/photo/mask-theatre-70L5UYL0FO",
+      "alt": "Mask Theatre",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/theater/theater-02.webp",
+      "width": 960,
+      "height": 641,
+      "author": "Radek Grzybowski",
+      "authorUrl": "https://stocksnap.io/author/23347",
+      "source": "https://stocksnap.io/photo/theatre-show-M46KG27B0X",
+      "alt": "Theatre Show",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/theater/theater-03.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6038875/red-curtain-free-public-domain-cc0-photo",
+      "source": "https://www.rawpixel.com/image/6038875/red-curtain-free-public-domain-cc0-photo",
+      "alt": "Red curtain",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/theater/theater-04.webp",
+      "width": 1024,
+      "height": 668,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6043139/photo-image-public-domain-art-room",
+      "source": "https://www.rawpixel.com/image/6043139/photo-image-public-domain-art-room",
+      "alt": "Main stage Palais Garnier, Paris",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/theater/theater-05.webp",
+      "width": 1024,
+      "height": 680,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/8717970/photo-image-public-domain-interior-room",
+      "source": "https://www.rawpixel.com/image/8717970/photo-image-public-domain-interior-room",
+      "alt": "View standing stage Pantages Theatre",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "street": [
+    {
+      "file": "/demo/street/street-01.webp",
+      "width": 960,
+      "height": 448,
+      "author": "Wyncliffe",
+      "authorUrl": "https://www.flickr.com/photos/wyncliffe",
+      "source": "https://stocksnap.io/photo/street-performer-N2Q9SO2IQT",
+      "alt": "Street Performer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/street/street-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Wyncliffe",
+      "authorUrl": "https://www.flickr.com/photos/wyncliffe",
+      "source": "https://stocksnap.io/photo/street-performer-ZYKKIUKRZP",
+      "alt": "Street Performer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/street/street-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jay Wennington",
+      "authorUrl": "https://stocksnap.io/author/189",
+      "source": "https://stocksnap.io/photo/streetperformer-busker-219B6258B6",
+      "alt": "Streetperformer Busker",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/street/street-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Dave Meier",
+      "authorUrl": "https://picography.co",
+      "source": "https://stocksnap.io/photo/streetperformers-streetartists-3A4B89C750",
+      "alt": "Streetperformers Streetartists",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/street/street-05.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6036971/photo-image-background-public-domain-people",
+      "source": "https://www.rawpixel.com/image/6036971/photo-image-background-public-domain-people",
+      "alt": "Street performance guitar case pavement",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "comedy": [
+    {
+      "file": "/demo/comedy/comedy-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Freestocks.org",
+      "authorUrl": "https://stocksnap.io/author/20064",
+      "source": "https://stocksnap.io/photo/microphone-music-8KQC04JDT0",
+      "alt": "Microphone Music",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/comedy/comedy-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Freestocks.org",
+      "authorUrl": "https://stocksnap.io/author/20064",
+      "source": "https://stocksnap.io/photo/music-band-RW2XCG8CY7",
+      "alt": "Music Band",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/comedy/comedy-03.webp",
+      "width": 1024,
+      "height": 701,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/3286021/free-photo-image-microphone-concert-music",
+      "source": "https://www.rawpixel.com/image/3286021/free-photo-image-microphone-concert-music",
+      "alt": "Microphone stage greyscale",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/comedy/comedy-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Suvan Chowdhury",
+      "authorUrl": "https://stocksnap.io/author/34676",
+      "source": "https://stocksnap.io/photo/mic-microphone-Q0LOIKU7GM",
+      "alt": "Mic Microphone",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "host": [
+    {
+      "file": "/demo/host/host-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Direct Media",
+      "authorUrl": "https://stocksnap.io/author/145556",
+      "source": "https://stocksnap.io/photo/business-presenting-XDAR6MIG75",
+      "alt": "Business Presenting",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/host/host-02.webp",
+      "width": 1024,
+      "height": 681,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/9676990/image-face-person-woman",
+      "source": "https://www.rawpixel.com/image/9676990/image-face-person-woman",
+      "alt": "SGRC Job Fair Putting their",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/host/host-03.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "usbotschaftberlin",
+      "authorUrl": "https://www.rawpixel.com/image/8761364/photo-image-light-public-domain-red",
+      "source": "https://www.rawpixel.com/image/8761364/photo-image-light-public-domain-red",
+      "alt": "DCM Kent Logsdon speaking athe",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/host/host-04.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/3304045/free-photo-image-microphone-karaoke-acoustic",
+      "source": "https://www.rawpixel.com/image/3304045/free-photo-image-microphone-karaoke-acoustic",
+      "alt": "Singers view microphone",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "digital": [
+    {
+      "file": "/demo/digital/digital-01.webp",
+      "width": 960,
+      "height": 540,
+      "author": "Vidsplay",
+      "authorUrl": "https://www.vidsplay.com",
+      "source": "https://stocksnap.io/photo/abstract-flowing-A3KPSZEFND",
+      "alt": "Abstract Flowing",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/digital/digital-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "HD Wallpapers",
+      "authorUrl": "https://stocksnap.io/author/126244",
+      "source": "https://stocksnap.io/photo/abstract-waves-XYBLVEGDJM",
+      "alt": "Abstract Waves",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/digital/digital-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Vidsplay",
+      "authorUrl": "https://www.vidsplay.com",
+      "source": "https://stocksnap.io/photo/abstract-liquid-RZ7SFRORIE",
+      "alt": "Abstract Liquid",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/digital/digital-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Bruce Mars",
+      "authorUrl": "https://stocksnap.io/author/brucemars",
+      "source": "https://stocksnap.io/photo/virtual-reality-PFHFKXTMYD",
+      "alt": "Virtual Reality",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/digital/digital-05.webp",
+      "width": 1024,
+      "height": 768,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/9976316/image-art-space-pattern",
+      "source": "https://www.rawpixel.com/image/9976316/image-art-space-pattern",
+      "alt": "Digital art Les Bossinas (Cortez",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "festival": [
+    {
+      "file": "/demo/festival/festival-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/person-crowd-GPNIAH9UKW",
+      "alt": "Person Crowd",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/festival/festival-02.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Matt Bango",
+      "authorUrl": "https://mattbango.photo",
+      "source": "https://stocksnap.io/photo/concert-band-9OE1NIPQTX",
+      "alt": "Concert Band",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/festival/festival-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Nick Le",
+      "authorUrl": "https://www.instagram.com/nickle90",
+      "source": "https://stocksnap.io/photo/bluesfest-festival-6ZMXTUJ92C",
+      "alt": "Bluesfest Festival",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/festival/festival-04.webp",
+      "width": 960,
+      "height": 644,
+      "author": "Afta Putta Gunawan",
+      "authorUrl": "https://instagram.com/aftaputta.g",
+      "source": "https://stocksnap.io/photo/festival-fair-UVWYGBRR0Q",
+      "alt": "Festival Fair",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/festival/festival-05.webp",
+      "width": 1024,
+      "height": 768,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6039233/music-festival-free-public-domain-cc0-photo",
+      "source": "https://www.rawpixel.com/image/6039233/music-festival-free-public-domain-cc0-photo",
+      "alt": "Music festival",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/festival/festival-06.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/5969754/music-festival-crowd",
+      "source": "https://www.rawpixel.com/image/5969754/music-festival-crowd",
+      "alt": "Music Festival Crowd",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/festival/festival-07.webp",
+      "width": 1024,
+      "height": 768,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6113617/photo-image-public-domain-person-summer",
+      "source": "https://www.rawpixel.com/image/6113617/photo-image-public-domain-person-summer",
+      "alt": "Crowd music festival, unknown location",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/festival/festival-08.webp",
+      "width": 1024,
+      "height": 628,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/9656796/image-people-woman-public-domain",
+      "source": "https://www.rawpixel.com/image/9656796/image-people-woman-public-domain",
+      "alt": "PirateFest, April 13-14, 2018, North",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "concert": [
+    {
+      "file": "/demo/concert/concert-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Anthony Delanoix",
+      "authorUrl": "https://stocksnap.io/author/2718",
+      "source": "https://stocksnap.io/photo/crowd-people-IUJP9OI22I",
+      "alt": "Crowd People",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/concert/concert-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Ezra Jeffrey",
+      "authorUrl": "https://stocksnap.io/author/23187",
+      "source": "https://stocksnap.io/photo/people-crowd-HDS6BBHIRZ",
+      "alt": "People Crowd",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/concert/concert-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Alex Wong",
+      "authorUrl": "https://stocksnap.io/author/5569",
+      "source": "https://stocksnap.io/photo/concert-show-4SRA1ZTKGU",
+      "alt": "Concert Show",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/concert/concert-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Freestocks.org",
+      "authorUrl": "https://stocksnap.io/author/20064",
+      "source": "https://stocksnap.io/photo/concert-stage-5GPP7A6LVW",
+      "alt": "Concert Stage",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/concert/concert-05.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Marc-Antoine Dépelteau",
+      "authorUrl": "https://stocksnap.io/author/52831",
+      "source": "https://stocksnap.io/photo/concert-stage-P7JJ4LKNK8",
+      "alt": "Concert Stage",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/concert/concert-06.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Julian Lozano",
+      "authorUrl": "https://stocksnap.io/author/52236",
+      "source": "https://stocksnap.io/photo/concert-stage-F01WSFHEJY",
+      "alt": "Concert Stage",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "event": [
+    {
+      "file": "/demo/event/event-01.webp",
+      "width": 960,
+      "height": 568,
+      "author": "Daria Nepriakhina",
+      "authorUrl": "https://epicantus.tumblr.com",
+      "source": "https://stocksnap.io/photo/business-conference-1CA9B8B930",
+      "alt": "Business Conference",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/event/event-02.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Sweet Ice Cream Photography",
+      "authorUrl": "https://stocksnap.io/author/28403",
+      "source": "https://stocksnap.io/photo/events-venue-5K1C2ZXZZP",
+      "alt": "Events Venue",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/event/event-03.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "usbotschaftberlin",
+      "authorUrl": "https://www.rawpixel.com/image/8733482/gala-dinner-public-domain-image-from-flickr",
+      "source": "https://www.rawpixel.com/image/8733482/gala-dinner-public-domain-image-from-flickr",
+      "alt": "Gala dinner. public domain image",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/event/event-04.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6111752/photo-image-public-domain-person-free",
+      "source": "https://www.rawpixel.com/image/6111752/photo-image-public-domain-person-free",
+      "alt": "Participants photo event conference, unknown",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "restaurant": [
+    {
+      "file": "/demo/restaurant/restaurant-01.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Jay Wennington",
+      "authorUrl": "https://stocksnap.io/author/189",
+      "source": "https://stocksnap.io/photo/restaurant-food-47E77904CB",
+      "alt": "Restaurant Food",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/restaurant/restaurant-02.webp",
+      "width": 960,
+      "height": 641,
+      "author": "Serge Esteve",
+      "authorUrl": "https://stocksnap.io/author/1119",
+      "source": "https://stocksnap.io/photo/restaurant-bar-P0B6LAPFPC",
+      "alt": "Restaurant Bar",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/restaurant/restaurant-03.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Bruce Mars",
+      "authorUrl": "https://stocksnap.io/author/brucemars",
+      "source": "https://stocksnap.io/photo/romantic-dinner-7OYXXTMJKP",
+      "alt": "Romantic Dinner",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/restaurant/restaurant-04.webp",
+      "width": 960,
+      "height": 640,
+      "author": "donterase",
+      "authorUrl": "https://georgeyanakiev.com/donterase",
+      "source": "https://stocksnap.io/photo/cafe-restaurant-HOHJK6B7TD",
+      "alt": "Cafe Restaurant",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ],
+  "gallery": [
+    {
+      "file": "/demo/gallery/gallery-01.webp",
+      "width": 960,
+      "height": 642,
+      "author": "Ryan McGuire",
+      "authorUrl": "https://www.gratisography.com",
+      "source": "https://stocksnap.io/photo/art-gallery-7B52AC0C5F",
+      "alt": "Art Gallery",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/gallery/gallery-02.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Daria Nepriakhina",
+      "authorUrl": "https://epicantus.tumblr.com",
+      "source": "https://stocksnap.io/photo/art-gallery-481AD95CF9",
+      "alt": "Art Gallery",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/gallery/gallery-03.webp",
+      "width": 1024,
+      "height": 680,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/5924957/photo-image-public-domain-art-minimal",
+      "source": "https://www.rawpixel.com/image/5924957/photo-image-public-domain-art-minimal",
+      "alt": "Free art exhibition image",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    },
+    {
+      "file": "/demo/gallery/gallery-04.webp",
+      "width": 1024,
+      "height": 692,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/6034676/photo-image-public-domain-person-woman",
+      "source": "https://www.rawpixel.com/image/6034676/photo-image-public-domain-person-woman",
+      "alt": "Woman art gallery",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "hero": [
+    {
+      "file": "/demo/hero/hero-01.webp",
+      "width": 960,
+      "height": 636,
+      "author": "Olu Eletu",
+      "authorUrl": "https://instagram.com/olueletu",
+      "source": "https://stocksnap.io/photo/concert-show-FZE048NY32",
+      "alt": "Concert Show",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/hero/hero-02.webp",
+      "width": 960,
+      "height": 637,
+      "author": "Daniel Ebersole",
+      "authorUrl": "https://stocksnap.io/author/84",
+      "source": "https://stocksnap.io/photo/music-concert-D14AE6DFF7",
+      "alt": "Music Concert",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/hero/hero-03.webp",
+      "width": 960,
+      "height": 638,
+      "author": "Jesse Darland",
+      "authorUrl": "https://stocksnap.io/author/50609",
+      "source": "https://stocksnap.io/photo/people-man-191P2Z8N6I",
+      "alt": "People Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/hero/hero-04.webp",
+      "width": 1024,
+      "height": 683,
+      "author": "Unknown",
+      "authorUrl": "https://www.rawpixel.com/image/5924378/photo-image-public-domain-people-free",
+      "source": "https://www.rawpixel.com/image/5924378/photo-image-public-domain-people-free",
+      "alt": "Free concert image",
+      "license": "CC0 1.0",
+      "provider": "rawpixel"
+    }
+  ],
+  "avatars": [
+    {
+      "file": "/demo/avatars/avatar-01.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Unknown",
+      "authorUrl": "https://www.instagram.com/i.am_nah",
+      "source": "https://stocksnap.io/photo/woman-portrait-ZL2KWPMLLI",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-02.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Kristin Hardwick",
+      "authorUrl": "https://www.kristinhardwick.com",
+      "source": "https://stocksnap.io/photo/young-man-CACAIXFZ2V",
+      "alt": "Young Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-03.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/woman-portrait-HH3VQX6P1Q",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-04.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/hipster-man-ITSOCGEJFY",
+      "alt": "Hipster Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-05.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Unknown",
+      "authorUrl": "https://www.instagram.com/i.am_nah",
+      "source": "https://stocksnap.io/photo/girl-portrait-OWJB5WGPME",
+      "alt": "Girl Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-06.webp",
+      "width": 480,
+      "height": 480,
+      "author": "George Desipris",
+      "authorUrl": "https://instagram.com/desipris.george",
+      "source": "https://stocksnap.io/photo/oldman-portrait-TTOM5R7SFF",
+      "alt": "Oldman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-07.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Chalo",
+      "authorUrl": "https://photosbychalo.com",
+      "source": "https://stocksnap.io/photo/model-portrait-CYX52ADVWW",
+      "alt": "Model Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-08.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Direct Media",
+      "authorUrl": "https://stocksnap.io/author/145556",
+      "source": "https://stocksnap.io/photo/male-doctor-XTPQ1UMFH1",
+      "alt": "Male Doctor",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-09.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Alexander Krivitskiy",
+      "authorUrl": "https://www.instagram.com/alexanderkrivitskiy",
+      "source": "https://stocksnap.io/photo/portrait-girl-MZSQCD7M6E",
+      "alt": "Portrait Girl",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-10.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Direct Media",
+      "authorUrl": "https://stocksnap.io/author/145556",
+      "source": "https://stocksnap.io/photo/business-man-A92FDFKT0F",
+      "alt": "Business Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-11.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Teddy Tavan",
+      "authorUrl": "https://www.instagram.com/?hl=en",
+      "source": "https://stocksnap.io/photo/woman-smelling-9CRHFTVT8V",
+      "alt": "Woman Smelling",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-12.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Elliott Chau",
+      "authorUrl": "https://www.elliottchauphotography.com",
+      "source": "https://stocksnap.io/photo/portrait-pilot-SW0YN0Z5T0",
+      "alt": "Portrait Pilot",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-13.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/female-portrait-X3M2WEJSPH",
+      "alt": "Female Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-14.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Bruce Mars",
+      "authorUrl": "https://stocksnap.io/author/brucemars",
+      "source": "https://stocksnap.io/photo/male-boxer-EELRGP4K7V",
+      "alt": "Male Boxer",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-15.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/female-portrait-NHXNG1PRIY",
+      "alt": "Female Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-16.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Seth Doyle",
+      "authorUrl": "https://stocksnap.io/author/15339",
+      "source": "https://stocksnap.io/photo/man-guy-J86HFZ2SH3",
+      "alt": "Man Guy",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-17.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/woman-face-C8F5NSG6Q7",
+      "alt": "Woman Face",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-18.webp",
+      "width": 480,
+      "height": 480,
+      "author": "YesManPro",
+      "authorUrl": "https://instagram.com/yesmanpylyp",
+      "source": "https://stocksnap.io/photo/man-thumbsup-JEANSWX3A6",
+      "alt": "Man Thumbsup",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-19.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Icons8 team",
+      "authorUrl": "https://photos.icons8.com",
+      "source": "https://stocksnap.io/photo/happy-smile-ODNPHGUMP7",
+      "alt": "Happy Smile",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-20.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Flemming C. Lund",
+      "authorUrl": "http://www.kaffekartellet.dk",
+      "source": "https://stocksnap.io/photo/man-beard-UXEPHZGJGL",
+      "alt": "Man Beard",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-21.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/woman-portrait-EJ3DVIGPDX",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-22.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Burst",
+      "authorUrl": "https://burst.shopify.com",
+      "source": "https://stocksnap.io/photo/businessman-thinking-TGG4JHNHB8",
+      "alt": "Businessman Thinking",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-23.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/woman-portrait-I5FGYWDOH2",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-24.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Burst",
+      "authorUrl": "https://burst.shopify.com",
+      "source": "https://stocksnap.io/photo/businessman-holding-BSAP8J4KUR",
+      "alt": "Businessman Holding",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-25.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/woman-portrait-J2PTEFNZTE",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-26.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/man-thinking-IA9FDDNLU5",
+      "alt": "Man Thinking",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-27.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/woman-portrait-NTCY1UA6BM",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-28.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/man-thinking-HX73V27KEX",
+      "alt": "Man Thinking",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-29.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Joseph L. Etchingham",
+      "authorUrl": "https://josephetchingham.wixsite.com/photography",
+      "source": "https://stocksnap.io/photo/woman-portrait-OLT5TSPKH5",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-30.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/man-portrait-ZTNVVRFBWS",
+      "alt": "Man Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-31.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/woman-portrait-E0WBOPWDCM",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-32.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Direct Media",
+      "authorUrl": "https://stocksnap.io/author/145556",
+      "source": "https://stocksnap.io/photo/business-man-DAAZROYMQN",
+      "alt": "Business Man",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-33.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Joseph L. Etchingham",
+      "authorUrl": "https://josephetchingham.wixsite.com/photography",
+      "source": "https://stocksnap.io/photo/woman-portrait-CLTJPNEBUL",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-34.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Kristin Hardwick",
+      "authorUrl": "https://www.kristinhardwick.com",
+      "source": "https://stocksnap.io/photo/male-professional-6QXAIH13O6",
+      "alt": "Male Professional",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-35.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/woman-portrait-SQZEIZNPVU",
+      "alt": "Woman Portrait",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-36.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/smiling-woman-LXKTV4QSYP",
+      "alt": "Smiling Woman",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-37.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Matt Moloney",
+      "authorUrl": "https://mjmolo.com",
+      "source": "https://stocksnap.io/photo/smiling-woman-IOKD6LYGDZ",
+      "alt": "Smiling Woman",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-38.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/woman-model-CRHFNXOZMG",
+      "alt": "Woman Model",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-39.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Authentic Stock",
+      "authorUrl": "https://www.authentic.co",
+      "source": "https://stocksnap.io/photo/beauty-woman-K3V44MLA0J",
+      "alt": "Beauty Woman",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    },
+    {
+      "file": "/demo/avatars/avatar-40.webp",
+      "width": 480,
+      "height": 480,
+      "author": "Candace McDaniel",
+      "authorUrl": "https://stocksnap.io/author/133875",
+      "source": "https://stocksnap.io/photo/80s-fashion-JKGS2KDRN9",
+      "alt": "80S Fashion",
+      "license": "CC0 1.0",
+      "provider": "StockSnap.io"
+    }
+  ]
+}
