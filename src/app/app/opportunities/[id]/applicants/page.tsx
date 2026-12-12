@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink, Pencil, Users } from "lucide-react";
+import { CalendarCheck, CalendarX, ExternalLink, Pencil, Users } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { labels, t } from "@/lib/i18n";
@@ -9,6 +9,7 @@ import { assertCanManageOpportunity } from "@/server/permissions";
 import { mediaUrl } from "@/server/storage/urls";
 import { EmptyState, MediaImage, Notice, PageHeader } from "@/components/shared";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { unavailableTalentIds } from "@/server/services/availability";
 import { Avatar, Badge, Card } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
 import { ApplicantControls } from "@/features/opportunities/applicant-controls";
@@ -48,6 +49,10 @@ export default async function ApplicantsPage({ params, searchParams }: { params:
       portfolioItems: { include: { mediaAsset: true } },
     },
   });
+  // Calendar check for the gig dates (blocked periods or confirmed collaborations). Informational only.
+  const busy = opportunity.startDate
+    ? await unavailableTalentIds(applications.map((a) => a.talentProfileId), opportunity.startDate, opportunity.endDate ?? opportunity.startDate)
+    : null;
   const filters: { label: string; href: string; active: boolean }[] = [
     { label: t.applications.filterAll, href: `?`, active: !statusFilter && sp.saved !== "1" },
     { label: t.applications.savedApplicant, href: `?saved=1`, active: sp.saved === "1" },
@@ -106,6 +111,16 @@ export default async function ApplicantsPage({ params, searchParams }: { params:
                       {a.talentProfile.displayName}
                     </Link>
                     <StatusBadge kind="application" status={a.status} />
+                    {busy &&
+                      (busy.has(a.talentProfileId) ? (
+                        <Badge tone="coral">
+                          <CalendarX /> {t.calendar.applicantBusy}
+                        </Badge>
+                      ) : (
+                        <Badge tone="success">
+                          <CalendarCheck /> {t.calendar.applicantFree}
+                        </Badge>
+                      ))}
                     {a.proposedPriceMinor != null && <Badge tone="outline">{t.applications.proposedPrice}: {formatMoney(a.proposedPriceMinor, a.currency)}</Badge>}
                   </div>
                   <p className="text-sm text-ink-muted">

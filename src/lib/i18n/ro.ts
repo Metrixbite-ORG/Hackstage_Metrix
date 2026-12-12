@@ -1018,6 +1018,8 @@ export const ro = {
     showcaseTitle: "Nou: prezentare slideshow și kit promoțional",
     showcaseBody: "AI-ul transformă lucrările din portofoliu într-un slideshow pentru profilul public și îți scrie texte de promovare gata de copiat.",
     showcaseCta: "Deschide prezentarea",
+    portfolioTitle: "Lasă AI-ul să-ți organizeze lucrările",
+    portfolioBody: "✨ pe fiecare lucrare scrie titlul, descrierea și etichetele. Din lucrările publice, AI-ul poate construi și un slideshow pentru profilul tău.",
   },
   showcase: {
     title: "Prezentare și personalizare",
@@ -1101,6 +1103,8 @@ export const ro = {
     publicTitle: "Calendar de disponibilitate",
     publicNote: "Zilele libere nu garantează disponibilitatea - artistul confirmă fiecare cerere.",
     requestHint: "Verifică disponibilitatea în calendarul artistului înainte de a trimite cererea.",
+    applicantBusy: "Ocupat la data gig-ului",
+    applicantFree: "Liber în calendar la data gig-ului",
     lineupBusy: "Indisponibil la data evenimentului (calendarul artistului)",
     lineupFree: "Liber în calendar la data evenimentului",
     dateClash: "Artistul a marcat această dată ca indisponibilă sau ocupată. Poți trimite cererea, dar e posibil să nu fie acceptată.",

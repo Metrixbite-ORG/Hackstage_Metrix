@@ -7,7 +7,7 @@ import { mediaUrl } from "@/server/storage/urls";
 import { EmptyState, PageHeader } from "@/components/shared";
 import { UploadZone } from "@/features/portfolio/upload-zone";
 import { PortfolioManager } from "@/features/portfolio/portfolio-manager";
-import { AIHint } from "@/components/ai/ai-assist";
+import { AIBanner } from "@/components/ai/ai-banner";
 
 export default async function PortfolioPage() {
   const { profile } = await requireTalent("/app/talent/portfolio");
@@ -22,7 +22,7 @@ export default async function PortfolioPage() {
   return (
     <div className="space-y-8">
       <PageHeader title={t.portfolio.title} subtitle={t.portfolio.subtitle} />
-      <AIHint>{t.portfolio.aiHint}</AIHint>
+      <AIBanner title={t.aiEntry.portfolioTitle} body={t.aiEntry.portfolioBody} href="/app/talent/showcase" cta={t.aiEntry.showcaseCta} />
       <UploadZone maxMb={env.MAX_UPLOAD_SIZE_MB} />
       {items.length ? (
         <PortfolioManager

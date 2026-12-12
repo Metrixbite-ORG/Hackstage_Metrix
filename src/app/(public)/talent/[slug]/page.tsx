@@ -104,7 +104,7 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
   };
   const socials = profile.showSocialLinks
     ? [
-        profile.website && { href: profile.website, label: "Website", icon: Globe },
+        profile.website && { href: /^https?:\/\//i.test(profile.website) ? profile.website : `https://${profile.website}`, label: "Website", icon: Globe },
         profile.instagram && { href: profile.instagram.startsWith("http") ? profile.instagram : `https://instagram.com/${profile.instagram.replace("@", "")}`, label: "Instagram", icon: AtSign },
         profile.youtube && { href: profile.youtube.startsWith("http") ? profile.youtube : `https://youtube.com/${profile.youtube}`, label: "YouTube", icon: PlayCircle },
       ].filter((v): v is { href: string; label: string; icon: typeof Globe } => !!v)

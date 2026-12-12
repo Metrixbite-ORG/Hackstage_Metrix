@@ -1,10 +1,11 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, Eye, EyeOff, Music2, Pencil, Sparkles, Star, Trash2, Video } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Music2, Pencil, Star, Trash2, Video } from "lucide-react";
 import { toast } from "sonner";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { AIButton } from "@/components/ai/ai-assist";
 import { Badge } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
 import { MediaImage } from "@/components/shared";
@@ -68,7 +69,7 @@ export function PortfolioManager({ items, collections }: { items: PortfolioItemV
             </div>
             <div className="p-3">
               <p className="truncate text-sm font-semibold">{item.title || "-"}</p>
-              <div className="mt-2 flex flex-wrap gap-1">
+              <div className="mt-2 flex items-center gap-0.5">
                 <Button size="iconSm" variant="ghost" aria-label={item.isFeatured ? t.portfolio.unfeature : t.portfolio.feature} title={item.isFeatured ? t.portfolio.unfeature : t.portfolio.feature} onClick={() => run(() => toggleFeatured(item.id))}>
                   <Star className={cn(item.isFeatured && "fill-brand-500 text-brand-500")} />
                 </Button>
@@ -84,12 +85,10 @@ export function PortfolioManager({ items, collections }: { items: PortfolioItemV
                 <Button size="iconSm" variant="ghost" aria-label={t.common.edit} title={t.common.edit} onClick={() => setEditing({ item, ai: false })}>
                   <Pencil />
                 </Button>
-                <Button size="iconSm" variant="soft" aria-label={t.portfolio.aiCta} title={t.portfolio.aiCta} onClick={() => setEditing({ item, ai: true })}>
-                  <Sparkles />
-                </Button>
                 <Button
                   size="iconSm"
                   variant="ghost"
+                  className="ml-auto"
                   aria-label={t.common.delete}
                   title={t.common.delete}
                   onClick={() => {
@@ -99,6 +98,9 @@ export function PortfolioManager({ items, collections }: { items: PortfolioItemV
                   <Trash2 className="text-danger-600" />
                 </Button>
               </div>
+              <AIButton size="sm" className="mt-2 w-full justify-center" onClick={() => setEditing({ item, ai: true })}>
+                {t.portfolio.aiCta}
+              </AIButton>
             </div>
           </div>
         ))}

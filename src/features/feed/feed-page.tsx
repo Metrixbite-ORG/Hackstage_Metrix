@@ -25,9 +25,9 @@ import { WelcomeCard } from "./welcome-card";
 function RailTitle({ children, href, linkLabel }: { children: React.ReactNode; href?: string; linkLabel?: string }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-2">
-      <p className="text-sm font-extrabold text-ink">{children}</p>
+      <p className="min-w-0 text-sm font-extrabold text-ink">{children}</p>
       {href && (
-        <Link href={href} className="text-xs font-semibold text-brand-700 hover:underline">
+        <Link href={href} className="shrink-0 text-xs font-semibold whitespace-nowrap text-brand-700 hover:underline">
           {linkLabel ?? t.common.seeAll}
         </Link>
       )}

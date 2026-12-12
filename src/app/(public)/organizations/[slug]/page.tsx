@@ -48,7 +48,7 @@ export default async function OrganizationPublicPage({ params }: { params: Promi
                 </span>
               )}
               {org.website && (
-                <a href={org.website} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-1 hover:text-brand-700">
+                <a href={/^https?:\/\//i.test(org.website) ? org.website : `https://${org.website}`} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-1 hover:text-brand-700">
                   <Globe className="size-4" /> {t.organizations.website}
                 </a>
               )}
