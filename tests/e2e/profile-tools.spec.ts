@@ -111,3 +111,15 @@ test("organizer compares applicants with AI without changing any status", async 
   await expect(page.getByText("Nimeni nu este respins sau mutat automat").first()).toBeVisible({ timeout: 45_000 });
   await expect(page.getByText("%").first()).toBeVisible();
 });
+
+test("artist pins AI-suggested highlights that show under the headline", async ({ page }) => {
+  await login(page, "talent@rise.demo");
+  await page.goto("/app/talent/showcase", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Sugerează" }).click();
+  await expect(page.getByLabel("Evidențieri pe profil 1")).not.toHaveValue("", { timeout: 45_000 });
+  await page.getByLabel("Evidențieri pe profil 4").fill("Test evidențiere E2E");
+  await page.getByRole("button", { name: "Salvează prezentarea" }).click();
+  await expect(page.getByText("Prezentarea a fost salvată.").first()).toBeVisible();
+  await page.goto("/talent/andrei-pop");
+  await expect(page.getByText("Test evidențiere E2E")).toBeVisible();
+});

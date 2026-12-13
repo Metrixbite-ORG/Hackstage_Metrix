@@ -12,7 +12,7 @@ import { Checkbox, Field, Input, Textarea } from "@/components/ui/input";
 import { Card } from "@/components/ui/primitives";
 import { AIBox, AIButton } from "@/components/ai/ai-assist";
 import { AISourceNotice } from "@/features/ai/ai-source-notice";
-import { aiPromoKit, aiShowcase } from "@/features/ai/actions";
+import { aiHighlights, aiPromoKit, aiShowcase } from "@/features/ai/actions";
 import { saveShowcase } from "./showcase-actions";
 import { ShowcasePlayer } from "./showcase-player";
 
@@ -28,7 +28,7 @@ export function ShowcaseEditor({
   displayName,
 }: {
   items: ShowcaseItem[];
-  initial: { enabled: boolean; title: string; slides: Slide[]; accentTheme: string };
+  initial: { enabled: boolean; title: string; slides: Slide[]; accentTheme: string; highlights: string[] };
   displayName: string;
 }) {
   const router = useRouter();
@@ -42,6 +42,20 @@ export function ShowcaseEditor({
   const [aiSource, setAiSource] = useState<Source | null>(null);
   const [promoFocus, setPromoFocus] = useState("");
   const [promo, setPromo] = useState<(Promo & Source) | null>(null);
+  const [highlights, setHighlights] = useState<string[]>([...initial.highlights, "", "", "", ""].slice(0, 4));
+  const [hlSource, setHlSource] = useState<Source | null>(null);
+
+  function runHighlights() {
+    startAI(async () => {
+      const res = await aiHighlights();
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
+      setHighlights([...res.data.data.highlights, "", "", "", ""].slice(0, 4));
+      setHlSource({ source: res.data.source, reason: res.data.reason });
+    });
+  }
 
   const byId = new Map(items.map((i) => [i.id, i]));
   const move = (from: number, to: number) =>
@@ -83,7 +97,7 @@ export function ShowcaseEditor({
 
   function save() {
     start(async () => {
-      const res = await saveShowcase({ enabled, title, accentTheme: theme, slides });
+      const res = await saveShowcase({ enabled, title, accentTheme: theme, slides, highlights: highlights.map((h) => h.trim()).filter(Boolean) });
       if (res.ok) toast.success(res.message);
       else toast.error(res.error);
       router.refresh();
@@ -244,6 +258,32 @@ export function ShowcaseEditor({
                   );
                 })}
               </div>
+            </div>
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-ink-soft">{t.showcase.highlights}</p>
+                <AIButton size="sm" pending={aiPending} onClick={runHighlights}>
+                  {t.showcase.highlightsAI}
+                </AIButton>
+              </div>
+              <p className="mb-2 text-xs text-ink-muted">{t.showcase.highlightsHint}</p>
+              <div className="space-y-1.5">
+                {highlights.map((h, i) => (
+                  <Input
+                    key={i}
+                    value={h}
+                    maxLength={40}
+                    onChange={(e) => setHighlights((all) => all.map((x, j) => (j === i ? e.target.value : x)))}
+                    placeholder={t.showcase.highlightPlaceholder}
+                    aria-label={`${t.showcase.highlights} ${i + 1}`}
+                  />
+                ))}
+              </div>
+              {hlSource && (
+                <div className="mt-2">
+                  <AISourceNotice source={hlSource.source} reason={hlSource.reason} />
+                </div>
+              )}
             </div>
             <Button className="w-full" disabled={pending} onClick={save}>
               {pending ? t.common.saving : t.showcase.save}

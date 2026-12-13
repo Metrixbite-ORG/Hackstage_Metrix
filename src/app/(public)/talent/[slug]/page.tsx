@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Award, CalendarClock, Globe, AtSign, Languages, MapPin, Plane, Sprout, Wifi, PlayCircle, Briefcase } from "lucide-react";
+import { Award, CalendarClock, Sparkle, Globe, AtSign, Languages, MapPin, Plane, Sprout, Wifi, PlayCircle, Briefcase } from "lucide-react";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { t, plural } from "@/lib/i18n";
@@ -132,6 +132,15 @@ export default async function TalentProfilePage({ params }: { params: Promise<{ 
                 {profile.isDemo && <DemoBadge />}
               </div>
               {profile.headline && <p className="mt-1 text-lg text-ink-soft">{profile.headline}</p>}
+              {profile.highlights.length > 0 && (
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {profile.highlights.map((h) => (
+                    <li key={h} className="inline-flex items-center gap-1 rounded-full bg-[var(--pa-soft)] px-2.5 py-1 text-xs font-bold text-[var(--pa)]">
+                      <Sparkle className="size-3" aria-hidden /> {h}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
                 {profile.showCity && profile.city && (
                   <span className="flex items-center gap-1">

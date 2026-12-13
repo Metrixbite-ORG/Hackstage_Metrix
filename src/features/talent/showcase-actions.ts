@@ -14,6 +14,7 @@ const schema = z.object({
   title: z.string().trim().max(80, t.validation.maxLength),
   accentTheme: z.enum(PROFILE_THEME_KEYS as [string, ...string[]]),
   slides: z.array(z.object({ itemId: z.string().min(1), caption: z.string().trim().max(160, t.validation.maxLength) })).max(12),
+  highlights: z.array(z.string().trim().max(40, t.validation.maxLength)).max(4).default([]),
 });
 
 /** Saves the showcase (slides must be the artist's own published portfolio items) and the profile accent. */
@@ -31,7 +32,7 @@ export async function saveShowcase(input: z.input<typeof schema>): Promise<Actio
     if (d.enabled && !slides.length) return { ok: false, error: t.showcase.needSlides };
     await db.talentProfile.update({
       where: { id: profile.id },
-      data: { showcaseEnabled: d.enabled, showcaseTitle: d.title || null, showcaseSlides: slides, accentTheme: d.accentTheme },
+      data: { showcaseEnabled: d.enabled, showcaseTitle: d.title || null, showcaseSlides: slides, accentTheme: d.accentTheme, highlights: d.highlights.filter(Boolean) },
     });
     revalidatePath("/app/talent/showcase");
     revalidatePath(`/talent/${profile.slug}`);

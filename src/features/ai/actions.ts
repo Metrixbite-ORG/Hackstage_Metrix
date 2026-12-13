@@ -21,7 +21,7 @@ import {
   type ServiceDraft,
 } from "@/server/ai/features";
 import type { AIResult } from "@/server/ai/run";
-import { generateOrgProfile, generatePromoKit, generateShowcase, type OrgProfileDraft, type PromoKit, type ShowcaseCandidate, type ShowcaseSlide } from "@/server/ai/showcase";
+import { generateHighlights, generateOrgProfile, generatePromoKit, generateShowcase, type OrgProfileDraft, type PromoKit, type ShowcaseCandidate, type ShowcaseSlide } from "@/server/ai/showcase";
 
 async function talentContext() {
   const user = await requireUser();
@@ -205,5 +205,12 @@ export async function aiOrgProfile(input: { name: string; typeLabel: string; cit
       .object({ name: z.string().trim().min(2, t.ai.tooShort).max(120), typeLabel: z.string().max(80), city: z.string().max(80), notes: z.string().max(2000) })
       .parse(input);
     return ok(await generateOrgProfile(user.id, data));
+  });
+}
+
+export async function aiHighlights(): AIAction<{ highlights: string[] }> {
+  return runAction(async () => {
+    const { user, facts } = await talentContext();
+    return ok(await generateHighlights(user.id, facts));
   });
 }

@@ -390,6 +390,8 @@ model TalentProfile {
   showcaseTitle    String?
   // Ordered slides: [{ itemId, caption }] referencing the artist's own published portfolio items.
   showcaseSlides   Json?
+  // Up to 4 short pinned facts shown under the headline (e.g. "120+ evenimente live").
+  highlights       String[] @default([])
   isPublished      Boolean  @default(false)
   isDemo           Boolean  @default(false)
   profileViews     Int      @default(0)

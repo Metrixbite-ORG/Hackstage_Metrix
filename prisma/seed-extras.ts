@@ -678,11 +678,12 @@ export async function seedExtras(ctx: ExtrasContext) {
   });
 
   // ───────────── Showcases + accent themes (profile customization) ─────────────
-  const SHOWCASES: { key: string; theme: string; title: string; captions: string[] }[] = [
+  const SHOWCASES: { key: string; theme: string; title: string; captions: string[]; highlights: string[] }[] = [
     {
       key: "andrei",
       theme: "coral",
       title: "Serile acustice - 2026",
+      highlights: ["Repertoriu pop, folk și acustic", "Piese proprii în concert", "Disponibil pentru deplasări"],
       captions: [
         "O seară caldă de vineri, doar chitara și vocea",
         "Repetiții în grădină înainte de concert",
@@ -691,11 +692,11 @@ export async function seedExtras(ctx: ExtrasContext) {
         "Open mic-uri în Cluj-Napoca, unde am început",
       ],
     },
-    { key: "maria", theme: "night", title: "Soul & jazz, live", captions: ["Voce soul pentru seri de club", "Recepții și gale cu repertoriu jazz", "Momente intime cu publicul", "Colaborări cu muzicieni live"] },
-    { key: "alexandra", theme: "gold", title: "Povești de nuntă în lumină naturală", captions: ["Emoția primului dans", "Detalii care spun povestea zilei", "Portrete în lumină naturală", "Momente surprinse fără regie"] },
-    { key: "vlad", theme: "ocean", title: "House & electronic - festival sets", captions: ["Seturi de festival până la răsărit", "Energie de club, public pe ringul de dans", "Evenimente corporate cu muzică pe măsură", "Echipament propriu, sunet curat"] },
-    { key: "corina", theme: "emerald", title: "Pictură live la evenimente", captions: ["Tabloul prinde viață în timpul evenimentului", "Nunți și botezuri, pictate pe loc", "Culori alese după atmosfera serii", "Un cadou care rămâne"] },
-    { key: "tudor", theme: "violet", title: "Saxofon jazz - primii pași pe scenă", captions: ["Seri de jazz în cluburi mici", "Improvizație și blues", "Repetiții cu trio-ul", "Concerte în aer liber"] },
+    { key: "maria", theme: "night", title: "Soul & jazz, live", highlights: ["Voce soul și jazz", "Gale, recepții și cluburi"], captions: ["Voce soul pentru seri de club", "Recepții și gale cu repertoriu jazz", "Momente intime cu publicul", "Colaborări cu muzicieni live"] },
+    { key: "alexandra", theme: "gold", title: "Povești de nuntă în lumină naturală", highlights: ["Stil documentar", "Lumină naturală", "Editare inclusă"], captions: ["Emoția primului dans", "Detalii care spun povestea zilei", "Portrete în lumină naturală", "Momente surprinse fără regie"] },
+    { key: "vlad", theme: "ocean", title: "House & electronic - festival sets", highlights: ["Seturi house și electronic", "Echipament propriu"], captions: ["Seturi de festival până la răsărit", "Energie de club, public pe ringul de dans", "Evenimente corporate cu muzică pe măsură", "Echipament propriu, sunet curat"] },
+    { key: "corina", theme: "emerald", title: "Pictură live la evenimente", highlights: ["Pictură live la nunți", "Tabloul rămâne cadou"], captions: ["Tabloul prinde viață în timpul evenimentului", "Nunți și botezuri, pictate pe loc", "Culori alese după atmosfera serii", "Un cadou care rămâne"] },
+    { key: "tudor", theme: "violet", title: "Saxofon jazz - primii pași pe scenă", highlights: ["Saxofon jazz și blues", "Talent emergent"], captions: ["Seri de jazz în cluburi mici", "Improvizație și blues", "Repetiții cu trio-ul", "Concerte în aer liber"] },
   ];
   for (const sc of SHOWCASES) {
     const items = await prisma.portfolioItem.findMany({
@@ -712,6 +713,7 @@ export async function seedExtras(ctx: ExtrasContext) {
         showcaseEnabled: true,
         showcaseTitle: sc.title,
         showcaseSlides: items.map((it, i) => ({ itemId: it.id, caption: sc.captions[i] ?? it.title ?? "" })),
+        highlights: sc.highlights,
       },
     });
   }

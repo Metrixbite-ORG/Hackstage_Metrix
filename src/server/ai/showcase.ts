@@ -139,3 +139,34 @@ Folosește DOAR informațiile primite. Nu inventa ani de activitate, evenimente,
   });
   return { ...result, data: { ...result.data, missingInfo: result.data.missingInfo.slice(0, 4) } };
 }
+
+// ───────────────────────── Profile highlights ─────────────────────────
+
+export const highlightsSchema = z.object({ highlights: z.array(z.string().max(60)).max(8).describe("Maximum 4") });
+
+/** Short pinned facts for the public profile, derived only from declared profile facts. */
+export async function generateHighlights(userId: string, facts: ProfileFacts) {
+  const result = await runAI({
+    feature: "profile_highlights",
+    userId,
+    schema: highlightsSchema,
+    system: `Propui 3-4 evidențieri scurte (max 40 de caractere fiecare, în română) pentru profilul public al unui artist, de tipul „6 ani de experiență”, „Repertoriu pop și folk”, „Disponibil pentru deplasări”.
+Folosește DOAR fapte din profil. Nu inventa cifre, premii sau clienți.`,
+    prompt: [
+      factsLine(facts),
+      facts.experienceYears != null ? userData("experienta", `${facts.experienceYears} ani`, 50) : "",
+      facts.achievements ? userData("realizari", facts.achievements, 800) : "",
+      facts.services?.length ? userData("servicii", facts.services.join("; "), 600) : "",
+    ].join("\n"),
+    maxTokens: 400,
+    fallback: () => ({
+      highlights: [
+        facts.experienceYears ? `${facts.experienceYears} ani de experiență` : null,
+        facts.categories[0] ?? null,
+        facts.city ? `Activ în ${facts.city}` : null,
+        facts.services?.length ? `${facts.services.length} servicii publicate` : null,
+      ].filter((v): v is string => !!v),
+    }),
+  });
+  return { ...result, data: { highlights: result.data.highlights.map((h) => h.trim().slice(0, 40)).filter(Boolean).slice(0, 4) } };
+}
