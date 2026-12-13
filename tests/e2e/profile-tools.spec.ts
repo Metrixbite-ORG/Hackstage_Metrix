@@ -86,9 +86,9 @@ test("client checks whether an artist fits their event (score, calendar, questio
   await login(page, "client@rise.demo");
   await page.goto("/talent/andrei-pop", { waitUntil: "networkidle" });
   await page.getByRole("textbox", { name: "Se potrivește pentru evenimentul tău?" }).fill("Nuntă în Cluj-Napoca, muzică acustică la cocktail, buget 2.000 lei");
-  await page.getByLabel("Data evenimentului (opțional)").fill("2030-06-14");
+  await page.getByLabel("Când are loc? (opțional)").fill("2030-06-14");
   await page.getByRole("button", { name: "Verifică potrivirea" }).click();
-  await expect(page.getByText("compatibilitate estimată")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText("compatibilitate estimată", { exact: true })).toBeVisible({ timeout: 45_000 });
   await expect(page.getByText(/Data pare liberă în calendar/)).toBeVisible();
 
   const guest = await browser.newPage();
@@ -115,6 +115,7 @@ test("organizer compares applicants with AI without changing any status", async 
 test("artist pins AI-suggested highlights that show under the headline", async ({ page }) => {
   await login(page, "talent@rise.demo");
   await page.goto("/app/talent/showcase", { waitUntil: "networkidle" });
+  await page.getByLabel("Evidențieri pe profil 1").fill("");
   await page.getByRole("button", { name: "Sugerează" }).click();
   await expect(page.getByLabel("Evidențieri pe profil 1")).not.toHaveValue("", { timeout: 45_000 });
   await page.getByLabel("Evidențieri pe profil 4").fill("Test evidențiere E2E");

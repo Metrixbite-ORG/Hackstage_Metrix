@@ -1016,7 +1016,7 @@ export const ro = {
     title: "Se potrivește pentru evenimentul tău?",
     body: "Descrie evenimentul, iar RISE estimează cât de potrivit este {name}, verifică data în calendar și îți sugerează ce să întrebi.",
     placeholder: "ex. nuntă în Cluj-Napoca, 120 de invitați, muzică acustică la cocktail, buget 2.000 lei",
-    date: "Data evenimentului (opțional)",
+    date: "Când are loc? (opțional)",
     cta: "Verifică potrivirea",
     estimated: "compatibilitate estimată",
     free: "Data pare liberă în calendar (confirmarea finală o dă artistul).",
