@@ -10,6 +10,7 @@ import { mediaUrl } from "@/server/storage/urls";
 import { EmptyState, MediaImage, Notice, PageHeader } from "@/components/shared";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { unavailableTalentIds } from "@/server/services/availability";
+import { ApplicantCompare } from "@/features/opportunities/applicant-compare";
 import { Avatar, Badge, Card } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
 import { ApplicantControls } from "@/features/opportunities/applicant-controls";
@@ -99,6 +100,11 @@ export default async function ApplicantsPage({ params, searchParams }: { params:
           </Link>
         ))}
       </div>
+      {applications.length > 1 && (
+        <div className="mb-6">
+          <ApplicantCompare opportunityId={opportunity.id} />
+        </div>
+      )}
       {applications.length ? (
         <div className="space-y-4">
           {applications.map((a) => (

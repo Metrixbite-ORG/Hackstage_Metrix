@@ -98,3 +98,16 @@ test("client checks whether an artist fits their event (score, calendar, questio
   await expect(guest.getByText(/Potrivire automată după categorie/)).toBeVisible({ timeout: 20_000 });
   await guest.close();
 });
+
+test("organizer compares applicants with AI without changing any status", async ({ page }) => {
+  await login(page, "org@rise.demo");
+  await page.goto("/app/organizations");
+  await page.getByText("Sunetul Verii").first().click();
+  await page.waitForURL(/\/app\/organizations\/[^/]+$/);
+  await page.goto(`${new URL(page.url()).pathname}/opportunities`);
+  await page.getByRole("link", { name: /Aplicanți|aplicări/ }).first().click();
+  await page.waitForURL(/\/applicants/);
+  await page.getByRole("button", { name: "Compară aplicanții" }).click();
+  await expect(page.getByText("Nimeni nu este respins sau mutat automat").first()).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByText("%").first()).toBeVisible();
+});

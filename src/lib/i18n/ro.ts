@@ -1003,6 +1003,15 @@ export const ro = {
     demoNotice: "Versiune demonstrativă - profilurile și organizațiile prezentate sunt fictive.",
     photoCredits: "Fotografii demo: StockSnap / rawpixel (CC0)",
   },
+  applicantCompare: {
+    title: "Compară aplicanții cu AI",
+    body: "RISE ordonează aplicările active după compatibilitatea estimată cu cerințele, verifică data în calendarul fiecărui artist și rezumă pe cine merită să analizezi mai atent.",
+    cta: "Compară aplicanții",
+    again: "Recalculează",
+    worthALook: "Merită analizat",
+    humanNote: "Nimeni nu este respins sau mutat automat - statusurile le schimbi tu.",
+    empty: "Nu există aplicări active de comparat.",
+  },
   fitCheck: {
     title: "Se potrivește pentru evenimentul tău?",
     body: "Descrie evenimentul, iar RISE estimează cât de potrivit este {name}, verifică data în calendar și îți sugerează ce să întrebi.",
