@@ -67,6 +67,26 @@ enum Visibility {
   PRIVATE
 }
 
+enum ReportTarget {
+  POST
+  TALENT_PROFILE
+  OPPORTUNITY
+}
+
+enum ReportReason {
+  SPAM
+  INAPPROPRIATE
+  FAKE
+  COPYRIGHT
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
 enum PostKind {
   ARTWORK
   PHOTO
@@ -257,34 +277,35 @@ model User {
   isSuspended Boolean  @default(false)
   isDemo      Boolean  @default(false)
 
-  sessions      Session[]
-  accounts      Account[]
-  settings      UserSettings?
-  talentProfile TalentProfile?
-  memberships   OrganizationMember[]
-  createdOrgs   Organization[]       @relation("OrganizationCreator")
-  mediaAssets   MediaAsset[]
-  posts         Post[]
-  likes         Like[]
-  follows       Follow[]
-  favorites     Favorite[]
-  opportunities Opportunity[]
-  bookingsAsClient Booking[]         @relation("BookingClient")
-  offersCreated    Offer[]
-  notifications    Notification[]
-  aiUsage          AIUsageRecord[]
-  createdEvents    Event[]
-  lineups          EventLineup[]
-  payments         Payment[]
-  conversations    ConversationParticipant[]
-  messages         Message[]
-  reviewsWritten   Review[]
-  comments         Comment[]
-  contentSubmissions ContentSubmission[]
-  licenseRequestsReceived LicenseRequest[] @relation("LicenseRecipient")
-  termsProposed    LicenseTermsVersion[]
-  rightsReviews    RightsCheck[]
-  campaignsCreated Campaign[]
+  sessions                Session[]
+  accounts                Account[]
+  settings                UserSettings?
+  talentProfile           TalentProfile?
+  memberships             OrganizationMember[]
+  createdOrgs             Organization[]            @relation("OrganizationCreator")
+  mediaAssets             MediaAsset[]
+  posts                   Post[]
+  likes                   Like[]
+  follows                 Follow[]
+  favorites               Favorite[]
+  opportunities           Opportunity[]
+  bookingsAsClient        Booking[]                 @relation("BookingClient")
+  offersCreated           Offer[]
+  notifications           Notification[]
+  aiUsage                 AIUsageRecord[]
+  createdEvents           Event[]
+  lineups                 EventLineup[]
+  payments                Payment[]
+  conversations           ConversationParticipant[]
+  messages                Message[]
+  reviewsWritten          Review[]
+  comments                Comment[]
+  contentSubmissions      ContentSubmission[]
+  licenseRequestsReceived LicenseRequest[]          @relation("LicenseRecipient")
+  termsProposed           LicenseTermsVersion[]
+  rightsReviews           RightsCheck[]
+  campaignsCreated        Campaign[]
+  reports                 Report[]                  @relation("ReportReporter")
 
   @@map("user")
 }
@@ -355,49 +376,49 @@ model UserSettings {
 // ───────────────────────── Talent ─────────────────────────
 
 model TalentProfile {
-  id               String   @id @default(cuid())
-  userId           String   @unique
-  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  slug             String   @unique
-  displayName      String
-  headline         String?
-  bio              String?
-  city             String?
-  country          String   @default("România")
-  avatarUrl        String?
-  coverUrl         String?
-  experienceYears  Int?
-  achievements     String?
-  collaborations   String?
-  languages        String[]
-  website          String?
-  instagram        String?
-  youtube          String?
-  spotify          String?
-  tiktok           String?
-  remoteAvailable  Boolean  @default(false)
-  travelAvailable  Boolean  @default(false)
-  travelRadiusKm   Int?
-  availabilityNote String?
+  id                        String            @id @default(cuid())
+  userId                    String            @unique
+  user                      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug                      String            @unique
+  displayName               String
+  headline                  String?
+  bio                       String?
+  city                      String?
+  country                   String            @default("România")
+  avatarUrl                 String?
+  coverUrl                  String?
+  experienceYears           Int?
+  achievements              String?
+  collaborations            String?
+  languages                 String[]
+  website                   String?
+  instagram                 String?
+  youtube                   String?
+  spotify                   String?
+  tiktok                    String?
+  remoteAvailable           Boolean           @default(false)
+  travelAvailable           Boolean           @default(false)
+  travelRadiusKm            Int?
+  availabilityNote          String?
   preferredOpportunityTypes OpportunityType[]
   // Privacy toggles for public profile sections.
-  showCity         Boolean  @default(true)
-  showSocialLinks  Boolean  @default(true)
-  showExperience   Boolean  @default(true)
+  showCity                  Boolean           @default(true)
+  showSocialLinks           Boolean           @default(true)
+  showExperience            Boolean           @default(true)
   // Profile customization: accent preset (see src/config/profile-themes.ts) and the featured showcase slideshow.
-  accentTheme      String   @default("violet")
-  showcaseEnabled  Boolean  @default(false)
-  showcaseTitle    String?
+  accentTheme               String            @default("violet")
+  showcaseEnabled           Boolean           @default(false)
+  showcaseTitle             String?
   // Ordered slides: [{ itemId, caption }] referencing the artist's own published portfolio items.
-  showcaseSlides   Json?
+  showcaseSlides            Json?
   // Up to 4 short pinned facts shown under the headline (e.g. "120+ evenimente live").
-  highlights       String[] @default([])
-  isPublished      Boolean  @default(false)
-  isDemo           Boolean  @default(false)
-  profileViews     Int      @default(0)
-  lastActiveAt     DateTime @default(now())
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  highlights                String[]          @default([])
+  isPublished               Boolean           @default(false)
+  isDemo                    Boolean           @default(false)
+  profileViews              Int               @default(0)
+  lastActiveAt              DateTime          @default(now())
+  createdAt                 DateTime          @default(now())
+  updatedAt                 DateTime          @updatedAt
 
   categories     TalentCategory[]
   skills         TalentSkill[]
@@ -449,12 +470,12 @@ model Organization {
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
 
-  members       OrganizationMember[]
-  opportunities Opportunity[]
-  posts         Post[]
-  bookings      Booking[]
-  events        Event[]
-  campaigns     Campaign[]
+  members         OrganizationMember[]
+  opportunities   Opportunity[]
+  posts           Post[]
+  bookings        Booking[]
+  events          Event[]
+  campaigns       Campaign[]
   licenseRequests LicenseRequest[]
 }
 
@@ -710,35 +731,35 @@ model Service {
 // ───────────────────────── Opportunities ─────────────────────────
 
 model Opportunity {
-  id                 String            @id @default(cuid())
-  createdById        String
-  createdBy          User              @relation(fields: [createdById], references: [id], onDelete: Cascade)
-  organizationId     String?
-  organization       Organization?     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  eventId            String?
-  event              Event?            @relation(fields: [eventId], references: [id], onDelete: SetNull)
-  title              String
-  description        String
-  type               OpportunityType
-  workMode           WorkMode          @default(ON_SITE)
-  city               String?
-  startDate          DateTime?
-  endDate            DateTime?
-  durationText       String?
-  recurrence         String?
-  artistsNeeded      Int               @default(1)
-  applicationDeadline DateTime?
-  budgetType         BudgetType
-  budgetMinMinor     Int?
-  budgetMaxMinor     Int?
-  currency           String            @default("RON")
-  requirements       String?
+  id                      String            @id @default(cuid())
+  createdById             String
+  createdBy               User              @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  organizationId          String?
+  organization            Organization?     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  eventId                 String?
+  event                   Event?            @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  title                   String
+  description             String
+  type                    OpportunityType
+  workMode                WorkMode          @default(ON_SITE)
+  city                    String?
+  startDate               DateTime?
+  endDate                 DateTime?
+  durationText            String?
+  recurrence              String?
+  artistsNeeded           Int               @default(1)
+  applicationDeadline     DateTime?
+  budgetType              BudgetType
+  budgetMinMinor          Int?
+  budgetMaxMinor          Int?
+  currency                String            @default("RON")
+  requirements            String?
   applicationInstructions String?
-  coverUrl           String?
-  status             OpportunityStatus @default(DRAFT)
-  isDemo             Boolean           @default(false)
-  createdAt          DateTime          @default(now())
-  updatedAt          DateTime          @updatedAt
+  coverUrl                String?
+  status                  OpportunityStatus @default(DRAFT)
+  isDemo                  Boolean           @default(false)
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
 
   categories   OpportunityCategory[]
   skills       OpportunitySkill[]
@@ -855,23 +876,23 @@ model Offer {
 // Payment records. In DEMO mode no money moves; rows are clearly flagged as simulated.
 // The commission rate actually applied is persisted so later plan changes never alter history.
 model Payment {
-  id               String          @id @default(cuid())
-  bookingId        String
-  booking          Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  payerId          String
-  payer            User            @relation(fields: [payerId], references: [id], onDelete: Cascade)
-  provider         PaymentProvider @default(DEMO)
-  status           PaymentStatus   @default(PENDING)
-  amountMinor      Int
-  currency         String          @default("RON")
-  commissionRate   Float
-  commissionMinor  Int
-  payoutMinor      Int
-  idempotencyKey   String          @unique
-  externalId       String?
-  isSimulated      Boolean         @default(true)
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
+  id              String          @id @default(cuid())
+  bookingId       String
+  booking         Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  payerId         String
+  payer           User            @relation(fields: [payerId], references: [id], onDelete: Cascade)
+  provider        PaymentProvider @default(DEMO)
+  status          PaymentStatus   @default(PENDING)
+  amountMinor     Int
+  currency        String          @default("RON")
+  commissionRate  Float
+  commissionMinor Int
+  payoutMinor     Int
+  idempotencyKey  String          @unique
+  externalId      String?
+  isSimulated     Boolean         @default(true)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
 
   @@index([bookingId])
   @@index([payerId])
@@ -990,20 +1011,20 @@ model EventLineup {
 }
 
 model EventLineupItem {
-  id               String         @id @default(cuid())
-  lineupId         String
-  lineup           EventLineup    @relation(fields: [lineupId], references: [id], onDelete: Cascade)
-  positionLabel    String
-  categorySlug     String?
-  talentProfileId  String?
-  talentProfile    TalentProfile? @relation(fields: [talentProfileId], references: [id], onDelete: SetNull)
-  opportunityId    String?
-  opportunity      Opportunity?   @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  id                 String         @id @default(cuid())
+  lineupId           String
+  lineup             EventLineup    @relation(fields: [lineupId], references: [id], onDelete: Cascade)
+  positionLabel      String
+  categorySlug       String?
+  talentProfileId    String?
+  talentProfile      TalentProfile? @relation(fields: [talentProfileId], references: [id], onDelete: SetNull)
+  opportunityId      String?
+  opportunity        Opportunity?   @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
   // Cost classification is explicit: CONFIRMED | STARTING_PRICE | ESTIMATED | UNKNOWN
-  costKind         String         @default("UNKNOWN")
+  costKind           String         @default("UNKNOWN")
   estimatedCostMinor Int?
-  reason           String?
-  sortOrder        Int            @default(0)
+  reason             String?
+  sortOrder          Int            @default(0)
 
   @@index([lineupId])
 }
@@ -1164,16 +1185,39 @@ model Notification {
 }
 
 model AIUsageRecord {
-  id         String   @id @default(cuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  feature    String
-  provider   String
-  model      String?
-  source     AISource
-  success    Boolean
-  latencyMs  Int?
-  createdAt  DateTime @default(now())
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  feature   String
+  provider  String
+  model     String?
+  source    AISource
+  success   Boolean
+  latencyMs Int?
+  createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+// ───────────────────────── Moderation ─────────────────────────
+
+// A user report about public content. Admins review it; actions reuse existing switches (post visibility,
+// profile publication, opportunity status, user suspension).
+model Report {
+  id           String       @id @default(cuid())
+  reporterId   String
+  reporter     User         @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType   ReportTarget
+  targetId     String
+  reason       ReportReason
+  details      String?
+  status       ReportStatus @default(OPEN)
+  resolution   String?
+  resolvedById String?
+  resolvedAt   DateTime?
+  isDemo       Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
 }

@@ -8,7 +8,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Area | Status | Notes |
 |---|---|---|
 | Next.js 16 + TS strict + Tailwind 4 design system | ✅ | Tokens in `globals.css`; UI kit in `src/components` |
-| PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 9 migrations in `prisma/migrations` |
+| PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 10 migrations in `prisma/migrations` |
 | Universal auth (Better Auth, email+password, DB sessions) | ✅ 🧪 | Register/login/logout; sign-in rate limit configurable (`AUTH_SIGNIN_LIMIT_PER_MIN`) |
 | Onboarding (intents + interests, follow suggestions) | ✅ 🧪 | Two skippable steps; first visit after onboarding shows a welcome card on Postări, later logins start on Descoperă; intents never restrict access |
 | Talent activation on the same account | ✅ 🧪 | |
@@ -73,7 +73,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Campaigns + content finder + license requests + rights review | 🟡 🧪 | Working end to end (lower priority per product owner). Rights review is manual and demonstrative, not a legal certification |
 | Stripe / real payouts | ⏸ | Payment provider abstraction ready (`PAYMENTS_MODE`) |
 | Showreel generator (FFmpeg) | 🟡 | In-browser showcase slideshow covers the demo; server-side video rendering deferred (FFmpeg is already in the runtime image) |
-| Admin moderation | 🟡 | Read-only admin overview (`/admin`) |
+| Admin moderation | 🟡 | Read-only admin overview (`/admin`). A `Report` table exists (migration `reports`) but the report button and admin queue are deferred |
 
 ## Quality gates (last run)
 | Check | Result |
