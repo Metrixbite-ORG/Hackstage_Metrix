@@ -1003,6 +1003,13 @@ export const ro = {
     demoNotice: "Versiune demonstrativă - profilurile și organizațiile prezentate sunt fictive.",
     photoCredits: "Fotografii demo: StockSnap / rawpixel (CC0)",
   },
+  orgCalendar: {
+    title: "Calendar",
+    subtitle: "Evenimentele, colaborările confirmate și datele gig-urilor organizației, într-o singură vedere.",
+    thisMonth: "În luna aceasta",
+    empty: "Nimic programat în această perioadă.",
+    kinds: { event: "Eveniment", booking: "Colaborare", gig: "Gig" },
+  },
   applicantCompare: {
     title: "Compară aplicanții cu AI",
     body: "RISE ordonează aplicările active după compatibilitatea estimată cu cerințele, verifică data în calendarul fiecărui artist și rezumă pe cine merită să analizezi mai atent.",

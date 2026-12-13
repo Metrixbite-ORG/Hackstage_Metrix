@@ -46,6 +46,8 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | AI organization profile | ✅ 🧪 | Description + tagline from short notes (create and edit forms); fills fields only |
 | AI fit check on artist profiles | ✅ 🧪 | Shared deterministic scorer + calendar + matching service computed in code; AI phrases summary/questions; guests deterministic only |
 | AI applicant comparison | ✅ 🧪 | Ranked active applicants with calendar conflicts, up to 3 suggested for a closer look (ids validated); never changes statuses |
+| Organization calendar | ✅ 🧪 | Month grid of events, confirmed collaborations and gig dates |
+| AI reply suggestions in messages | ✅ 🧪 | Draft fills the composer only; the thread is treated as data |
 | Profile highlights | ✅ 🧪 | Up to 4 pinned facts, manual or AI-suggested from declared facts |
 | Page-level AI entry points | ✅ | `AIBanner` on Oportunități (artist matches / AI gig creation), Servicii (smart search), AI Studio; AI hub on the artist panel |
 | Contextual AI in workflows | ✅ 🧪 | One pattern (`AIButton`/`AIBox`): profile editor (profile + bio), feed composer, service form, portfolio items, gig creator, apply dialog, campaigns; fills fields only |
@@ -79,7 +81,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | `pnpm typecheck` | ✅ |
 | `pnpm lint` | ✅ |
 | `pnpm test` (Vitest) | ✅ 40 tests: matching, commissions, booking/application rules, lineup math, permissions, redirects, AI validation and fallback, licensing activation |
-| `pnpm test:e2e` (Playwright) | ✅ 32 flows (v1.2 adds calendar grid + public calendar, AI showcase, promo kit, org profile with AI, date filter, fit check, applicant comparison, highlights) - previously 24 (incl. feed landing, header/guest smart search, AI fill in profile editor and composer, org back-to-feed, gig-match notifications and team management): registration/onboarding, talent service, AI search, booking + offer + demo payment + review, messaging, AI gig creator, gig finder apply, lineup builder, assistant, availability, content QR + privacy, comments, campaign licensing, unauthorized access |
+| `pnpm test:e2e` (Playwright) | ✅ 34 flows (v1.2 adds calendar grid + public calendar, AI showcase, promo kit, org profile with AI, date filter, fit check, applicant comparison, highlights) - previously 24 (incl. feed landing, header/guest smart search, AI fill in profile editor and composer, org back-to-feed, gig-match notifications and team management): registration/onboarding, talent service, AI search, booking + offer + demo payment + review, messaging, AI gig creator, gig finder apply, lineup builder, assistant, availability, content QR + privacy, comments, campaign licensing, unauthorized access |
 | `pnpm build` | ✅ |
 | Docker: `docker compose --profile app build` + `up` | ✅ verified locally: migrate → app (healthy) → Caddy on :80; login and pages through the proxy; data survives app restart |
 | Deployment to a public VPS | ⏸ No VPS provisioned yet (see `docs/DEPLOYMENT.md`) |

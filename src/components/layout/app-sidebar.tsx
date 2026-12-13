@@ -14,6 +14,7 @@ import {
   Megaphone,
   Menu,
   MessageSquare,
+  PartyPopper,
   PenSquare,
   PlayCircle,
   Scale,
@@ -60,6 +61,7 @@ export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   scale: Scale,
   megaphone: Megaphone,
   play: PlayCircle,
+  party: PartyPopper,
 };
 
 function NavGroups({ groups, onNavigate, dark }: { groups: NavGroup[]; onNavigate?: () => void; dark?: boolean }) {

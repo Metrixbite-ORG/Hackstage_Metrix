@@ -25,7 +25,8 @@ export type NavIcon =
   | "camera"
   | "scale"
   | "megaphone"
-  | "play";
+  | "play"
+  | "party";
 
 export type NavItem = { href: string; label: string; icon: NavIcon; exact?: boolean };
 /** Where signed-in users start (login, logo, „Înapoi la RISE”): Descoperă. The feed lives at /app/posts. */
@@ -55,7 +56,8 @@ export function orgNavigation(organizationId: string, isAdmin: boolean): NavGrou
     {
       title: t.shell.groups.orgEvents,
       items: [
-        { href: `${base}/events`, label: t.nav.events, icon: "calendar" },
+        { href: `${base}/events`, label: t.nav.events, icon: "party" },
+        { href: `${base}/calendar`, label: t.nav.calendar, icon: "calendar" },
         { href: `${base}/campaigns`, label: t.nav.campaigns, icon: "megaphone" },
         { href: `${base}/licenses`, label: t.nav.licenses, icon: "scale" },
       ],

@@ -136,3 +136,14 @@ test("AI suggests a reply in a conversation without sending it", async ({ page }
   await expect(page.getByRole("textbox", { name: /Scrie un mesaj/ })).not.toHaveValue("", { timeout: 45_000 });
   expect(await page.locator("main").getByText(/./).count()).toBeGreaterThanOrEqual(before);
 });
+
+test("organization calendar shows events and gigs on a month grid", async ({ page }) => {
+  await login(page, "org@rise.demo");
+  await page.goto("/app/organizations");
+  await page.getByText("Sunetul Verii").first().click();
+  await page.waitForURL(/\/app\/organizations\/[^/]+$/);
+  await page.getByRole("link", { name: "Calendar" }).first().click();
+  await page.waitForURL(/\/calendar$/);
+  await expect(page.getByRole("grid")).toBeVisible();
+  await expect(page.getByText(/Festivalul Sunetul Verii 2027|Gig ·|Eveniment ·/).first()).toBeVisible();
+});
