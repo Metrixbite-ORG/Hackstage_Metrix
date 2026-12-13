@@ -9,7 +9,8 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 export default async function OrgCalendarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { organization } = await requireOrgMember(id);
-  const since = new Date(Date.now() - 120 * 86400000);
+  const since = new Date();
+  since.setUTCDate(since.getUTCDate() - 120);
   const [events, bookings, gigs] = await Promise.all([
     db.event.findMany({ where: { organizationId: id, startDate: { not: null, gte: since } }, select: { id: true, name: true, startDate: true, endDate: true, city: true } }),
     db.booking.findMany({
