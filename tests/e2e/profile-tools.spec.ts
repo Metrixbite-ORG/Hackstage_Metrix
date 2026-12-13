@@ -124,3 +124,15 @@ test("artist pins AI-suggested highlights that show under the headline", async (
   await page.goto("/talent/andrei-pop");
   await expect(page.getByText("Test evidențiere E2E")).toBeVisible();
 });
+
+test("AI suggests a reply in a conversation without sending it", async ({ page }) => {
+  await login(page, "talent@rise.demo");
+  await page.goto("/app/messages");
+  await page.locator('a[href^="/app/messages/"]').first().click();
+  await page.waitForURL(/\/app\/messages\/.+/);
+  await page.waitForLoadState("networkidle");
+  const before = await page.locator("main").getByText(/./).count();
+  await page.getByRole("button", { name: "Sugerează un răspuns" }).click();
+  await expect(page.getByRole("textbox", { name: /Scrie un mesaj/ })).not.toHaveValue("", { timeout: 45_000 });
+  expect(await page.locator("main").getByText(/./).count()).toBeGreaterThanOrEqual(before);
+});

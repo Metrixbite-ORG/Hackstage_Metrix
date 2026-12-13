@@ -361,10 +361,10 @@ export const ro = {
     aiTitle: "Inteligență artificială care chiar ajută",
     aiSubtitle: "AI-ul lucrează doar cu date reale din platformă - nu inventează artiști, prețuri sau disponibilitate.",
     ai: [
-      { title: "Constructor de profil", body: "Transformă o descriere liberă într-un profil profesional, editabil." },
+      { title: "Profil și prezentare cu AI", body: "Transformă o descriere și lucrările tale într-un profil profesional și un slideshow pentru profilul public." },
       { title: "Căutare în limbaj natural", body: "„Trupă de jazz pentru vineri seara în București, sub 2.000 lei” - și primești artiști reali." },
       { title: "Constructor de line-up", body: "Descrie evenimentul și bugetul, iar RISE propune un line-up din artiștii platformei." },
-      { title: "Potrivire de oportunități", body: "Artiștii primesc oportunități relevante, cu explicații clare." },
+      { title: "Potrivire în ambele sensuri", body: "Artiștii primesc gig-uri relevante, clienții verifică dacă un artist se potrivește evenimentului lor - cu explicații și calendar." },
     ],
     emergingTitle: "Scena e și pentru cei la început de drum",
     emergingBody:
@@ -1351,6 +1351,8 @@ export const ro = {
     earningsHint: "Plăți demonstrative - nu reprezintă bani reali.",
   },
   messages: {
+    aiSuggest: "Sugerează un răspuns",
+    aiSuggestHint: "Opțional, scrie întâi ideea ta - AI-ul o transformă într-un mesaj. Tu decizi dacă îl trimiți.",
     title: "Mesaje",
     subtitle: "Conversațiile tale cu artiști, clienți și organizații.",
     empty: "Nu ai încă conversații. Contactează un artist din profilul lui.",

@@ -21,7 +21,7 @@ import {
   type ServiceDraft,
 } from "@/server/ai/features";
 import type { AIResult } from "@/server/ai/run";
-import { generateHighlights, generateOrgProfile, generatePromoKit, generateShowcase, type OrgProfileDraft, type PromoKit, type ShowcaseCandidate, type ShowcaseSlide } from "@/server/ai/showcase";
+import { generateHighlights, generateOrgProfile, generateReply, generatePromoKit, generateShowcase, type OrgProfileDraft, type PromoKit, type ShowcaseCandidate, type ShowcaseSlide } from "@/server/ai/showcase";
 
 async function talentContext() {
   const user = await requireUser();
@@ -212,5 +212,27 @@ export async function aiHighlights(): AIAction<{ highlights: string[] }> {
   return runAction(async () => {
     const { user, facts } = await talentContext();
     return ok(await generateHighlights(user.id, facts));
+  });
+}
+
+/** Reply draft for a conversation the user participates in. Fills the composer only - never sends. */
+export async function aiReply(input: { conversationId: string; intent: string }): AIAction<{ reply: string }> {
+  return runAction(async () => {
+    const user = await requireUser();
+    const d = z.object({ conversationId: z.string().min(1), intent: z.string().max(500) }).parse(input);
+    const conversation = await db.conversation.findFirst({
+      where: { id: d.conversationId, participants: { some: { userId: user.id } } },
+      include: { participants: { include: { user: { select: { id: true, name: true } } } }, messages: { orderBy: { createdAt: "desc" }, take: 12 } },
+    });
+    if (!conversation) throw new NotFoundError();
+    const other = conversation.participants.find((p) => p.userId !== user.id)?.user;
+    return ok(
+      await generateReply(user.id, {
+        myName: user.name,
+        otherName: other?.name ?? "",
+        thread: conversation.messages.reverse().map((m) => ({ mine: m.senderId === user.id, body: m.body })),
+        intent: d.intent,
+      }),
+    );
   });
 }

@@ -33,7 +33,8 @@ Full plan: [`docs/plans/V1_2_POLISH_PLAN.md`](docs/plans/V1_2_POLISH_PLAN.md). N
 - [x] Month-grid availability calendar (artist + public), booking warning, date filter, line-up ranking by availability
 - [x] Showcase slideshow + accent themes; AI showcase builder and promo kit
 - [x] Organization profile editor with AI; AI in create-organization form; AI profile from portfolio materials
-- [x] Page-level AI banners (Oportunități, Servicii, AI Studio)
+- [x] Page-level AI banners (Oportunități, Servicii, Portofoliu, AI Studio)
+- [x] AI fit check on artist profiles; AI applicant comparison; applicant calendar badges; profile highlights
 
 ## Next phases (priority order agreed with the product owner: core app first)
 1. Plug in an AI key and tune Romanian prompts per feature.

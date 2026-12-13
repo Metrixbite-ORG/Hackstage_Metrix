@@ -7,6 +7,9 @@ import { t } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { sendMessageAction } from "./actions";
+import { AIButton } from "@/components/ai/ai-assist";
+import { AISourceNotice } from "@/features/ai/ai-source-notice";
+import { aiReply } from "@/features/ai/actions";
 
 /** Lightweight real-time substitute: refreshes the server-rendered thread every few seconds. */
 export function ThreadPoller({ intervalMs = 6000 }: { intervalMs?: number }) {
@@ -32,6 +35,19 @@ export function Composer({ conversationId }: { conversationId: string }) {
   const router = useRouter();
   const [body, setBody] = useState("");
   const [pending, start] = useTransition();
+  const [aiPending, startAI] = useTransition();
+  const [aiSource, setAiSource] = useState<{ source: "ai" | "fallback"; reason?: string } | null>(null);
+  function suggest() {
+    startAI(async () => {
+      const res = await aiReply({ conversationId, intent: body });
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
+      setBody(res.data.data.reply);
+      setAiSource({ source: res.data.source, reason: res.data.reason });
+    });
+  }
   function send() {
     if (!body.trim()) return;
     start(async () => {
@@ -41,10 +57,19 @@ export function Composer({ conversationId }: { conversationId: string }) {
         return;
       }
       setBody("");
+      setAiSource(null);
       router.refresh();
     });
   }
   return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <AIButton size="sm" pending={aiPending} onClick={suggest}>
+          {t.messages.aiSuggest}
+        </AIButton>
+        <span className="text-xs text-ink-muted">{t.messages.aiSuggestHint}</span>
+      </div>
+      {aiSource && <AISourceNotice source={aiSource.source} reason={aiSource.reason} />}
     <form
       className="flex items-end gap-2"
       onSubmit={(e) => {
@@ -71,5 +96,6 @@ export function Composer({ conversationId }: { conversationId: string }) {
         <Send /> {t.messages.send}
       </Button>
     </form>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | Area | Status | Notes |
 |---|---|---|
 | Next.js 16 + TS strict + Tailwind 4 design system | ✅ | Tokens in `globals.css`; UI kit in `src/components` |
-| PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 8 migrations in `prisma/migrations` |
+| PostgreSQL + Prisma 7 schema and migrations | ✅ 🧪 | 9 migrations in `prisma/migrations` |
 | Universal auth (Better Auth, email+password, DB sessions) | ✅ 🧪 | Register/login/logout; sign-in rate limit configurable (`AUTH_SIGNIN_LIMIT_PER_MIN`) |
 | Onboarding (intents + interests, follow suggestions) | ✅ 🧪 | Two skippable steps; first visit after onboarding shows a welcome card on Postări, later logins start on Descoperă; intents never restrict access |
 | Talent activation on the same account | ✅ 🧪 | |
@@ -44,6 +44,9 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | AI showcase builder + promo kit | ✅ 🧪 | Picks/orders the artist's own published items (ids validated) and writes captions; promo texts are copy-only |
 | AI profile from existing materials | ✅ | Profile builder can use the artist's portfolio titles/descriptions/tags as evidence |
 | AI organization profile | ✅ 🧪 | Description + tagline from short notes (create and edit forms); fills fields only |
+| AI fit check on artist profiles | ✅ 🧪 | Shared deterministic scorer + calendar + matching service computed in code; AI phrases summary/questions; guests deterministic only |
+| AI applicant comparison | ✅ 🧪 | Ranked active applicants with calendar conflicts, up to 3 suggested for a closer look (ids validated); never changes statuses |
+| Profile highlights | ✅ 🧪 | Up to 4 pinned facts, manual or AI-suggested from declared facts |
 | Page-level AI entry points | ✅ | `AIBanner` on Oportunități (artist matches / AI gig creation), Servicii (smart search), AI Studio; AI hub on the artist panel |
 | Contextual AI in workflows | ✅ 🧪 | One pattern (`AIButton`/`AIBox`): profile editor (profile + bio), feed composer, service form, portfolio items, gig creator, apply dialog, campaigns; fills fields only |
 | AI Gig Creator (multi-role split) | ✅ 🧪 | Never invents budgets/dates |
@@ -76,7 +79,7 @@ Legend: ✅ fully implemented · 🟡 partially implemented · 🎭 demonstratio
 | `pnpm typecheck` | ✅ |
 | `pnpm lint` | ✅ |
 | `pnpm test` (Vitest) | ✅ 40 tests: matching, commissions, booking/application rules, lineup math, permissions, redirects, AI validation and fallback, licensing activation |
-| `pnpm test:e2e` (Playwright) | ✅ 29 flows (v1.2 adds calendar grid + public calendar, AI showcase, promo kit, org profile with AI, date filter) - previously 24 (incl. feed landing, header/guest smart search, AI fill in profile editor and composer, org back-to-feed, gig-match notifications and team management): registration/onboarding, talent service, AI search, booking + offer + demo payment + review, messaging, AI gig creator, gig finder apply, lineup builder, assistant, availability, content QR + privacy, comments, campaign licensing, unauthorized access |
+| `pnpm test:e2e` (Playwright) | ✅ 32 flows (v1.2 adds calendar grid + public calendar, AI showcase, promo kit, org profile with AI, date filter, fit check, applicant comparison, highlights) - previously 24 (incl. feed landing, header/guest smart search, AI fill in profile editor and composer, org back-to-feed, gig-match notifications and team management): registration/onboarding, talent service, AI search, booking + offer + demo payment + review, messaging, AI gig creator, gig finder apply, lineup builder, assistant, availability, content QR + privacy, comments, campaign licensing, unauthorized access |
 | `pnpm build` | ✅ |
 | Docker: `docker compose --profile app build` + `up` | ✅ verified locally: migrate → app (healthy) → Caddy on :80; login and pages through the proxy; data survives app restart |
 | Deployment to a public VPS | ⏸ No VPS provisioned yet (see `docs/DEPLOYMENT.md`) |
